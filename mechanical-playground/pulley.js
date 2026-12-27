@@ -1,18 +1,18 @@
 const PULLEY_LOADS = [
   { n: 10, name: "Light", detail: "10 N crate" },
   { n: 25, name: "Medium", detail: "25 N crate" },
+  { n: 40, name: "Job crate", detail: "40 N crate" },
   { n: 50, name: "Heavy", detail: "50 N crate" },
+  { n: 80, name: "Door", detail: "80 N door" },
   { n: 100, name: "Very heavy", detail: "100 N crate" },
 ];
 
 const STRANDS = [
-  { n: 1, name: "1 strand", detail: "Fixed pulley" },
-  { n: 2, name: "2 strands", detail: "One movable pulley" },
-  { n: 3, name: "3 strands", detail: "Two pulleys" },
-  { n: 4, name: "4 strands", detail: "Two pulley pairs" },
+  { n: 1, name: "1 pulley", detail: "1 strand · changes direction" },
+  { n: 2, name: "2 pulleys", detail: "2 strands · half the force" },
+  { n: 3, name: "3 pulleys", detail: "3 strands · one third the force" },
+  { n: 4, name: "4 pulleys", detail: "4 strands · one fourth the force" },
 ];
-
-const LIFT = 0.2;
 
 const pulleyCanvas = document.getElementById("pulleyCanvas");
 const pulleyCtx = pulleyCanvas.getContext("2d");
@@ -22,14 +22,22 @@ const pulleyReadout = document.getElementById("pulleyReadout");
 const pulleyStageMath = document.getElementById("pulleyStageMath");
 const pulleyEquation = document.getElementById("pulleyEquation");
 const pulleyNotice = document.getElementById("pulleyNotice");
+const pulleyLimitText = document.getElementById("pulleyLimitText");
+const pulleyLoadHelp = document.getElementById("pulleyLoadHelp");
 const pullBtn = document.getElementById("pullBtn");
 const pulleyResetBtn = document.getElementById("pulleyResetBtn");
 
 const pulleyState = {
   loadN: 50,
   strands: 2,
+  rise: 0.2,
   lift: 0,
   anim: null,
+  lockLoad: false,
+  maxPulleys: 0,
+  maxRope: 0,
+  maxEffort: 0,
+  jobStart: null,
 };
 
 function pulleyEffort() {
@@ -37,7 +45,11 @@ function pulleyEffort() {
 }
 
 function ropePull() {
-  return LIFT * pulleyState.strands;
+  return pulleyState.rise * pulleyState.strands;
+}
+
+function pulleyCount() {
+  return pulleyState.strands;
 }
 
 function formatPulleyN(value) {
@@ -98,7 +110,7 @@ function drawPulleyScene() {
   pulleyCtx.fillRect(744, beamY + 18, 16, 300);
 
   const strands = pulleyState.strands;
-  const liftPx = pulleyState.lift * 70;
+  const liftPx = pulleyState.lift * 70 * (pulleyState.rise / 0.2);
   pulleyCtx.strokeStyle = "#8a6a32";
   pulleyCtx.lineWidth = 4;
   pulleyCtx.lineCap = "round";
@@ -128,7 +140,7 @@ function drawPulleyScene() {
     const topY = 148;
     const blockY = 268 - liftPx;
     const pullX = left + strands * gap + 28;
-    const pullY = 210 + pulleyState.lift * 70 * strands * 0.35;
+    const pullY = 210 + liftPx * strands * 0.35;
 
     pulleyCtx.strokeStyle = "#8a6a32";
     pulleyCtx.beginPath();
@@ -176,9 +188,7 @@ function drawPulleyScene() {
   pulleyCtx.fillStyle = "#5b6b7c";
   pulleyCtx.font = "600 15px Segoe UI, sans-serif";
   pulleyCtx.fillText(
-    strands === 1
-      ? "1 supporting strand. The pull changes direction."
-      : `${strands} numbered strands hold the load up.`,
+    `${pulleyCount()} pulley${pulleyCount() === 1 ? "" : "s"} · ${strands} supporting strand${strands === 1 ? "" : "s"} · raise ${formatPulleyM(pulleyState.rise)}`,
     28,
     36
   );
@@ -186,35 +196,53 @@ function drawPulleyScene() {
 
 function pulleyNoticeText() {
   if (pulleyState.strands === 1) {
-    return "One supporting strand changes the direction of the pull. The effort force matches the load, and the rope moves the same distance as the load.";
+    return "One pulley and one supporting strand change the direction of the pull. The effort force matches the load, and the rope moves the same distance as the load.";
   }
   return `${pulleyState.strands} strands share the load, so the mechanical advantage is ${pulleyState.strands.toFixed(2)}. You pull with less force, and you pull the rope ${pulleyState.strands} times as far as the load rises.`;
+}
+
+function limitText() {
+  const parts = [`Raise the ${formatPulleyN(pulleyState.loadN)} load ${formatPulleyM(pulleyState.rise)}.`];
+  if (pulleyState.maxEffort) parts.push(`Effort force at most ${formatPulleyN(pulleyState.maxEffort)}.`);
+  if (pulleyState.maxPulleys) parts.push(`Use at most ${pulleyState.maxPulleys} pulley${pulleyState.maxPulleys === 1 ? "" : "s"}.`);
+  if (pulleyState.maxRope) parts.push(`Use at most ${formatPulleyM(pulleyState.maxRope)} of rope.`);
+  if (!pulleyState.maxEffort && !pulleyState.maxPulleys && !pulleyState.maxRope) {
+    parts.push("Choose a pulley setup, then pull the rope.");
+  }
+  return parts.join(" ");
 }
 
 function updatePulleyPanel() {
   const rows = [
     ["Load", formatPulleyN(pulleyState.loadN)],
+    ["Pulleys", String(pulleyCount())],
     ["Supporting strands", String(pulleyState.strands)],
     ["Effort force", formatPulleyN(pulleyEffort())],
     ["Mechanical advantage", pulleyState.strands.toFixed(2)],
-    ["Load rises", formatPulleyM(LIFT)],
+    ["Load rises", formatPulleyM(pulleyState.rise)],
     ["Rope pulled", formatPulleyM(ropePull())],
   ];
+  if (pulleyState.maxRope) rows.push(["Rope allowed", formatPulleyM(pulleyState.maxRope)]);
+  if (pulleyState.maxPulleys) rows.push(["Pulleys allowed", String(pulleyState.maxPulleys)]);
   pulleyReadout.innerHTML = rows
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
     .join("");
   pulleyStageMath.innerHTML = [
     ["Effort force", formatPulleyN(pulleyEffort())],
     ["Mechanical advantage", pulleyState.strands.toFixed(2)],
-    ["Load rises", formatPulleyM(LIFT)],
+    ["Load rises", formatPulleyM(pulleyState.rise)],
     ["Rope pulled", formatPulleyM(ropePull())],
   ]
     .map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
     .join("");
   pulleyEquation.textContent =
     `Effort force = ${formatPulleyN(pulleyState.loadN)} ÷ ${pulleyState.strands} = ${formatPulleyN(pulleyEffort())}. ` +
-    `To raise the load ${formatPulleyM(LIFT)}, pull ${formatPulleyM(ropePull())} of rope.`;
+    `To raise the load ${formatPulleyM(pulleyState.rise)}, pull ${formatPulleyM(ropePull())} of rope.`;
   pulleyNotice.textContent = pulleyNoticeText();
+  pulleyLimitText.textContent = limitText();
+  pulleyLoadHelp.textContent = pulleyState.lockLoad
+    ? "This job sets the load. Choose a pulley setup that stays inside the job limits."
+    : "Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.";
 }
 
 function renderPulley() {
@@ -224,12 +252,17 @@ function renderPulley() {
 
 function buildPulleyChoices() {
   pulleyLoadChoices.innerHTML = "";
-  for (const load of PULLEY_LOADS) {
+  const loads = pulleyState.lockLoad
+    ? [{ n: pulleyState.loadN, name: "Job load", detail: `${pulleyState.loadN} N` }]
+    : PULLEY_LOADS.filter((load) => load.n !== 40 && load.n !== 80);
+  for (const load of loads) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice" + (load.n === pulleyState.loadN ? " is-active" : "");
+    button.disabled = pulleyState.lockLoad;
     button.innerHTML = `<strong>${load.name}</strong><span>${load.detail}</span>`;
     button.addEventListener("click", () => {
+      if (pulleyState.lockLoad) return;
       pulleyState.loadN = load.n;
       stopPulleyAnimation();
       buildPulleyChoices();
@@ -279,13 +312,34 @@ function stepPull(now) {
   else {
     stopPulleyAnimation();
     drawPulleyScene();
+    if (window.workshopGame && window.workshopGame.onPulleyAttempt) window.workshopGame.onPulleyAttempt();
   }
+}
+
+function snapshotJob() {
+  return {
+    loadN: pulleyState.loadN,
+    strands: pulleyState.strands,
+    rise: pulleyState.rise,
+    lockLoad: pulleyState.lockLoad,
+    maxPulleys: pulleyState.maxPulleys,
+    maxRope: pulleyState.maxRope,
+    maxEffort: pulleyState.maxEffort,
+  };
 }
 
 pullBtn.addEventListener("click", startPull);
 pulleyResetBtn.addEventListener("click", () => {
-  pulleyState.loadN = 50;
-  pulleyState.strands = 2;
+  const start = pulleyState.jobStart || {
+    loadN: 50,
+    strands: 2,
+    rise: 0.2,
+    lockLoad: false,
+    maxPulleys: 0,
+    maxRope: 0,
+    maxEffort: 0,
+  };
+  Object.assign(pulleyState, start);
   stopPulleyAnimation();
   buildPulleyChoices();
   renderPulley();
@@ -296,15 +350,42 @@ renderPulley();
 
 window.pulleyLab = {
   refresh() {
+    buildPulleyChoices();
+    renderPulley();
+  },
+  applySetup(setup) {
+    stopPulleyAnimation();
+    pulleyState.loadN = setup.loadN;
+    pulleyState.strands = setup.strands || 1;
+    pulleyState.rise = setup.rise || 0.2;
+    pulleyState.lockLoad = Boolean(setup.lockLoad);
+    pulleyState.maxPulleys = setup.maxPulleys || 0;
+    pulleyState.maxRope = setup.maxRope || 0;
+    pulleyState.maxEffort = setup.maxEffort || 0;
+    pulleyState.jobStart = snapshotJob();
+    buildPulleyChoices();
+    renderPulley();
+  },
+  clearJob() {
+    pulleyState.loadN = 50;
+    pulleyState.strands = 2;
+    pulleyState.lockLoad = false;
+    pulleyState.maxPulleys = 0;
+    pulleyState.maxRope = 0;
+    pulleyState.maxEffort = 0;
+    pulleyState.rise = 0.2;
+    pulleyState.jobStart = null;
+    buildPulleyChoices();
     renderPulley();
   },
   getState() {
     return {
       loadN: pulleyState.loadN,
       strands: pulleyState.strands,
+      pulleys: pulleyCount(),
       effortForce: pulleyEffort(),
       mechanicalAdvantage: pulleyState.strands,
-      loadRise: LIFT,
+      loadRise: pulleyState.rise,
       ropePull: ropePull(),
     };
   },

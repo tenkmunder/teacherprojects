@@ -20,6 +20,7 @@ const PULLEY = { x: 250, y: 150, w: 170, h: 120 };
 const SHELF = { x: 78, y: 86, w: 150, h: 54 };
 const CRATES = { x: 96, y: 390, w: 120, h: 70 };
 const DOOR = { x: 430, y: 500, w: 90, h: 24 };
+const DOOR_CRATE = { x: 438, y: 424, w: 74, h: 52 };
 
 const player = {
   x: 300,
@@ -41,9 +42,14 @@ function nearBox(box, range) {
   return Math.hypot(player.x - cx, player.y - cy) < range;
 }
 
+function doorOpen() {
+  return Boolean(window.workshopGame && window.workshopGame.allDone());
+}
+
 function nearbyStation() {
   const lever = nearBox(BENCH, 58);
   const pulley = nearBox(PULLEY, 58);
+  const door = doorOpen() && nearBox(DOOR, 46);
   if (lever && pulley) {
     const leverDist = Math.hypot(player.x - (BENCH.x + BENCH.w / 2), player.y - (BENCH.y + BENCH.h / 2));
     const pulleyDist = Math.hypot(player.x - (PULLEY.x + PULLEY.w / 2), player.y - (PULLEY.y + PULLEY.h / 2));
@@ -51,6 +57,7 @@ function nearbyStation() {
   }
   if (lever) return "lever";
   if (pulley) return "pulley";
+  if (door) return "door";
   return null;
 }
 
@@ -58,6 +65,7 @@ function blocked(x, y) {
   if (x < ROOM.left + player.r || x > ROOM.right - player.r) return true;
   if (y < ROOM.top + player.r || y > ROOM.bottom - player.r) return true;
   const solids = [BENCH, PULLEY, SHELF, CRATES];
+  if (!doorOpen()) solids.push(DOOR_CRATE);
   return solids.some((box) => (
     x > box.x - player.r &&
     x < box.x + box.w + player.r &&
@@ -107,14 +115,29 @@ function updateWorld(dt) {
   }
 
   const station = nearbyStation();
-  operateBtn.disabled = !station;
-  operateBtn.textContent = station === "pulley" ? "Operate pulleys" : station === "lever" ? "Operate lever" : "Operate";
+  const pulleyLocked = station === "pulley" && window.workshopGame && !window.workshopGame.stationOpen("pulley");
+  operateBtn.disabled = !station || pulleyLocked;
+  operateBtn.textContent = station === "door"
+    ? "Open the door"
+    : station === "pulley"
+      ? "Operate pulleys"
+      : station === "lever"
+        ? "Operate lever"
+        : "Operate";
   if (station === "lever") {
     worldHint.textContent = "You are at the lever bench. Press Operate lever, or press E.";
+  } else if (station === "pulley" && pulleyLocked) {
+    worldHint.textContent = "The pulley frame opens after the lever jobs. Finish class 1, class 2, and class 3 first.";
   } else if (station === "pulley") {
     worldHint.textContent = "You are at the pulley frame. Press Operate pulleys, or press E.";
+  } else if (station === "door") {
+    worldHint.textContent = "The door is open. Press Open the door, or press E.";
+  } else if (window.workshopGame && window.workshopGame.allDone()) {
+    worldHint.textContent = "Every job is finished. Walk to the open door.";
+  } else if (window.workshopGame && window.workshopGame.leversDone()) {
+    worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the pulley frame for the current job.";
   } else {
-    worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench or the pulley frame.";
+    worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench for the current job.";
   }
 }
 
@@ -140,11 +163,17 @@ function drawRoom() {
   worldCtx.fillRect(ROOM.left - 10, ROOM.top - 10, 16, ROOM.bottom - ROOM.top + 20);
   worldCtx.fillRect(ROOM.right - 6, ROOM.top - 10, 16, ROOM.bottom - ROOM.top + 20);
 
-  worldCtx.fillStyle = "#8aa0b5";
+  worldCtx.fillStyle = doorOpen() ? "#3f8f62" : "#8aa0b5";
   worldCtx.fillRect(DOOR.x, DOOR.y, DOOR.w, DOOR.h);
   worldCtx.fillStyle = "#f4f7fa";
   worldCtx.font = "700 14px Segoe UI, sans-serif";
-  worldCtx.fillText("Door", DOOR.x + 26, DOOR.y + 17);
+  worldCtx.fillText(doorOpen() ? "Open" : "Door", DOOR.x + 24, DOOR.y + 17);
+  if (!doorOpen()) {
+    worldCtx.fillStyle = "#c45c26";
+    worldCtx.fillRect(DOOR_CRATE.x, DOOR_CRATE.y, DOOR_CRATE.w, DOOR_CRATE.h);
+    worldCtx.fillStyle = "#fff7ef";
+    worldCtx.fillText("Crate", DOOR_CRATE.x + 16, DOOR_CRATE.y + 32);
+  }
 
   worldCtx.fillStyle = "#7d8f78";
   worldCtx.fillRect(SHELF.x, SHELF.y, SHELF.w, SHELF.h);
@@ -176,7 +205,11 @@ function drawRoom() {
   worldCtx.fillRect(PULLEY.x + 56, PULLEY.y + 62, 28, 24);
   worldCtx.fillStyle = "#1b2836";
   worldCtx.font = "700 16px Segoe UI, sans-serif";
-  worldCtx.fillText("Pulley frame", PULLEY.x + 36, PULLEY.y - 12);
+  worldCtx.fillText(
+    window.workshopGame && !window.workshopGame.stationOpen("pulley") ? "Pulley frame · locked" : "Pulley frame",
+    PULLEY.x + 18,
+    PULLEY.y - 12
+  );
 
   worldCtx.fillStyle = "#b08958";
   worldCtx.fillRect(BENCH.x, BENCH.y, BENCH.w, BENCH.h);
@@ -212,6 +245,11 @@ function drawRoom() {
     worldCtx.lineWidth = 3;
     worldCtx.strokeRect(PULLEY.x - 8, PULLEY.y - 8, PULLEY.w + 16, PULLEY.h + 16);
   }
+  if (station === "door") {
+    worldCtx.strokeStyle = "#1f6feb";
+    worldCtx.lineWidth = 3;
+    worldCtx.strokeRect(DOOR.x - 8, DOOR.y - 8, DOOR.w + 16, DOOR.h + 16);
+  }
 }
 
 function drawPlayer() {
@@ -244,6 +282,12 @@ function drawWorld() {
 function enterStation() {
   const station = nearbyStation();
   if (!station) return;
+  if (station === "pulley" && window.workshopGame && !window.workshopGame.stationOpen("pulley")) return;
+  if (station === "door") {
+    if (window.workshopGame) window.workshopGame.markDoorOpened();
+    worldHint.textContent = "You opened the workshop door. The lever and pulley stations stay open.";
+    return;
+  }
   worldRunning = false;
   walkTarget = null;
   keys.clear();
@@ -251,6 +295,7 @@ function enterStation() {
   worldView.hidden = true;
   operateView.hidden = station !== "lever";
   pulleyView.hidden = station !== "pulley";
+  if (window.workshopGame && window.workshopGame.applyCurrentJob) window.workshopGame.applyCurrentJob();
   if (station === "lever") {
     document.getElementById("leverCanvas").focus();
     if (window.leverLab && window.leverLab.refresh) window.leverLab.refresh();
@@ -300,6 +345,10 @@ worldCanvas.addEventListener("pointerdown", (event) => {
     return;
   }
   if (station === "pulley" && pointIn(PULLEY, point)) {
+    enterStation();
+    return;
+  }
+  if (station === "door" && pointIn(DOOR, point)) {
     enterStation();
     return;
   }
@@ -361,5 +410,9 @@ window.leverWorld = {
   placeAtPulley() {
     player.x = PULLEY.x + PULLEY.w / 2;
     player.y = PULLEY.y + PULLEY.h + player.r + 8;
+  },
+  placeAtDoor() {
+    player.x = DOOR.x + DOOR.w / 2;
+    player.y = DOOR.y - player.r - 8;
   },
 };

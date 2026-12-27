@@ -1,31 +1,28 @@
 # Mechanical Playground · Workshop
 
-A browser workshop for a Grade 8 mechanical-systems unit. Students walk a student avatar to a station, then explore levers and pulleys.
-
-This folder currently has levers and pulleys. Ramps, gears, and screws are not part of this workshop yet.
+A browser workshop game for a Grade 8 mechanical-systems unit. Students walk a student avatar through jobs. A setup moves the job forward only when the machine does what the job asks. The math stays on screen.
 
 ## Open it on a Chromebook
 
 1. Open `index.html` in Chrome, or serve this folder and visit the page.
 2. Walk with the arrow keys, WASD, the on-screen buttons, or by tapping the floor.
-3. At the lever bench, choose **Operate lever**. Move the fulcrum, change the load, and press **Push to lift**.
-4. At the pulley frame, choose **Operate pulleys**. Change the load and the number of supporting strands, then press **Pull the rope**.
-5. Use **Back to workshop** to walk again.
+3. Read the current job, then go to the lever bench or, after the lever jobs, the pulley frame.
+4. Change the setup, try the lift or the pull, and read why the job passed or what still needs to change.
+5. After every job works, walk to the door.
 
-No install is required.
+No install is required. Progress stays in the browser on that Chromebook.
 
-## What students can explore
+## Jobs
 
-**Levers**
-- Move the lever and its fulcrum
-- Place the load and the effort
-- Compare 10 N, 25 N, 50 N, and 100 N loads
-- See effort force, load, effort arm, load arm, and mechanical advantage
+**Class 1 levers** — fulcrum between the load and the effort. Three jobs: lower the effort force, raise the load far enough, and lift a heavier crate.
 
-**Pulleys**
-- Choose 1, 2, 3, or 4 supporting strands
-- Change the load
-- See effort force, mechanical advantage, load rise, and rope pulled
+**Class 2 levers** — load between the fulcrum and the effort. Three jobs, including a wheelbarrow setup and a job where the hands must travel farther than the load.
+
+**Class 3 levers** — effort between the fulcrum and the load. Three jobs where the load must travel farther or faster than the hands.
+
+**Pulleys** — four jobs after the lever jobs. Later jobs limit the effort force, the number of pulleys, and the length of rope. The last job pulls the workshop door up. More than one pulley setup can finish that door job.
+
+A job can be finished in more than one setup when several setups meet the goal.
 
 The page uses ideal machines: no friction, and the beam or pulley weight is ignored.
 

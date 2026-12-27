@@ -1,0 +1,418 @@
+const JOBS = [
+  {
+    id: "c1-force",
+    phase: "lever",
+    station: "lever",
+    leverClass: 1,
+    title: "Class 1 · Supply crate",
+    story: "A 50 N crate sits on a class 1 lever. The fulcrum is between the load and the effort. The starting setup needs too much force.",
+    goal: "Lift the crate with an effort force of 25.00 N or less.",
+    loadN: 50,
+    start: { fulcrum: 1.0, loadPos: 0.2, effortPos: 1.4 },
+    maxEffort: 25,
+  },
+  {
+    id: "c1-rise",
+    phase: "lever",
+    station: "lever",
+    leverClass: 1,
+    title: "Class 1 · Raise it higher",
+    story: "The crate has to clear a low shelf. A class 1 lever can trade force for distance.",
+    goal: "Make the load travel at least 0.08 m, and keep the effort force at 40.00 N or less.",
+    loadN: 50,
+    start: { fulcrum: 0.55, loadPos: 0.3, effortPos: 1.7 },
+    minLoadTravel: 0.08,
+    maxEffort: 40,
+  },
+  {
+    id: "c1-heavy",
+    phase: "lever",
+    station: "lever",
+    leverClass: 1,
+    title: "Class 1 · Heavy crate",
+    story: "This crate is 100 N. A longer effort arm lets a smaller push balance the load.",
+    goal: "Lift the 100 N crate with an effort force of 40.00 N or less.",
+    loadN: 100,
+    start: { fulcrum: 0.7, loadPos: 0.25, effortPos: 1.15 },
+    maxEffort: 40,
+  },
+  {
+    id: "c2-barrow",
+    phase: "lever",
+    station: "lever",
+    leverClass: 2,
+    title: "Class 2 · Wheelbarrow",
+    story: "A class 2 lever keeps the load between the fulcrum and your hands, like a wheelbarrow.",
+    goal: "Lift the 50 N load with an effort force of 25.00 N or less.",
+    loadN: 50,
+    start: { fulcrum: 0.2, loadPos: 1.1, effortPos: 1.5 },
+    maxEffort: 25,
+  },
+  {
+    id: "c2-close",
+    phase: "lever",
+    station: "lever",
+    leverClass: 2,
+    title: "Class 2 · Closer to the wheel",
+    story: "The load is heavy. Moving it closer to the fulcrum shortens the load arm.",
+    goal: "Lift the 100 N load with an effort force of 40.00 N or less.",
+    loadN: 100,
+    start: { fulcrum: 0.2, loadPos: 1.0, effortPos: 1.45 },
+    maxEffort: 40,
+  },
+  {
+    id: "c2-hands",
+    phase: "lever",
+    station: "lever",
+    leverClass: 2,
+    title: "Class 2 · Hands travel farther",
+    story: "On a class 2 lever, the hands move farther than the load. Use that tradeoff and still keep the force down.",
+    goal: "Keep the effort force at 30.00 N or less, and make the effort travel at least 0.20 m.",
+    loadN: 50,
+    start: { fulcrum: 0.2, loadPos: 0.7, effortPos: 0.95 },
+    maxEffort: 30,
+    minEffortTravel: 0.2,
+  },
+  {
+    id: "c3-rod",
+    phase: "lever",
+    station: "lever",
+    leverClass: 3,
+    title: "Class 3 · Fishing rod",
+    story: "A class 3 lever puts the effort between the fulcrum and the load. The load can rise farther than your hands.",
+    goal: "Make the load travel at least 0.12 m.",
+    loadN: 25,
+    start: { fulcrum: 0.2, effortPos: 0.4, loadPos: 0.6 },
+    minLoadTravel: 0.12,
+  },
+  {
+    id: "c3-farther",
+    phase: "lever",
+    station: "lever",
+    leverClass: 3,
+    title: "Class 3 · Load moves farther",
+    story: "Class 3 levers multiply distance. The load should move at least twice as far as your hands.",
+    goal: "Make the load travel at least 0.10 m, and at least twice as far as the effort travels.",
+    loadN: 25,
+    start: { fulcrum: 0.2, effortPos: 0.7, loadPos: 1.0 },
+    minLoadTravel: 0.1,
+    minTravelRatio: 2,
+  },
+  {
+    id: "c3-quick",
+    phase: "lever",
+    station: "lever",
+    leverClass: 3,
+    title: "Class 3 · Quick lift",
+    story: "The far end has to rise quickly, but your hands can move only a short distance.",
+    goal: "Make the load travel at least 0.18 m, and keep the effort travel at 0.10 m or less.",
+    loadN: 25,
+    start: { fulcrum: 0.2, effortPos: 0.65, loadPos: 0.9 },
+    minLoadTravel: 0.18,
+    maxEffortTravel: 0.1,
+  },
+  {
+    id: "p-share",
+    phase: "pulley",
+    station: "pulley",
+    title: "Pulleys · Share the load",
+    story: "The lever jobs are done. At the pulley frame, more supporting strands share the load.",
+    goal: "Raise the 50 N crate using at least 2 strands.",
+    loadN: 50,
+    rise: 0.2,
+    strands: 1,
+    minStrands: 2,
+  },
+  {
+    id: "p-force",
+    phase: "pulley",
+    station: "pulley",
+    title: "Pulleys · Heavy crate",
+    story: "This crate is 100 N. You can pull with only 30 N, so the strands have to share more of the load.",
+    goal: "Raise the 100 N crate with an effort force of 30.00 N or less.",
+    loadN: 100,
+    rise: 0.2,
+    strands: 1,
+    maxEffort: 30,
+  },
+  {
+    id: "p-rope",
+    phase: "pulley",
+    station: "pulley",
+    title: "Pulleys · Short rope",
+    story: "The crate must rise 0.40 m. You have only 2 pulleys and 0.80 m of rope. More strands need more rope.",
+    goal: "Raise the 40 N crate 0.40 m. Use at most 2 pulleys, at most 0.80 m of rope, and at most 25.00 N.",
+    loadN: 40,
+    rise: 0.4,
+    strands: 1,
+    maxPulleys: 2,
+    maxRope: 0.8,
+    maxEffort: 25,
+  },
+  {
+    id: "p-door",
+    phase: "pulley",
+    station: "pulley",
+    title: "Pulleys · Pull the door up",
+    story: "The workshop door weighs 80 N and must rise 0.40 m. You have 3 pulleys and 1.20 m of rope, and you can pull with 40 N.",
+    goal: "Raise the door 0.40 m. Use at most 3 pulleys, at most 1.20 m of rope, and at most 40.00 N.",
+    loadN: 80,
+    rise: 0.4,
+    strands: 1,
+    maxPulleys: 3,
+    maxRope: 1.2,
+    maxEffort: 40,
+  },
+];
+
+const SAVE_KEY = "machine-workshop-jobs";
+const jobPhase = document.getElementById("jobPhase");
+const jobTitle = document.getElementById("jobTitle");
+const jobStory = document.getElementById("jobStory");
+const jobGoal = document.getElementById("jobGoal");
+const jobStatus = document.getElementById("jobStatus");
+const jobList = document.getElementById("jobList");
+const leverJobGoal = document.getElementById("leverJobGoal");
+const pulleyJobGoal = document.getElementById("pulleyJobGoal");
+const leverJobResult = document.getElementById("leverJobResult");
+const pulleyJobResult = document.getElementById("pulleyJobResult");
+const stationNote = document.getElementById("stationNote");
+
+const progress = {
+  done: [],
+  finished: false,
+};
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    if (saved && Array.isArray(saved.done)) {
+      progress.done = saved.done.filter((id) => JOBS.some((job) => job.id === id));
+      progress.finished = Boolean(saved.finished) && progress.done.length === JOBS.length;
+    }
+  } catch (error) {
+    progress.done = [];
+    progress.finished = false;
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
+}
+
+function currentJob() {
+  return JOBS.find((job) => !progress.done.includes(job.id)) || null;
+}
+
+function leversDone() {
+  return JOBS.filter((job) => job.phase === "lever").every((job) => progress.done.includes(job.id));
+}
+
+function allDone() {
+  return progress.done.length === JOBS.length;
+}
+
+function formatN(value) {
+  return `${value.toFixed(2)} N`;
+}
+
+function formatM(value) {
+  return `${value.toFixed(2)} m`;
+}
+
+function leverReasons(job, setup) {
+  const reasons = [];
+  if (setup.leverClass !== job.leverClass) {
+    reasons.push(`This setup is a class ${setup.leverClass} lever. The job needs a class ${job.leverClass} lever.`);
+  }
+  if (job.maxEffort != null && setup.effortForce > job.maxEffort + 0.005) {
+    reasons.push(`The effort force is ${formatN(setup.effortForce)}. This job needs ${formatN(job.maxEffort)} or less.`);
+  }
+  if (job.minLoadTravel != null && setup.loadTravel + 1e-9 < job.minLoadTravel) {
+    reasons.push(`The load travels ${formatM(setup.loadTravel)}. This job needs at least ${formatM(job.minLoadTravel)}.`);
+  }
+  if (job.minEffortTravel != null && setup.effortTravel + 1e-9 < job.minEffortTravel) {
+    reasons.push(`The effort travels ${formatM(setup.effortTravel)}. This job needs at least ${formatM(job.minEffortTravel)}.`);
+  }
+  if (job.maxEffortTravel != null && setup.effortTravel > job.maxEffortTravel + 1e-9) {
+    reasons.push(`The effort travels ${formatM(setup.effortTravel)}. This job allows ${formatM(job.maxEffortTravel)} or less.`);
+  }
+  if (job.minTravelRatio != null && setup.loadTravel + 1e-9 < job.minTravelRatio * setup.effortTravel) {
+    reasons.push(`The load travels ${formatM(setup.loadTravel)} and the effort travels ${formatM(setup.effortTravel)}. The load needs to travel at least ${job.minTravelRatio} times as far.`);
+  }
+  return reasons;
+}
+
+function pulleyReasons(job, setup) {
+  const reasons = [];
+  if (job.minStrands != null && setup.strands < job.minStrands) {
+    reasons.push(`This setup uses ${setup.strands} strand. This job needs at least ${job.minStrands} strands.`);
+  }
+  if (job.maxPulleys != null && setup.pulleys > job.maxPulleys) {
+    reasons.push(`This setup uses ${setup.pulleys} pulleys. This job allows ${job.maxPulleys}.`);
+  }
+  if (job.maxRope != null && setup.ropePull > job.maxRope + 1e-9) {
+    reasons.push(`This setup pulls ${formatM(setup.ropePull)} of rope. This job allows ${formatM(job.maxRope)}.`);
+  }
+  if (job.maxEffort != null && setup.effortForce > job.maxEffort + 0.005) {
+    reasons.push(`The effort force is ${formatN(setup.effortForce)}. This job needs ${formatN(job.maxEffort)} or less.`);
+  }
+  return reasons;
+}
+
+function setResult(node, text, good) {
+  node.textContent = text;
+  node.classList.toggle("is-good", Boolean(good));
+  node.classList.toggle("is-bad", Boolean(text) && !good);
+}
+
+function renderBoard() {
+  const job = currentJob();
+  jobList.innerHTML = JOBS.map((item) => {
+    const done = progress.done.includes(item.id);
+    const current = job && job.id === item.id;
+    const klass = done ? "is-done" : current ? "is-current" : "";
+    return `<li class="${klass}">${item.title}${done ? " · done" : ""}</li>`;
+  }).join("");
+
+  if (!job) {
+    jobPhase.textContent = "Workshop open";
+    jobTitle.textContent = "Every job is finished";
+    jobStory.textContent = "The door is open. Walk to the door, or go back to either station and try another setup.";
+    jobGoal.textContent = "Walk to the open door.";
+    jobStatus.textContent = progress.finished ? "You opened the workshop door." : "";
+    stationNote.textContent = "The lever and pulley stations stay open. The door is open too.";
+    leverJobGoal.textContent = "The jobs are finished. You can still change the lever and check the math.";
+    pulleyJobGoal.textContent = "The jobs are finished. You can still change the pulleys and check the math.";
+    return;
+  }
+
+  jobPhase.textContent = job.phase === "lever" ? "Lever jobs" : "Pulley jobs";
+  jobTitle.textContent = job.title;
+  jobStory.textContent = job.story;
+  jobGoal.textContent = job.goal;
+  jobStatus.textContent = job.station === "lever"
+    ? "Walk to the lever bench and operate the lever."
+    : "Walk to the pulley frame and operate the pulleys.";
+  stationNote.textContent = leversDone()
+    ? "The pulley frame is open. Finish the pulley jobs to open the door."
+    : "Finish the three jobs for each lever class. The pulley frame opens after that.";
+  leverJobGoal.textContent = job.station === "lever" ? job.goal : "This station is for the lever jobs. The current job is at the pulley frame.";
+  pulleyJobGoal.textContent = job.station === "pulley" ? job.goal : "Finish the lever jobs before this pulley job.";
+}
+
+function applyCurrentJob() {
+  const job = currentJob();
+  setResult(leverJobResult, "", false);
+  setResult(pulleyJobResult, "", false);
+  if (!job) {
+    window.leverLab.clearJob();
+    window.pulleyLab.clearJob();
+    renderBoard();
+    return;
+  }
+  if (job.station === "lever") {
+    window.leverLab.applySetup({
+      fulcrum: job.start.fulcrum,
+      loadPos: job.start.loadPos,
+      effortPos: job.start.effortPos,
+      loadN: job.loadN,
+      lockedClass: job.leverClass,
+      lockLoad: true,
+    });
+  } else {
+    window.pulleyLab.applySetup({
+      loadN: job.loadN,
+      rise: job.rise,
+      strands: job.strands,
+      lockLoad: true,
+      maxPulleys: job.maxPulleys || 0,
+      maxRope: job.maxRope || 0,
+      maxEffort: job.maxEffort || 0,
+    });
+  }
+  renderBoard();
+}
+
+function completeJob(job) {
+  if (!progress.done.includes(job.id)) progress.done.push(job.id);
+  saveProgress();
+  const next = currentJob();
+  const message = next
+    ? `Job finished. Next: ${next.title}.`
+    : "Job finished. Every job is done. Go back and walk to the door.";
+  applyCurrentJob();
+  if (job.station === "lever") setResult(leverJobResult, message, true);
+  else setResult(pulleyJobResult, message, true);
+}
+
+function onLeverAttempt() {
+  const job = currentJob();
+  if (!job || job.station !== "lever") {
+    setResult(leverJobResult, "The lever moved. Check the effort force, the arms, and the distances.", true);
+    return;
+  }
+  const reasons = leverReasons(job, window.leverLab.getState());
+  if (reasons.length) {
+    setResult(leverJobResult, reasons.join(" "), false);
+    return;
+  }
+  completeJob(job);
+}
+
+function onPulleyAttempt() {
+  const job = currentJob();
+  if (!job || job.station !== "pulley") {
+    setResult(pulleyJobResult, "The load rose. Check the effort force and the rope pulled.", true);
+    return;
+  }
+  const reasons = pulleyReasons(job, window.pulleyLab.getState());
+  if (reasons.length) {
+    setResult(pulleyJobResult, reasons.join(" "), false);
+    return;
+  }
+  completeJob(job);
+}
+
+function stationOpen(station) {
+  if (station === "lever") return true;
+  if (station === "pulley") return leversDone();
+  return false;
+}
+
+function markDoorOpened() {
+  if (!allDone()) return false;
+  progress.finished = true;
+  saveProgress();
+  renderBoard();
+  return true;
+}
+
+loadProgress();
+applyCurrentJob();
+
+window.workshopGame = {
+  currentJob,
+  stationOpen,
+  leversDone,
+  allDone,
+  markDoorOpened,
+  onLeverAttempt,
+  onPulleyAttempt,
+  applyCurrentJob,
+  getState() {
+    return {
+      done: progress.done.slice(),
+      current: currentJob() ? currentJob().id : null,
+      finished: progress.finished,
+      leversDone: leversDone(),
+      allDone: allDone(),
+    };
+  },
+  resetProgress() {
+    progress.done = [];
+    progress.finished = false;
+    saveProgress();
+    applyCurrentJob();
+  },
+};
