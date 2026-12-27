@@ -9,6 +9,16 @@ const LOADS = [
   { n: 50, name: "Heavy", detail: "50 N crate" },
   { n: 100, name: "Very heavy", detail: "100 N crate" },
 ];
+const CLASSES = [
+  { n: 1, name: "Class 1", detail: "Fulcrum in the middle" },
+  { n: 2, name: "Class 2", detail: "Load in the middle" },
+  { n: 3, name: "Class 3", detail: "Effort in the middle" },
+];
+const CLASS_STARTS = {
+  1: { fulcrum: 0.6, loadPos: 0.2, effortPos: 1.8 },
+  2: { fulcrum: 0.2, loadPos: 0.7, effortPos: 1.8 },
+  3: { fulcrum: 0.2, effortPos: 0.7, loadPos: 1.8 },
+};
 
 const DEFAULTS = {
   leverLeft: 0.5,
@@ -16,6 +26,9 @@ const DEFAULTS = {
   loadPos: 0.2,
   effortPos: 1.8,
   loadN: 50,
+  lockedClass: 0,
+  lockLoad: false,
+  workSide: -1,
 };
 
 const SCALE = 280;
@@ -27,6 +40,9 @@ const equationText = document.getElementById("equationText");
 const noticeText = document.getElementById("noticeText");
 const stageHint = document.getElementById("stageHint");
 const loadChoices = document.getElementById("loadChoices");
+const classChoices = document.getElementById("classChoices");
+const classHelp = document.getElementById("classHelp");
+const leverLoadHelp = document.getElementById("leverLoadHelp");
 const fulcrumSlider = document.getElementById("fulcrumSlider");
 const loadSlider = document.getElementById("loadSlider");
 const effortSlider = document.getElementById("effortSlider");
@@ -43,6 +59,7 @@ const state = {
   selected: "fulcrum",
   anim: null,
   handles: {},
+  jobStart: null,
 };
 
 function snap(value) {
@@ -74,11 +91,21 @@ function formatMA(value) {
 }
 
 function loadArm() {
-  return roundPos(state.fulcrum - state.loadPos);
+  return roundPos(Math.abs(state.fulcrum - state.loadPos));
 }
 
 function effortArm() {
-  return roundPos(state.effortPos - state.fulcrum);
+  return roundPos(Math.abs(state.effortPos - state.fulcrum));
+}
+
+function leverClass() {
+  const loadOffset = state.loadPos - state.fulcrum;
+  const effortOffset = state.effortPos - state.fulcrum;
+  if (loadOffset === 0 || effortOffset === 0) return 0;
+  if (Math.sign(loadOffset) !== Math.sign(effortOffset)) return 1;
+  if (Math.abs(loadOffset) < Math.abs(effortOffset)) return 2;
+  if (Math.abs(effortOffset) < Math.abs(loadOffset)) return 3;
+  return 0;
 }
 
 function effortForce() {
@@ -97,17 +124,90 @@ function loadTravel() {
   return loadArm() * LIFT_ANGLE;
 }
 
+function liftSign() {
+  return state.loadPos < state.fulcrum ? 1 : -1;
+}
+
+function effortGoesDown() {
+  return leverClass() === 1;
+}
+
+function placeOnSide(pos, side) {
+  if (side < 0) return roundPos(clamp(snap(pos), 0.1, state.fulcrum - MIN_ARM));
+  return roundPos(clamp(snap(pos), state.fulcrum + MIN_ARM, LEVER_LENGTH - 0.1));
+}
+
+function separateFrom(pos, other) {
+  if (Math.abs(pos - other) >= MIN_ARM) return pos;
+  const dir = pos <= other ? -1 : 1;
+  const next = roundPos(other + dir * MIN_ARM);
+  if (next >= 0.1 && next <= LEVER_LENGTH - 0.1) return next;
+  return roundPos(other - dir * MIN_ARM);
+}
+
+function keepLockedClass() {
+  if (!state.lockedClass) return;
+  const side = state.workSide || (state.loadPos < state.fulcrum ? -1 : 1);
+  state.workSide = side;
+  state.fulcrum = roundPos(clamp(snap(state.fulcrum), 0.1 + MIN_ARM, LEVER_LENGTH - 0.1 - MIN_ARM));
+
+  if (state.lockedClass === 1) {
+    state.loadPos = placeOnSide(state.loadPos, side);
+    state.effortPos = placeOnSide(state.effortPos, -side);
+    return;
+  }
+
+  state.loadPos = placeOnSide(state.loadPos, side);
+  state.effortPos = placeOnSide(state.effortPos, side);
+  const loadDist = Math.abs(state.loadPos - state.fulcrum);
+  const effortDist = Math.abs(state.effortPos - state.fulcrum);
+
+  if (state.lockedClass === 2 && loadDist >= effortDist) {
+    const closer = roundPos(effortDist - MIN_ARM);
+    if (closer >= MIN_ARM) {
+      state.loadPos = side < 0 ? roundPos(state.fulcrum - closer) : roundPos(state.fulcrum + closer);
+    } else {
+      state.effortPos = side < 0
+        ? roundPos(Math.max(0.1, state.loadPos - MIN_ARM))
+        : roundPos(Math.min(LEVER_LENGTH - 0.1, state.loadPos + MIN_ARM));
+    }
+  }
+
+  if (state.lockedClass === 3 && effortDist >= loadDist) {
+    const closer = roundPos(loadDist - MIN_ARM);
+    if (closer >= MIN_ARM) {
+      state.effortPos = side < 0 ? roundPos(state.fulcrum - closer) : roundPos(state.fulcrum + closer);
+    } else {
+      state.loadPos = side < 0
+        ? roundPos(Math.max(0.1, state.effortPos - MIN_ARM))
+        : roundPos(Math.min(LEVER_LENGTH - 0.1, state.effortPos + MIN_ARM));
+    }
+  }
+}
+
 function constrainPositions() {
   state.leverLeft = roundPos(clamp(snap(state.leverLeft), 0.1, BENCH_LENGTH - LEVER_LENGTH - 0.1));
-  state.loadPos = roundPos(clamp(snap(state.loadPos), 0.1, LEVER_LENGTH - MIN_ARM * 2));
-  state.effortPos = roundPos(clamp(snap(state.effortPos), state.loadPos + MIN_ARM * 2, LEVER_LENGTH - 0.1));
-  state.fulcrum = roundPos(clamp(
-    snap(state.fulcrum),
-    state.loadPos + MIN_ARM,
-    state.effortPos - MIN_ARM
-  ));
-  state.loadPos = roundPos(clamp(state.loadPos, 0.1, state.fulcrum - MIN_ARM));
-  state.effortPos = roundPos(clamp(state.effortPos, state.fulcrum + MIN_ARM, LEVER_LENGTH - 0.1));
+  state.fulcrum = roundPos(clamp(snap(state.fulcrum), 0.1 + MIN_ARM, LEVER_LENGTH - 0.1 - MIN_ARM));
+  state.loadPos = roundPos(clamp(snap(state.loadPos), 0.1, LEVER_LENGTH - 0.1));
+  state.effortPos = roundPos(clamp(snap(state.effortPos), 0.1, LEVER_LENGTH - 0.1));
+
+  if (Math.abs(state.loadPos - state.fulcrum) < MIN_ARM) {
+    state.loadPos = state.loadPos < state.fulcrum
+      ? roundPos(state.fulcrum - MIN_ARM)
+      : roundPos(state.fulcrum + MIN_ARM);
+  }
+  if (Math.abs(state.effortPos - state.fulcrum) < MIN_ARM) {
+    state.effortPos = state.effortPos < state.fulcrum
+      ? roundPos(state.fulcrum - MIN_ARM)
+      : roundPos(state.fulcrum + MIN_ARM);
+  }
+  state.loadPos = separateFrom(state.loadPos, state.effortPos);
+  if (Math.abs(state.loadPos - state.fulcrum) < MIN_ARM) {
+    state.loadPos = state.loadPos < state.fulcrum
+      ? roundPos(state.fulcrum - MIN_ARM)
+      : roundPos(state.fulcrum + MIN_ARM);
+  }
+  keepLockedClass();
 }
 
 function leverPoint(along, height) {
@@ -313,8 +413,11 @@ function drawEffort() {
   const cy = 0.25 - d * Math.sin(state.tilt);
   const upX = Math.sin(state.tilt);
   const upY = Math.cos(state.tilt);
+  const pushDown = effortGoesDown();
   const base = project({ x: cx + upX * 0.02, y: cy + upY * 0.02, z: 0 });
-  const tip = project({ x: cx + upX * 0.28, y: cy + upY * 0.28, z: 0 });
+  const tip = pushDown
+    ? project({ x: cx + upX * 0.28, y: cy + upY * 0.28, z: 0 })
+    : project({ x: cx - upX * 0.22, y: cy - upY * 0.22, z: 0 });
   ctx.strokeStyle = "#1f6feb";
   ctx.fillStyle = "#1f6feb";
   ctx.lineWidth = 4;
@@ -341,7 +444,7 @@ function drawEffort() {
   ctx.fillStyle = "#1f6feb";
   ctx.font = "700 16px Segoe UI, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("Push", tip.x, tip.y - 16);
+  ctx.fillText(pushDown ? "Push" : "Lift", tip.x, tip.y + (pushDown ? -16 : 24));
   ctx.textAlign = "left";
   state.handles.effort = tip;
 }
@@ -368,10 +471,11 @@ function drawArms() {
     ctx.textAlign = "left";
   }
 
+  const sameSide = Math.sign(state.loadPos - state.fulcrum) === Math.sign(state.effortPos - state.fulcrum);
   const shortLoad = loadArm() < 0.45;
   const shortEffort = effortArm() < 0.45;
   bracket(loadA, fulc, "#c45c26", `Load arm ${formatM(loadArm())}`, shortLoad ? 40 : 22);
-  bracket(fulc, effortA, "#1f6feb", `Effort arm ${formatM(effortArm())}`, shortEffort ? 40 : 22);
+  bracket(fulc, effortA, "#1f6feb", `Effort arm ${formatM(effortArm())}`, sameSide || shortEffort ? 58 : 22);
 }
 
 function drawTravel() {
@@ -404,7 +508,9 @@ function drawLabels() {
   ctx.font = "700 16px Segoe UI, sans-serif";
   ctx.textAlign = "center";
   const fulc = state.handles.fulcrum;
-  if (fulc) ctx.fillText("Fulcrum", fulc.x - 78, fulc.y + 14);
+  if (fulc) ctx.fillText("Fulcrum", fulc.x, fulc.y + 28);
+  const klass = leverClass();
+  if (klass) ctx.fillText(`Class ${klass} lever`, canvas.width / 2, 58);
   ctx.textAlign = "left";
 }
 
@@ -431,26 +537,34 @@ function draw() {
 }
 
 function noticeForSetup() {
+  const klass = leverClass();
   const ma = mechanicalAdvantage();
+  if (klass === 2) {
+    return `This is a class 2 lever: the load is between the fulcrum and the effort. The effort arm is longer, so the mechanical advantage is ${formatMA(ma)}. You lift with less force, and your hands travel farther than the load.`;
+  }
+  if (klass === 3) {
+    return `This is a class 3 lever: the effort is between the fulcrum and the load. The effort arm is shorter, so the mechanical advantage is ${formatMA(ma)}. You lift with more force, and the load moves farther and faster than your hands.`;
+  }
   if (ma > 1.05) {
-    return `The effort arm is longer than the load arm, so the mechanical advantage is ${formatMA(ma)}. You push with less force than the load, but your hand travels farther and the load rises more slowly.`;
+    return `This is a class 1 lever. The effort arm is longer than the load arm, so the mechanical advantage is ${formatMA(ma)}. You push with less force than the load, but your hand travels farther and the load rises more slowly.`;
   }
   if (ma < 0.95) {
-    return `The effort arm is shorter than the load arm, so the mechanical advantage is ${formatMA(ma)}. You push harder than the load, and the load moves farther and faster than your hand.`;
+    return `This is a class 1 lever. The effort arm is shorter than the load arm, so the mechanical advantage is ${formatMA(ma)}. You push harder than the load, and the load moves farther and faster than your hand.`;
   }
-  return "The arms are nearly equal, so the mechanical advantage is about 1. The effort force matches the load, and both ends travel about the same distance.";
+  return "This is a class 1 lever. The arms are nearly equal, so the mechanical advantage is about 1. The effort force matches the load, and both ends travel about the same distance.";
+}
+
+function classHelpText() {
+  if (state.lockedClass === 1) return "This job uses a class 1 lever. Keep the fulcrum between the load and the effort.";
+  if (state.lockedClass === 2) return "This job uses a class 2 lever. Keep the load between the fulcrum and the effort.";
+  if (state.lockedClass === 3) return "This job uses a class 3 lever. Keep the effort between the fulcrum and the load.";
+  return "Class 1 has the fulcrum between the load and the effort. Class 2 has the load in the middle. Class 3 has the effort in the middle.";
 }
 
 function updatePanel() {
   constrainPositions();
-  fulcrumSlider.min = String(Math.round((state.loadPos + MIN_ARM) * 100));
-  fulcrumSlider.max = String(Math.round((state.effortPos - MIN_ARM) * 100));
   fulcrumSlider.value = String(Math.round(state.fulcrum * 100));
-  loadSlider.min = "10";
-  loadSlider.max = String(Math.round((state.fulcrum - MIN_ARM) * 100));
   loadSlider.value = String(Math.round(state.loadPos * 100));
-  effortSlider.min = String(Math.round((state.fulcrum + MIN_ARM) * 100));
-  effortSlider.max = "190";
   effortSlider.value = String(Math.round(state.effortPos * 100));
 
   fulcrumValue.textContent = formatM(state.fulcrum);
@@ -458,6 +572,7 @@ function updatePanel() {
   effortPosValue.textContent = formatM(state.effortPos);
 
   const rows = [
+    ["Lever class", `Class ${leverClass()}`],
     ["Load", formatN(state.loadN)],
     ["Effort force", formatN(effortForce())],
     ["Load arm", formatM(loadArm())],
@@ -485,6 +600,11 @@ function updatePanel() {
     .join("");
 
   noticeText.textContent = noticeForSetup();
+  classHelp.textContent = classHelpText();
+  leverLoadHelp.textContent = state.lockLoad
+    ? "This job sets the load. Change the lever setup so the job can be finished."
+    : "Choose how heavy the crate is. A heavier load needs more effort, or a longer effort arm.";
+  if (!state.anim) pushBtn.textContent = effortGoesDown() ? "Push to lift" : "Lift the load";
   stageHint.textContent =
     state.selected === "lever"
       ? "Drag the plank to place the lever on the bench. The arms stay the same."
@@ -500,7 +620,7 @@ function stopAnimation() {
   state.anim = null;
   state.tilt = 0;
   pushBtn.disabled = false;
-  pushBtn.textContent = "Push to lift";
+  pushBtn.textContent = effortGoesDown() ? "Push to lift" : "Lift the load";
 }
 
 function startPush() {
@@ -516,30 +636,63 @@ function stepPush(now) {
   if (!state.anim) return;
   const t = clamp((now - state.anim.start) / state.anim.duration, 0, 1);
   const wave = t < 0.55 ? t / 0.55 : 1 - (t - 0.55) / 0.45;
-  state.tilt = LIFT_ANGLE * wave;
+  state.tilt = liftSign() * LIFT_ANGLE * wave;
   draw();
   if (t < 1) {
     requestAnimationFrame(stepPush);
   } else {
     stopAnimation();
     draw();
+    if (window.workshopGame && window.workshopGame.onLeverAttempt) window.workshopGame.onLeverAttempt();
   }
 }
 
 function buildLoadChoices() {
   loadChoices.innerHTML = "";
-  for (const load of LOADS) {
+  const loads = state.lockLoad ? [{ n: state.loadN, name: "Job load", detail: `${state.loadN} N` }] : LOADS;
+  for (const load of loads) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice" + (load.n === state.loadN ? " is-active" : "");
+    button.disabled = state.lockLoad;
     button.innerHTML = `<strong>${load.name}</strong><span>${load.detail}</span>`;
     button.addEventListener("click", () => {
+      if (state.lockLoad) return;
       state.loadN = load.n;
       stopAnimation();
       buildLoadChoices();
       render();
     });
     loadChoices.appendChild(button);
+  }
+}
+
+function applyClassStart(klass) {
+  const start = CLASS_STARTS[klass];
+  state.fulcrum = start.fulcrum;
+  state.loadPos = start.loadPos;
+  state.effortPos = start.effortPos;
+  state.workSide = state.loadPos < state.fulcrum ? -1 : 1;
+  state.selected = "fulcrum";
+}
+
+function buildClassChoices() {
+  classChoices.innerHTML = "";
+  for (const item of CLASSES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    const active = (state.lockedClass || leverClass()) === item.n;
+    button.className = "choice" + (active ? " is-active" : "");
+    button.disabled = Boolean(state.lockedClass) && state.lockedClass !== item.n;
+    button.innerHTML = `<strong>${item.name}</strong><span>${item.detail}</span>`;
+    button.addEventListener("click", () => {
+      if (state.lockedClass) return;
+      stopAnimation();
+      applyClassStart(item.n);
+      buildClassChoices();
+      render();
+    });
+    classChoices.appendChild(button);
   }
 }
 
@@ -569,7 +722,9 @@ function onPointerMove(event) {
     const pointer = pointerOnCanvas(event);
     state.leverLeft = state.dragStartLeft + (pointer.x - state.dragPointerX) / SCALE;
   }
+  if (!state.lockedClass) state.workSide = state.loadPos < state.fulcrum ? -1 : 1;
   render();
+  buildClassChoices();
 }
 
 function onPointerUp(event) {
@@ -578,6 +733,7 @@ function onPointerUp(event) {
   canvas.classList.remove("is-dragging");
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   render();
+  buildClassChoices();
 }
 
 fulcrumSlider.addEventListener("input", () => {
@@ -585,13 +741,16 @@ fulcrumSlider.addEventListener("input", () => {
   state.fulcrum = Number(fulcrumSlider.value) / 100;
   state.selected = "fulcrum";
   render();
+  buildClassChoices();
 });
 
 loadSlider.addEventListener("input", () => {
   stopAnimation();
   state.loadPos = Number(loadSlider.value) / 100;
   state.selected = "load";
+  if (!state.lockedClass) state.workSide = state.loadPos < state.fulcrum ? -1 : 1;
   render();
+  buildClassChoices();
 });
 
 effortSlider.addEventListener("input", () => {
@@ -599,14 +758,20 @@ effortSlider.addEventListener("input", () => {
   state.effortPos = Number(effortSlider.value) / 100;
   state.selected = "effort";
   render();
+  buildClassChoices();
 });
 
 pushBtn.addEventListener("click", startPush);
 resetBtn.addEventListener("click", () => {
-  Object.assign(state, DEFAULTS);
+  if (state.jobStart) {
+    Object.assign(state, state.jobStart);
+  } else {
+    Object.assign(state, DEFAULTS);
+  }
   state.selected = "fulcrum";
   stopAnimation();
   buildLoadChoices();
+  buildClassChoices();
   render();
 });
 
@@ -624,16 +789,54 @@ canvas.addEventListener("keydown", (event) => {
     if (state.selected === "load") state.loadPos += dir;
     if (state.selected === "effort") state.effortPos += dir;
     if (state.selected === "lever") state.leverLeft += dir;
+    if (!state.lockedClass) state.workSide = state.loadPos < state.fulcrum ? -1 : 1;
     render();
+    buildClassChoices();
     event.preventDefault();
   }
 });
 
 buildLoadChoices();
+buildClassChoices();
 render();
 
 window.leverLab = {
   refresh() {
+    buildLoadChoices();
+    buildClassChoices();
+    render();
+  },
+  applySetup(setup) {
+    stopAnimation();
+    state.leverLeft = setup.leverLeft ?? 0.5;
+    state.fulcrum = setup.fulcrum;
+    state.loadPos = setup.loadPos;
+    state.effortPos = setup.effortPos;
+    state.loadN = setup.loadN;
+    state.lockedClass = setup.lockedClass || 0;
+    state.lockLoad = Boolean(setup.lockLoad);
+    state.workSide = setup.loadPos < setup.fulcrum ? -1 : 1;
+    state.jobStart = {
+      leverLeft: state.leverLeft,
+      fulcrum: state.fulcrum,
+      loadPos: state.loadPos,
+      effortPos: state.effortPos,
+      loadN: state.loadN,
+      lockedClass: state.lockedClass,
+      lockLoad: state.lockLoad,
+      workSide: state.workSide,
+    };
+    state.selected = "fulcrum";
+    buildLoadChoices();
+    buildClassChoices();
+    render();
+  },
+  clearJob() {
+    state.lockedClass = 0;
+    state.lockLoad = false;
+    state.jobStart = null;
+    buildLoadChoices();
+    buildClassChoices();
     render();
   },
   getState() {
@@ -643,6 +846,7 @@ window.leverLab = {
       loadPos: state.loadPos,
       effortPos: state.effortPos,
       loadN: state.loadN,
+      leverClass: leverClass(),
       loadArm: loadArm(),
       effortArm: effortArm(),
       effortForce: effortForce(),
