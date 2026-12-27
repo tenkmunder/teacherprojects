@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Light Ray Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Science simulation</p>
+          <h1>Light Ray Lab</h1>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Lab mode">
+        <button class="tab is-active" type="button" data-mode="reflection" aria-pressed="true">Reflection</button>
+        <button class="tab" type="button" data-mode="refraction" aria-pressed="false">Refraction</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="stage-panel">
+        <div class="stage-toolbar">
+          <p id="stageHint">Drag the sun to change where the light hits.</p>
+          <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="labCanvas" width="960" height="620" tabindex="0" aria-label="Ray diagram. Drag the sun to change the light."></canvas>
+        </div>
+        <p class="legend">
+          <span><i class="swatch incident"></i> Incident ray</span>
+          <span><i class="swatch reflected"></i> Reflected ray</span>
+          <span><i class="swatch refracted"></i> Refracted ray</span>
+          <span><i class="swatch normal"></i> Normal</span>
+        </p>
+      </section>
+
+      <aside class="controls">
+        <section class="card" id="reflectionControls">
+          <h2>Surface</h2>
+          <div class="choice-grid" id="surfaceChoices"></div>
+          <label class="check">
+            <input type="checkbox" id="showScatter" checked />
+            Show scattered rays on rough surfaces
+          </label>
+        </section>
+
+        <section class="card hidden" id="refractionControls" hidden>
+          <h2>Mediums</h2>
+          <label class="field">
+            First medium
+            <select id="mediumTop"></select>
+          </label>
+          <label class="field">
+            Second medium
+            <select id="mediumBottom"></select>
+          </label>
+          <label class="field">
+            Angle of incidence
+            <input type="range" id="incidenceSlider" min="0" max="85" step="1" value="40" />
+            <span class="slider-value" id="incidenceValue">40°</span>
+          </label>
+          <p class="help" id="mediumHelp">Light travels from the first medium into the second.</p>
+        </section>
+
+        <section class="card measurements" aria-live="polite">
+          <h2>Measurements</h2>
+          <dl id="readout"></dl>
+        </section>
+
+        <section class="card">
+          <h2>What to notice</h2>
+          <p id="noticeText"></p>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
