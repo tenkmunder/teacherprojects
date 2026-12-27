@@ -3,17 +3,17 @@ window.LASER_LEVELS = [
     "id": 1,
     "title": "Clear shot 1",
     "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "hint": "Drag the gold handle, or use the aim slider, until the beam crosses the target.",
     "laser": {
       "x": 90,
-      "y": 100,
-      "angle": 32.2,
+      "y": 150,
+      "angle": 52,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 130,
+      "y": 430,
       "r": 22
     },
     "walls": [],
@@ -26,17 +26,17 @@ window.LASER_LEVELS = [
     "id": 2,
     "title": "Clear shot 2",
     "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "hint": "Drag the gold handle, or use the aim slider, until the beam crosses the target.",
     "laser": {
-      "x": 470,
-      "y": 520,
-      "angle": 271.1,
+      "x": 90,
+      "y": 370,
+      "angle": 18.1,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 202,
-      "y": 90,
+      "x": 860,
+      "y": 180,
       "r": 22
     },
     "walls": [],
@@ -47,3858 +47,7725 @@ window.LASER_LEVELS = [
   },
   {
     "id": 3,
-    "title": "Clear shot 3",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 1",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 870,
-      "y": 138,
-      "angle": 196.4,
+      "x": 84,
+      "y": 250,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 110,
-      "y": 408,
-      "r": 22
+      "x": 860,
+      "y": 88,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 170,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 280,
+        "y": 250,
+        "angle": 169,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 280,
+        "y": 88,
+        "angle": 285,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 4,
-    "title": "Clear shot 4",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 2",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 264,
-      "y": 80,
-      "angle": 82.8,
+      "x": 84,
+      "y": 278,
+      "angle": 24,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 712,
-      "y": 510,
-      "r": 22
+      "x": 860,
+      "y": 512,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 48,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 306,
+        "y": 278,
+        "angle": 87,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 306,
+        "y": 512,
+        "angle": 203,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 5,
-    "title": "Clear shot 5",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 3",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 90,
-      "y": 164,
-      "angle": 53.3,
+      "x": 84,
+      "y": 306,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 318,
-      "r": 22
+      "y": 88,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 170,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 332,
+        "y": 306,
+        "angle": 169,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 332,
+        "y": 88,
+        "angle": 285,
+        "length": 88,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 6,
-    "title": "Clear shot 6",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 4",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 470,
-      "y": 520,
-      "angle": 292.1,
+      "x": 84,
+      "y": 334,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 410,
-      "y": 90,
-      "r": 22
+      "x": 860,
+      "y": 512,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 48,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 280,
+        "y": 334,
+        "angle": 79,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 280,
+        "y": 512,
+        "angle": 195,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 7,
-    "title": "Clear shot 7",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 5",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 870,
-      "y": 194,
-      "angle": 206.2,
+      "x": 84,
+      "y": 250,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 110,
-      "y": 284,
-      "r": 22
+      "x": 860,
+      "y": 88,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 170,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 306,
+        "y": 250,
+        "angle": 169,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 306,
+        "y": 88,
+        "angle": 285,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 8,
-    "title": "Clear shot 8",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 6",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 336,
-      "y": 80,
-      "angle": 90,
+      "x": 84,
+      "y": 278,
+      "angle": 24,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 648,
-      "y": 510,
-      "r": 22
+      "x": 860,
+      "y": 512,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 48,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 332,
+        "y": 278,
+        "angle": 87,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 332,
+        "y": 512,
+        "angle": 203,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 9,
-    "title": "Clear shot 9",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 7",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 90,
-      "y": 228,
-      "angle": 34.4,
+      "x": 84,
+      "y": 306,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 166,
-      "r": 22
+      "y": 88,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 170,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 280,
+        "y": 306,
+        "angle": 169,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 280,
+        "y": 88,
+        "angle": 285,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 10,
-    "title": "Clear shot 10",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 8",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 470,
-      "y": 520,
-      "angle": 331,
+      "x": 84,
+      "y": 334,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 618,
-      "y": 90,
-      "r": 22
+      "x": 860,
+      "y": 512,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 48,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 306,
+        "y": 334,
+        "angle": 79,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 306,
+        "y": 512,
+        "angle": 195,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 11,
-    "title": "Clear shot 11",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 9",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 870,
+      "x": 84,
       "y": 250,
-      "angle": 196,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 110,
-      "y": 440,
-      "r": 22
+      "x": 860,
+      "y": 88,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 170,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 332,
+        "y": 250,
+        "angle": 169,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 332,
+        "y": 88,
+        "angle": 285,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 12,
-    "title": "Clear shot 12",
-    "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle on the laser, or use the aim slider.",
+    "title": "Around the block 10",
+    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
+    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
     "laser": {
-      "x": 408,
-      "y": 80,
-      "angle": 100.7,
+      "x": 84,
+      "y": 278,
+      "angle": 24,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 584,
-      "y": 510,
-      "r": 22
+      "x": 860,
+      "y": 512,
+      "r": 20
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 500,
+        "y": 48,
+        "w": 36,
+        "h": 300
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 280,
+        "y": 278,
+        "angle": 87,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 280,
+        "y": 512,
+        "angle": 203,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
     "inventory": 0,
-    "band": "Aim"
+    "band": "Obstacles"
   },
   {
     "id": 13,
-    "title": "First bounce 1",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 1",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 90,
-      "y": 150,
-      "angle": 0,
+      "x": 78,
+      "y": 90,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 510,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 150,
-        "angle": 79,
-        "length": 96,
-        "movable": false,
+        "x": 250,
+        "y": 90,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 250,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 14,
-    "title": "First bounce 2",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 2",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 248,
-      "y": 514,
-      "angle": 270,
+      "x": 78,
+      "y": 118,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 100,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 248,
-        "y": 300,
-        "angle": 84,
-        "length": 96,
-        "movable": false,
+        "x": 274,
+        "y": 118,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 274,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 15,
-    "title": "First bounce 3",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 3",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 870,
-      "y": 230,
-      "angle": 180,
+      "x": 78,
+      "y": 146,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 86,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 230,
-        "angle": 269,
-        "length": 96,
-        "movable": false,
+        "x": 298,
+        "y": 146,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 298,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 16,
-    "title": "First bounce 4",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 4",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 404,
-      "y": 86,
-      "angle": 90,
+      "x": 78,
+      "y": 174,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 404,
-        "y": 300,
-        "angle": 274,
-        "length": 96,
-        "movable": false,
+        "x": 322,
+        "y": 174,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 322,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 17,
-    "title": "First bounce 5",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 5",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 90,
-      "y": 310,
-      "angle": 0,
+      "x": 78,
+      "y": 202,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 86,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 310,
-        "angle": 169,
-        "length": 96,
-        "movable": false,
+        "x": 250,
+        "y": 202,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 250,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 18,
-    "title": "First bounce 6",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 6",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 560,
-      "y": 514,
-      "angle": 270,
+      "x": 78,
+      "y": 230,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 100,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 560,
-        "y": 300,
-        "angle": 84,
-        "length": 96,
-        "movable": false,
+        "x": 274,
+        "y": 230,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 274,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 19,
-    "title": "First bounce 7",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 7",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 870,
-      "y": 390,
-      "angle": 180,
+      "x": 78,
+      "y": 90,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 510,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 390,
-        "angle": 359,
-        "length": 96,
-        "movable": false,
+        "x": 298,
+        "y": 90,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 298,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 20,
-    "title": "First bounce 8",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Blocked lane 8",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 716,
-      "y": 86,
-      "angle": 90,
+      "x": 78,
+      "y": 118,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 100,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 716,
-        "y": 300,
-        "angle": 184,
-        "length": 96,
-        "movable": false,
+        "x": 322,
+        "y": 118,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 322,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 21,
-    "title": "First bounce 9",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 1",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 90,
-      "y": 150,
-      "angle": 0,
+      "x": 78,
+      "y": 146,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 86,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 150,
-        "angle": 169,
-        "length": 96,
-        "movable": false,
+        "x": 250,
+        "y": 146,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 250,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 500,
+        "angle": 42,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 22,
-    "title": "First bounce 10",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 2",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 248,
-      "y": 514,
-      "angle": 270,
+      "x": 78,
+      "y": 174,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 248,
-        "y": 300,
-        "angle": 354,
-        "length": 96,
-        "movable": false,
+        "x": 274,
+        "y": 174,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 274,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 86,
+        "angle": 42,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 23,
-    "title": "First bounce 11",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 3",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 870,
-      "y": 230,
-      "angle": 180,
+      "x": 78,
+      "y": 202,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 86,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 480,
-        "y": 230,
-        "angle": 269,
-        "length": 96,
-        "movable": false,
+        "x": 298,
+        "y": 202,
+        "angle": 71,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 298,
+        "y": 500,
+        "angle": 259,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 500,
+        "angle": 42,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 24,
-    "title": "First bounce 12",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 4",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 404,
-      "y": 86,
-      "angle": 90,
+      "x": 78,
+      "y": 230,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 100,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [
       {
-        "x": 404,
-        "y": 300,
-        "angle": 184,
-        "length": 96,
-        "movable": false,
+        "x": 322,
+        "y": 230,
+        "angle": 161,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 322,
+        "y": 86,
+        "angle": 349,
+        "length": 88,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 86,
+        "angle": 42,
+        "length": 88,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Bounce"
+    "band": "Mirror routes"
   },
   {
     "id": 25,
-    "title": "First bounce 13",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 5",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 90,
-      "y": 310,
-      "angle": 0,
+      "x": 78,
+      "y": 90,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 510,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 480,
-        "y": 310,
-        "angle": 79,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
       }
     ],
+    "mirrors": [],
     "portals": [],
-    "inventory": 0,
-    "band": "Bounce"
+    "inventory": 3,
+    "band": "Mirror routes"
   },
   {
     "id": 26,
-    "title": "First bounce 14",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 6",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 560,
-      "y": 514,
-      "angle": 270,
+      "x": 78,
+      "y": 118,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 100,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 560,
-        "y": 300,
-        "angle": 84,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
       }
     ],
+    "mirrors": [],
     "portals": [],
-    "inventory": 0,
-    "band": "Bounce"
+    "inventory": 3,
+    "band": "Mirror routes"
   },
   {
     "id": 27,
-    "title": "First bounce 15",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 7",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 870,
-      "y": 390,
-      "angle": 180,
+      "x": 78,
+      "y": 146,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 86,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 480,
-        "y": 390,
-        "angle": 269,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
       }
     ],
+    "mirrors": [],
     "portals": [],
-    "inventory": 0,
-    "band": "Bounce"
+    "inventory": 3,
+    "band": "Mirror routes"
   },
   {
     "id": 28,
-    "title": "First bounce 16",
-    "goal": "Rotate the mirror so the beam bounces onto the target.",
-    "hint": "Select the mirror, then drag its round handle or use Rotate.",
+    "title": "Three mirrors 8",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 716,
-      "y": 86,
-      "angle": 90,
+      "x": 78,
+      "y": 174,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 300,
-      "r": 22
+      "x": 870,
+      "y": 86,
+      "r": 18
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 716,
-        "y": 300,
-        "angle": 274,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
       }
     ],
+    "mirrors": [],
     "portals": [],
-    "inventory": 0,
-    "band": "Bounce"
+    "inventory": 3,
+    "band": "Mirror routes"
   },
   {
     "id": 29,
-    "title": "Place and turn 1",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Three mirrors 9",
+    "goal": "Route the beam around the obstacles. More than one mirror is required.",
+    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 90,
-      "y": 120,
-      "angle": 0,
+      "x": 78,
+      "y": 202,
+      "angle": 14,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 280,
-      "y": 84,
-      "r": 22
+      "x": 870,
+      "y": 500,
+      "r": 18
     },
-    "walls": [],
+    "walls": [
+      {
+        "x": 430,
+        "y": 160,
+        "w": 28,
+        "h": 280
+      },
+      {
+        "x": 610,
+        "y": 180,
+        "w": 24,
+        "h": 160
+      }
+    ],
     "mirrors": [],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 3,
+    "band": "Mirror routes"
   },
   {
     "id": 30,
-    "title": "Place and turn 2",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 1",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 175,
-      "angle": 0,
+      "x": 76,
+      "y": 500,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 360,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 90,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 486,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 102,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 31,
-    "title": "Place and turn 3",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 2",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 230,
-      "angle": 0,
+      "x": 76,
+      "y": 464,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 440,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 130,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 450,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 142,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 32,
-    "title": "Place and turn 4",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 3",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 285,
-      "angle": 0,
+      "x": 76,
+      "y": 428,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 520,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 170,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 414,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 182,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 33,
-    "title": "Place and turn 5",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 4",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 340,
-      "angle": 0,
+      "x": 76,
+      "y": 392,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 600,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 210,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 378,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 222,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 34,
-    "title": "Place and turn 6",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 5",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 395,
-      "angle": 0,
+      "x": 76,
+      "y": 356,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 280,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 90,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 342,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 102,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 35,
-    "title": "Place and turn 7",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 6",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 450,
-      "angle": 0,
+      "x": 76,
+      "y": 500,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 360,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 130,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 486,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 142,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 36,
-    "title": "Place and turn 8",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 7",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 120,
-      "angle": 0,
+      "x": 76,
+      "y": 464,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 440,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 170,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 450,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 182,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 37,
-    "title": "Place and turn 9",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 8",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 175,
-      "angle": 0,
+      "x": 76,
+      "y": 428,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 520,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 210,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 414,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 222,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 38,
-    "title": "Place and turn 10",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 9",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 230,
-      "angle": 0,
+      "x": 76,
+      "y": 392,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 600,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 90,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 378,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 102,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 39,
-    "title": "Place and turn 11",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 10",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 285,
-      "angle": 0,
+      "x": 76,
+      "y": 356,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 280,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 130,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 342,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 142,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 40,
-    "title": "Place and turn 12",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 11",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 340,
-      "angle": 0,
+      "x": 76,
+      "y": 500,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 360,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 170,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 486,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 182,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 41,
-    "title": "Place and turn 13",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 12",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 395,
-      "angle": 0,
+      "x": 76,
+      "y": 464,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 440,
-      "y": 84,
-      "r": 22
+      "x": 880,
+      "y": 210,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 450,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 222,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 42,
-    "title": "Place and turn 14",
-    "goal": "Place the mirror in the beam, then rotate it toward the target.",
-    "hint": "Drag the mirror from the tray onto the glowing beam line, then rotate it.",
+    "title": "Long route 13",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 90,
-      "y": 450,
-      "angle": 0,
+      "x": 76,
+      "y": 428,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 520,
-      "y": 516,
-      "r": 22
+      "x": 880,
+      "y": 90,
+      "r": 16
     },
-    "walls": [],
-    "mirrors": [],
+    "walls": [
+      {
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 414,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 102,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [],
-    "inventory": 1,
-    "band": "Place a mirror"
+    "inventory": 0,
+    "band": "Challenge"
   },
   {
     "id": 43,
-    "title": "Relay bounce 1",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Long route 14",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 80,
-      "y": 130,
-      "angle": 0,
+      "x": 76,
+      "y": 392,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 470,
-      "r": 22
+      "y": 130,
+      "r": 16
     },
     "walls": [
       {
-        "x": 470,
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
         "y": 180,
-        "w": 22,
-        "h": 240
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 320,
-        "y": 130,
-        "angle": 83,
-        "length": 96,
-        "movable": false,
+        "x": 228,
+        "y": 378,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
         "rotatable": true
       },
       {
-        "x": 320,
-        "y": 470,
-        "angle": 191,
-        "length": 96,
-        "movable": false,
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 142,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
         "rotatable": true
       }
     ],
     "portals": [],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Challenge"
   },
   {
     "id": 44,
-    "title": "Relay bounce 2",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Long route 15",
+    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
+    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
     "laser": {
-      "x": 80,
-      "y": 158,
-      "angle": 0,
+      "x": 76,
+      "y": 356,
+      "angle": 16,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 448,
-      "r": 22
-    },
-    "walls": [],
-    "mirrors": [
-      {
-        "x": 356,
-        "y": 158,
-        "angle": 83,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
-      },
-      {
-        "x": 356,
-        "y": 448,
-        "angle": 191,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Two mirrors"
-  },
-  {
-    "id": 45,
-    "title": "Relay bounce 3",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
-    "laser": {
-      "x": 80,
-      "y": 186,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 426,
-      "r": 22
-    },
-    "walls": [],
-    "mirrors": [
-      {
-        "x": 392,
-        "y": 186,
-        "angle": 83,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
-      },
-      {
-        "x": 392,
-        "y": 426,
-        "angle": 191,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Two mirrors"
-  },
-  {
-    "id": 46,
-    "title": "Relay bounce 4",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
-    "laser": {
-      "x": 80,
-      "y": 214,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 404,
-      "r": 22
+      "y": 170,
+      "r": 16
     },
     "walls": [
       {
-        "x": 470,
-        "y": 264,
+        "x": 320,
+        "y": 170,
+        "w": 24,
+        "h": 150
+      },
+      {
+        "x": 320,
+        "y": 360,
+        "w": 24,
+        "h": 200
+      },
+      {
+        "x": 620,
+        "y": 180,
+        "w": 24,
+        "h": 250
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 60,
+        "h": 22
+      },
+      {
+        "x": 560,
+        "y": 300,
+        "w": 150,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 228,
+        "y": 342,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 194,
+        "y": 132,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 518,
+        "y": 106,
+        "angle": 79,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 484,
+        "y": 482,
+        "angle": 259,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 778,
+        "y": 456,
+        "angle": 169,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 744,
+        "y": 182,
+        "angle": 349,
+        "length": 80,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "band": "Challenge"
+  },
+  {
+    "id": 45,
+    "title": "Portal bounce 1",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "laser": {
+      "x": 80,
+      "y": 100,
+      "angle": 12,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 640,
+      "y": 500,
+      "r": 17
+    },
+    "walls": [
+      {
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
+      },
+      {
+        "x": 720,
+        "y": 80,
         "w": 22,
         "h": 90
       }
     ],
     "mirrors": [
       {
-        "x": 320,
-        "y": 214,
-        "angle": 83,
-        "length": 96,
-        "movable": false,
-        "rotatable": true
-      },
-      {
-        "x": 320,
-        "y": 404,
-        "angle": 191,
-        "length": 96,
-        "movable": false,
+        "x": 240,
+        "y": 100,
+        "angle": 77,
+        "length": 82,
+        "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 180,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Portals"
+  },
+  {
+    "id": 46,
+    "title": "Portal bounce 2",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "laser": {
+      "x": 80,
+      "y": 122,
+      "angle": 12,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 640,
+      "y": 500,
+      "r": 17
+    },
+    "walls": [
+      {
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
+      },
+      {
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 90
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 122,
+        "angle": 77,
+        "length": 82,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 192,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
   },
   {
     "id": 47,
-    "title": "Relay bounce 5",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 3",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 130,
-      "angle": 0,
+      "y": 144,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 382,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 356,
-        "y": 130,
-        "angle": 83,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
       },
       {
-        "x": 356,
-        "y": 382,
-        "angle": 191,
-        "length": 96,
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 90
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 144,
+        "angle": 77,
+        "length": 82,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 204,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Portals"
   },
   {
     "id": 48,
-    "title": "Relay bounce 6",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 4",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 158,
-      "angle": 0,
+      "y": 166,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 470,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 392,
-        "y": 158,
-        "angle": 83,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
       },
       {
-        "x": 392,
-        "y": 470,
-        "angle": 191,
-        "length": 96,
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 90
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 166,
+        "angle": 77,
+        "length": 82,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 216,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Portals"
   },
   {
     "id": 49,
-    "title": "Relay bounce 7",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 5",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 186,
-      "angle": 0,
+      "y": 188,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 448,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
     "walls": [
       {
-        "x": 470,
-        "y": 236,
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
+      },
+      {
+        "x": 720,
+        "y": 80,
         "w": 22,
-        "h": 162
+        "h": 90
       }
     ],
     "mirrors": [
       {
-        "x": 320,
-        "y": 186,
-        "angle": 83,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 320,
-        "y": 448,
-        "angle": 191,
-        "length": 96,
+        "x": 240,
+        "y": 188,
+        "angle": 77,
+        "length": 82,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 228,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Portals"
   },
   {
     "id": 50,
-    "title": "Relay bounce 8",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 6",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 214,
-      "angle": 0,
+      "y": 210,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 426,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
-    "walls": [],
-    "mirrors": [
+    "walls": [
       {
-        "x": 356,
-        "y": 214,
-        "angle": 83,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
       },
       {
-        "x": 356,
-        "y": 426,
-        "angle": 191,
-        "length": 96,
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 90
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 210,
+        "angle": 77,
+        "length": 82,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 240,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Two mirrors"
+    "band": "Portals"
   },
   {
     "id": 51,
-    "title": "Two placements 1",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 7",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 130,
-      "angle": 0,
+      "y": 232,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 404,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
-    "walls": [],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "walls": [
+      {
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
+      },
+      {
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 90
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 232,
+        "angle": 77,
+        "length": 82,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 252,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
   },
   {
     "id": 52,
-    "title": "Two placements 2",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Portal bounce 8",
+    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
+    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
     "laser": {
       "x": 80,
-      "y": 158,
-      "angle": 0,
+      "y": 254,
+      "angle": 12,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 382,
-      "r": 22
+      "x": 640,
+      "y": 500,
+      "r": 17
     },
     "walls": [
       {
-        "x": 470,
-        "y": 208,
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 520
+      },
+      {
+        "x": 720,
+        "y": 80,
         "w": 22,
-        "h": 124
+        "h": 90
       }
     ],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "mirrors": [
+      {
+        "x": 240,
+        "y": 254,
+        "angle": 77,
+        "length": 82,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 240,
+        "y": 430,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 640,
+        "y": 264,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
   },
   {
     "id": 53,
-    "title": "Two placements 3",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 1",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 186,
-      "angle": 0,
+      "x": 74,
+      "y": 80,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 470,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
-    "walls": [],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 140,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 54,
-    "title": "Two placements 4",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 2",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 214,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 448,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
-    "walls": [],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 168,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 55,
-    "title": "Two placements 5",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 3",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 130,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 426,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 470,
-        "y": 180,
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
         "w": 22,
-        "h": 196
+        "h": 140
       }
     ],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 196,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 56,
-    "title": "Two placements 6",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 4",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 158,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 404,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
-    "walls": [],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 224,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 57,
-    "title": "Two placements 7",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 5",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 186,
-      "angle": 0,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 382,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
-    "walls": [],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 252,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 58,
-    "title": "Two placements 8",
-    "goal": "Use both mirrors so the beam turns twice and reaches the target.",
-    "hint": "Send the first bounce straight to the second mirror, then turn toward the target.",
+    "title": "Hard route 6",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 214,
-      "angle": 0,
+      "x": 74,
+      "y": 170,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 470,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 470,
-        "y": 264,
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
         "w": 22,
-        "h": 156
+        "h": 140
       }
     ],
-    "mirrors": [],
-    "portals": [],
-    "inventory": 2,
-    "band": "Two mirrors"
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 280,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 59,
-    "title": "Around the wall 1",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 7",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 250,
-      "angle": 0,
+      "x": 74,
+      "y": 188,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 96,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 250,
-        "angle": 165,
-        "length": 96,
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 140,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 60,
-    "title": "Around the wall 2",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 8",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 268,
-      "angle": 0,
+      "x": 74,
+      "y": 206,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 504,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 268,
-        "angle": 75,
-        "length": 96,
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 168,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 61,
-    "title": "Around the wall 3",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 9",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 286,
-      "angle": 0,
+      "x": 74,
+      "y": 80,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 96,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 286,
-        "angle": 165,
-        "length": 96,
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 196,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 62,
-    "title": "Around the wall 4",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 10",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 304,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 504,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 304,
-        "angle": 75,
-        "length": 96,
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 224,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 63,
-    "title": "Around the wall 5",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 11",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 322,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 96,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 322,
-        "angle": 165,
-        "length": 96,
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 255.1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 252,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 64,
-    "title": "Around the wall 6",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 12",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 250,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 504,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 250,
-        "angle": 75,
-        "length": 96,
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 232.8,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 280,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 65,
-    "title": "Around the wall 7",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 13",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 268,
-      "angle": 0,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 96,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 250,
-        "y": 268,
-        "angle": 165,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
       },
-      {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Walls"
-  },
-  {
-    "id": 66,
-    "title": "Around the wall 8",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
-    "laser": {
-      "x": 78,
-      "y": 286,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 504,
-      "r": 22
-    },
-    "walls": [
-      {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 250,
-        "y": 286,
-        "angle": 75,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Walls"
-  },
-  {
-    "id": 67,
-    "title": "Around the wall 9",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
-    "laser": {
-      "x": 78,
-      "y": 304,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 96,
-      "r": 22
-    },
-    "walls": [
-      {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 250,
-        "y": 304,
-        "angle": 165,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Walls"
-  },
-  {
-    "id": 68,
-    "title": "Around the wall 10",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
-    "laser": {
-      "x": 78,
-      "y": 322,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 504,
-      "r": 22
-    },
-    "walls": [
-      {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 250,
-        "y": 322,
-        "angle": 75,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [],
-    "inventory": 0,
-    "band": "Walls"
-  },
-  {
-    "id": 69,
-    "title": "Around the wall 11",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
-    "laser": {
-      "x": 78,
-      "y": 250,
-      "angle": 0,
-      "movable": false,
-      "aimable": false
-    },
-    "target": {
-      "x": 880,
-      "y": 96,
-      "r": 22
-    },
-    "walls": [
-      {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
-      }
-    ],
-    "mirrors": [
       {
         "x": 250,
         "y": 250,
-        "angle": 165,
-        "length": 96,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 140,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
+  },
+  {
+    "id": 66,
+    "title": "Hard route 14",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "laser": {
+      "x": 74,
+      "y": 170,
+      "angle": 10,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 880,
+      "y": 84,
+      "r": 15
+    },
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 168,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
+  },
+  {
+    "id": 67,
+    "title": "Hard route 15",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "laser": {
+      "x": 74,
+      "y": 188,
+      "angle": 10,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 880,
+      "y": 456,
+      "r": 15
+    },
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 196,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
+  },
+  {
+    "id": 68,
+    "title": "Hard route 16",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "laser": {
+      "x": 74,
+      "y": 206,
+      "angle": 10,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 880,
+      "y": 84,
+      "r": 15
+    },
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 224,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
+  },
+  {
+    "id": 69,
+    "title": "Hard route 17",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "laser": {
+      "x": 74,
+      "y": 80,
+      "angle": 10,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 880,
+      "y": 456,
+      "r": 15
+    },
+    "walls": [
+      {
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 252,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Expert"
   },
   {
     "id": 70,
-    "title": "Around the wall 12",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 18",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 268,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 504,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 268,
-        "angle": 75,
-        "length": 96,
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 280,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 71,
-    "title": "Around the wall 13",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 19",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 286,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 96,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 286,
-        "angle": 165,
-        "length": 96,
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 96,
-        "angle": 287,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 140,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 72,
-    "title": "Around the wall 14",
-    "goal": "Bounce the beam around the wall and into the target.",
-    "hint": "The wall stops a straight shot. Travel along the open lane, then turn toward the target.",
+    "title": "Hard route 20",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 78,
-      "y": 304,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 504,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 28,
-        "h": 260
+        "x": 360,
+        "y": 40,
+        "w": 26,
+        "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 304,
-        "angle": 75,
-        "length": 96,
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 504,
-        "angle": 197,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
-    "portals": [],
+    "portals": [
+      {
+        "x": 200,
+        "y": 470,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 560,
+        "y": 168,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
     "inventory": 0,
-    "band": "Walls"
+    "band": "Expert"
   },
   {
     "id": 73,
-    "title": "Open the portal 1",
-    "goal": "Aim through portal A. The beam comes out of portal B.",
-    "hint": "The wall blocks a straight shot. Send the beam into the near portal.",
+    "title": "Hard route 21",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 90,
-      "y": 150,
-      "angle": 24,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 150,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
-    "mirrors": [],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [
       {
-        "x": 320,
-        "y": 150,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 150,
-        "r": 24,
+        "x": 560,
+        "y": 196,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 74,
-    "title": "Open the portal 2",
-    "goal": "Aim through portal A. The beam comes out of portal B.",
-    "hint": "The wall blocks a straight shot. Send the beam into the near portal.",
+    "title": "Hard route 22",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 90,
-      "y": 198,
-      "angle": 24,
+      "x": 74,
+      "y": 170,
+      "angle": 10,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 198,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
-    "mirrors": [],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [
       {
-        "x": 320,
-        "y": 198,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 198,
-        "r": 24,
+        "x": 560,
+        "y": 224,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 75,
-    "title": "Open the portal 3",
-    "goal": "Aim through portal A. The beam comes out of portal B.",
-    "hint": "The wall blocks a straight shot. Send the beam into the near portal.",
+    "title": "Hard route 23",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 90,
-      "y": 246,
-      "angle": 24,
+      "x": 74,
+      "y": 188,
+      "angle": 10,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 246,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
-    "mirrors": [],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [
       {
-        "x": 320,
-        "y": 246,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 246,
-        "r": 24,
+        "x": 560,
+        "y": 252,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 76,
-    "title": "Open the portal 4",
-    "goal": "Aim through portal A. The beam comes out of portal B.",
-    "hint": "The wall blocks a straight shot. Send the beam into the near portal.",
+    "title": "Hard route 24",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 90,
-      "y": 294,
-      "angle": 24,
+      "x": 74,
+      "y": 206,
+      "angle": 10,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 294,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 500,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
-    "mirrors": [],
+    "mirrors": [
+      {
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
     "portals": [
       {
-        "x": 320,
-        "y": 294,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 294,
-        "r": 24,
+        "x": 560,
+        "y": 280,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 77,
-    "title": "Portal bounce 1",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 25",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 264,
-      "angle": 0,
+      "x": 74,
+      "y": 80,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 264,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 140,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 78,
-    "title": "Portal bounce 2",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 26",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 120,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 120,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 168,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 79,
-    "title": "Portal bounce 3",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 27",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 156,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 156,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 196,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 80,
-    "title": "Portal bounce 4",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 28",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 192,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 192,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 224,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 81,
-    "title": "Portal bounce 5",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 29",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 228,
-      "angle": 0,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 228,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 252,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 82,
-    "title": "Portal bounce 6",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 30",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 264,
-      "angle": 0,
+      "x": 74,
+      "y": 170,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 264,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 280,
+        "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 83,
-    "title": "Portal bounce 7",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 31",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 120,
-      "angle": 0,
+      "x": 74,
+      "y": 188,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 120,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 140,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 84,
-    "title": "Portal bounce 8",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 32",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 156,
-      "angle": 0,
+      "x": 74,
+      "y": 206,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 156,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 168,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 85,
-    "title": "Portal bounce 9",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 33",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 192,
-      "angle": 0,
+      "x": 74,
+      "y": 80,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 192,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 196,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 86,
-    "title": "Portal bounce 10",
-    "goal": "Bounce the beam into portal A. It leaves portal B and must hit the target.",
-    "hint": "Portals keep the beam moving in the same direction. Aim the bounce into the ring.",
+    "title": "Hard route 34",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 228,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
-      "x": 700,
-      "y": 530,
-      "r": 22
+      "x": 880,
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 520,
+        "x": 360,
         "y": 40,
         "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 360,
-        "y": 228,
-        "angle": 77,
-        "length": 96,
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 360,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 700,
-        "y": 360,
-        "r": 24,
+        "x": 560,
+        "y": 224,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Portals"
+    "band": "Expert"
   },
   {
     "id": 87,
-    "title": "Final route 1",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 35",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 110,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 110,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 252,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 88,
-    "title": "Final route 2",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 36",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 136,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 136,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 280,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 89,
-    "title": "Final route 3",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 37",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 162,
-      "angle": 0,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 162,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 140,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 90,
-    "title": "Final route 4",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 38",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 188,
-      "angle": 0,
+      "x": 74,
+      "y": 170,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 188,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 168,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 91,
-    "title": "Final route 5",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 39",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 214,
-      "angle": 0,
+      "x": 74,
+      "y": 188,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 214,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 196,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 92,
-    "title": "Final route 6",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 40",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 110,
-      "angle": 0,
+      "x": 74,
+      "y": 206,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 110,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 224,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 93,
-    "title": "Final route 7",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 41",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 136,
-      "angle": 0,
+      "x": 74,
+      "y": 80,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 136,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 70,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 252,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 94,
-    "title": "Final route 8",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 42",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 162,
-      "angle": 0,
+      "x": 74,
+      "y": 98,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 162,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 88,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 280,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 95,
-    "title": "Final route 9",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 43",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 188,
-      "angle": 0,
+      "x": 74,
+      "y": 116,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 188,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 106,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 140,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 96,
-    "title": "Final route 10",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 44",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 214,
-      "angle": 0,
+      "x": 74,
+      "y": 134,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 214,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 124,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 168,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 97,
-    "title": "Final route 11",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 45",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 110,
-      "angle": 0,
+      "x": 74,
+      "y": 152,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 110,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 142,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 196,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 98,
-    "title": "Final route 12",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 46",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 136,
-      "angle": 0,
+      "x": 74,
+      "y": 170,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 136,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 160,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 224,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 99,
-    "title": "Final route 13",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 47",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 162,
-      "angle": 0,
+      "x": 74,
+      "y": 188,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 456,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 162,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 178,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 446,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 252,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   },
   {
     "id": 100,
-    "title": "Final route 14",
-    "goal": "Use the mirror, the portals, and the last bounce to reach the target.",
-    "hint": "Turn the beam down into portal A. After it leaves portal B, use the second mirror.",
+    "title": "Hard route 48",
+    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
+    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
     "laser": {
-      "x": 80,
-      "y": 188,
-      "angle": 0,
+      "x": 74,
+      "y": 206,
+      "angle": 10,
       "movable": false,
-      "aimable": false
+      "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 500,
-      "r": 22
+      "y": 84,
+      "r": 15
     },
     "walls": [
       {
-        "x": 450,
+        "x": 360,
         "y": 40,
-        "w": 24,
+        "w": 26,
         "h": 520
+      },
+      {
+        "x": 250,
+        "y": 250,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 820,
+        "y": 200,
+        "w": 22,
+        "h": 140
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 188,
-        "angle": 9,
-        "length": 96,
+        "x": 214,
+        "y": 196,
+        "angle": 73,
+        "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 640,
-        "y": 500,
-        "angle": 255,
-        "length": 96,
+        "x": 574,
+        "y": 490,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 490,
+        "angle": 175,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 74,
+        "angle": 1,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 280,
-        "y": 430,
-        "r": 24,
+        "x": 200,
+        "y": 470,
+        "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 400,
-        "r": 24,
+        "x": 560,
+        "y": 280,
+        "r": 20,
         "link": 0,
         "pair": "B"
+      },
+      {
+        "x": 470,
+        "y": 540,
+        "r": 20,
+        "link": 3,
+        "pair": "C"
+      },
+      {
+        "x": 900,
+        "y": 300,
+        "r": 20,
+        "link": 2,
+        "pair": "D"
       }
     ],
     "inventory": 0,
-    "band": "Challenge"
+    "band": "Expert"
   }
 ];

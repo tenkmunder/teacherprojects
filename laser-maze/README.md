@@ -5,7 +5,7 @@ A browser puzzle for class. Students aim a laser, rotate mirrors, and later use 
 ## Open it on a Chromebook
 
 1. Open `index.html` in Chrome, or serve this folder and visit the page.
-2. Start at level 1. Aim the laser, then use mirrors on later levels.
+2. Start at level 1. Aim the laser, then use mirrors and obstacles from level 3.
 3. A level is complete only when the beam hits the target.
 4. Progress is saved in the browser, so a student can close the page and continue later.
 
@@ -19,7 +19,7 @@ No install is required.
 - Use portals on later levels: the beam enters one ring and leaves the other
 - Open **Levels** to replay any level they have unlocked
 
-There are 100 levels. They start with aiming, then mirror bounces, then walls and portals.
+There are 100 levels. Levels 1 and 2 teach aiming. Obstacles and mirrors start at level 3. By level 30 the routes need several mirrors and walls. Portals start at level 45, and the later levels combine portals, mirrors, and obstacles.
 
 ## Local preview
 
