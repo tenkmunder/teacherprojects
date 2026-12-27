@@ -2,9 +2,11 @@ const worldCanvas = document.getElementById("worldCanvas");
 const worldCtx = worldCanvas.getContext("2d");
 const worldView = document.getElementById("worldView");
 const operateView = document.getElementById("operateView");
+const pulleyView = document.getElementById("pulleyView");
 const worldHint = document.getElementById("worldHint");
 const operateBtn = document.getElementById("operateBtn");
 const leaveBtn = document.getElementById("leaveBtn");
+const pulleyLeaveBtn = document.getElementById("pulleyLeaveBtn");
 
 const ROOM = {
   left: 36,
@@ -14,6 +16,7 @@ const ROOM = {
 };
 
 const BENCH = { x: 560, y: 210, w: 250, h: 78 };
+const PULLEY = { x: 250, y: 150, w: 170, h: 120 };
 const SHELF = { x: 78, y: 86, w: 150, h: 54 };
 const CRATES = { x: 96, y: 390, w: 120, h: 70 };
 const DOOR = { x: 430, y: 500, w: 90, h: 24 };
@@ -32,16 +35,29 @@ let walkTarget = null;
 let lastTime = 0;
 let worldRunning = true;
 
-function nearBench() {
-  const cx = clamp(player.x, BENCH.x, BENCH.x + BENCH.w);
-  const cy = clamp(player.y, BENCH.y, BENCH.y + BENCH.h);
-  return Math.hypot(player.x - cx, player.y - cy) < 58;
+function nearBox(box, range) {
+  const cx = clamp(player.x, box.x, box.x + box.w);
+  const cy = clamp(player.y, box.y, box.y + box.h);
+  return Math.hypot(player.x - cx, player.y - cy) < range;
+}
+
+function nearbyStation() {
+  const lever = nearBox(BENCH, 58);
+  const pulley = nearBox(PULLEY, 58);
+  if (lever && pulley) {
+    const leverDist = Math.hypot(player.x - (BENCH.x + BENCH.w / 2), player.y - (BENCH.y + BENCH.h / 2));
+    const pulleyDist = Math.hypot(player.x - (PULLEY.x + PULLEY.w / 2), player.y - (PULLEY.y + PULLEY.h / 2));
+    return leverDist <= pulleyDist ? "lever" : "pulley";
+  }
+  if (lever) return "lever";
+  if (pulley) return "pulley";
+  return null;
 }
 
 function blocked(x, y) {
   if (x < ROOM.left + player.r || x > ROOM.right - player.r) return true;
   if (y < ROOM.top + player.r || y > ROOM.bottom - player.r) return true;
-  const solids = [BENCH, SHELF, CRATES];
+  const solids = [BENCH, PULLEY, SHELF, CRATES];
   return solids.some((box) => (
     x > box.x - player.r &&
     x < box.x + box.w + player.r &&
@@ -90,11 +106,16 @@ function updateWorld(dt) {
     }
   }
 
-  const ready = nearBench();
-  operateBtn.disabled = !ready;
-  worldHint.textContent = ready
-    ? "You are at the lever bench. Press Operate lever, or press E."
-    : "Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.";
+  const station = nearbyStation();
+  operateBtn.disabled = !station;
+  operateBtn.textContent = station === "pulley" ? "Operate pulleys" : station === "lever" ? "Operate lever" : "Operate";
+  if (station === "lever") {
+    worldHint.textContent = "You are at the lever bench. Press Operate lever, or press E.";
+  } else if (station === "pulley") {
+    worldHint.textContent = "You are at the pulley frame. Press Operate pulleys, or press E.";
+  } else {
+    worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench or the pulley frame.";
+  }
 }
 
 function drawRoom() {
@@ -136,6 +157,27 @@ function drawRoom() {
   worldCtx.fillStyle = "#fff7ef";
   worldCtx.fillText("Loads", CRATES.x + 8, CRATES.y + 32);
 
+  worldCtx.fillStyle = "#6f6254";
+  worldCtx.fillRect(PULLEY.x + 18, PULLEY.y, 12, PULLEY.h);
+  worldCtx.fillRect(PULLEY.x + PULLEY.w - 30, PULLEY.y, 12, PULLEY.h);
+  worldCtx.fillStyle = "#8d6b3d";
+  worldCtx.fillRect(PULLEY.x + 12, PULLEY.y, PULLEY.w - 24, 12);
+  worldCtx.strokeStyle = "#8a6a32";
+  worldCtx.lineWidth = 3;
+  worldCtx.beginPath();
+  worldCtx.moveTo(PULLEY.x + 70, PULLEY.y + 12);
+  worldCtx.lineTo(PULLEY.x + 70, PULLEY.y + 62);
+  worldCtx.stroke();
+  worldCtx.fillStyle = "#8aa0b0";
+  worldCtx.beginPath();
+  worldCtx.arc(PULLEY.x + 70, PULLEY.y + 28, 14, 0, Math.PI * 2);
+  worldCtx.fill();
+  worldCtx.fillStyle = "#c45c26";
+  worldCtx.fillRect(PULLEY.x + 56, PULLEY.y + 62, 28, 24);
+  worldCtx.fillStyle = "#1b2836";
+  worldCtx.font = "700 16px Segoe UI, sans-serif";
+  worldCtx.fillText("Pulley frame", PULLEY.x + 36, PULLEY.y - 12);
+
   worldCtx.fillStyle = "#b08958";
   worldCtx.fillRect(BENCH.x, BENCH.y, BENCH.w, BENCH.h);
   worldCtx.fillStyle = "#e0c392";
@@ -159,10 +201,16 @@ function drawRoom() {
   worldCtx.font = "700 16px Segoe UI, sans-serif";
   worldCtx.fillText("Lever bench", BENCH.x + 78, BENCH.y - 12);
 
-  if (nearBench()) {
+  const station = nearbyStation();
+  if (station === "lever") {
     worldCtx.strokeStyle = "#1f6feb";
     worldCtx.lineWidth = 3;
     worldCtx.strokeRect(BENCH.x - 8, BENCH.y - 8, BENCH.w + 16, BENCH.h + 16);
+  }
+  if (station === "pulley") {
+    worldCtx.strokeStyle = "#1f6feb";
+    worldCtx.lineWidth = 3;
+    worldCtx.strokeRect(PULLEY.x - 8, PULLEY.y - 8, PULLEY.w + 16, PULLEY.h + 16);
   }
 }
 
@@ -193,20 +241,28 @@ function drawWorld() {
   drawPlayer();
 }
 
-function enterOperate() {
-  if (!nearBench()) return;
+function enterStation() {
+  const station = nearbyStation();
+  if (!station) return;
   worldRunning = false;
   walkTarget = null;
   keys.clear();
   heldPad.clear();
   worldView.hidden = true;
-  operateView.hidden = false;
-  document.getElementById("leverCanvas").focus();
-  if (window.leverLab && window.leverLab.refresh) window.leverLab.refresh();
+  operateView.hidden = station !== "lever";
+  pulleyView.hidden = station !== "pulley";
+  if (station === "lever") {
+    document.getElementById("leverCanvas").focus();
+    if (window.leverLab && window.leverLab.refresh) window.leverLab.refresh();
+  } else {
+    document.getElementById("pulleyCanvas").focus();
+    if (window.pulleyLab && window.pulleyLab.refresh) window.pulleyLab.refresh();
+  }
 }
 
-function leaveOperate() {
+function leaveStation() {
   operateView.hidden = true;
+  pulleyView.hidden = true;
   worldView.hidden = false;
   worldRunning = true;
   worldCanvas.focus();
@@ -231,11 +287,20 @@ function canvasPoint(event) {
   };
 }
 
+function pointIn(box, point) {
+  return point.x > box.x && point.x < box.x + box.w && point.y > box.y && point.y < box.y + box.h;
+}
+
 worldCanvas.addEventListener("pointerdown", (event) => {
   worldCanvas.focus();
   const point = canvasPoint(event);
-  if (nearBench() && point.x > BENCH.x && point.x < BENCH.x + BENCH.w && point.y > BENCH.y && point.y < BENCH.y + BENCH.h) {
-    enterOperate();
+  const station = nearbyStation();
+  if (station === "lever" && pointIn(BENCH, point)) {
+    enterStation();
+    return;
+  }
+  if (station === "pulley" && pointIn(PULLEY, point)) {
+    enterStation();
     return;
   }
   walkTarget = point;
@@ -248,7 +313,7 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
   }
   keys.add(key);
-  if ((event.key === "e" || event.key === "E" || event.key === "Enter") && nearBench()) enterOperate();
+  if ((event.key === "e" || event.key === "E" || event.key === "Enter") && nearbyStation()) enterStation();
 });
 
 window.addEventListener("keyup", (event) => {
@@ -273,18 +338,28 @@ document.querySelectorAll(".walk-pad button").forEach((button) => {
   button.addEventListener("pointercancel", stop);
 });
 
-operateBtn.addEventListener("click", enterOperate);
-leaveBtn.addEventListener("click", leaveOperate);
+operateBtn.addEventListener("click", enterStation);
+leaveBtn.addEventListener("click", leaveStation);
+pulleyLeaveBtn.addEventListener("click", leaveStation);
 
 worldCanvas.focus();
 requestAnimationFrame(loop);
 
 window.leverWorld = {
   getPlayer() {
-    return { x: player.x, y: player.y, nearBench: nearBench(), operating: !worldRunning };
+    return {
+      x: player.x,
+      y: player.y,
+      station: nearbyStation(),
+      operating: !worldRunning,
+    };
   },
   placeAtBench() {
     player.x = BENCH.x + BENCH.w / 2;
     player.y = BENCH.y + BENCH.h + player.r + 8;
+  },
+  placeAtPulley() {
+    player.x = PULLEY.x + PULLEY.w / 2;
+    player.y = PULLEY.y + PULLEY.h + player.r + 8;
   },
 };

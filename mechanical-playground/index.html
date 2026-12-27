@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mechanical Playground · Levers</title>
+  <title>Mechanical Playground · Workshop</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,20 +12,20 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
-          <p class="eyebrow">Mechanical systems · Station 1</p>
-          <h1>Lever workshop</h1>
+          <p class="eyebrow">Mechanical systems · Workshop</p>
+          <h1>Machine workshop</h1>
         </div>
       </div>
-      <p class="station-note">Walk to the bench, then operate the first-class lever.</p>
+      <p class="station-note">Walk to a station, then operate the lever or the pulleys.</p>
     </header>
 
     <section class="world-panel" id="worldView">
       <div class="stage-toolbar">
-        <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.</p>
-        <button class="push-btn operate-btn" id="operateBtn" type="button" disabled>Operate lever</button>
+        <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench or the pulley frame.</p>
+        <button class="push-btn operate-btn" id="operateBtn" type="button" disabled>Operate</button>
       </div>
       <div class="canvas-wrap">
-        <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Workshop. Walk the student to the lever bench."></canvas>
+        <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Workshop. Walk the student to the lever bench or the pulley frame."></canvas>
       </div>
       <div class="walk-pad" aria-label="Walk controls">
         <button type="button" data-dir="up" aria-label="Walk up">Up</button>
@@ -97,8 +97,58 @@
         </section>
       </aside>
     </main>
+
+    <main class="layout" id="pulleyView" hidden>
+      <section class="stage-panel">
+        <div class="stage-toolbar">
+          <p id="pulleyHint">Choose how many rope strands hold the load. More strands means less force and more rope to pull.</p>
+          <div class="toolbar-actions">
+            <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
+            <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="pulleyCanvas" width="960" height="460" tabindex="0" aria-label="Pulley station. The rope and load update with the setup."></canvas>
+        </div>
+        <p class="legend">
+          <span><i class="swatch load"></i> Load</span>
+          <span><i class="swatch pulley"></i> Pulley</span>
+          <span><i class="swatch effort"></i> Effort</span>
+          <span><i class="swatch arm"></i> Rope</span>
+        </p>
+        <dl class="stage-math" id="pulleyStageMath" aria-live="polite"></dl>
+      </section>
+
+      <aside class="controls">
+        <section class="card">
+          <h2>Load</h2>
+          <p class="help">Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.</p>
+          <div class="choice-grid" id="pulleyLoadChoices" role="group" aria-label="Pulley load weight"></div>
+        </section>
+
+        <section class="card">
+          <h2>Setup</h2>
+          <p class="help">Supporting strands are the rope sections that hold the load up.</p>
+          <div class="choice-grid" id="strandChoices" role="group" aria-label="Supporting strands"></div>
+          <button class="push-btn" id="pullBtn" type="button">Pull the rope</button>
+          <p class="help">The pull uses the effort force needed to lift this load.</p>
+        </section>
+
+        <section class="card measurements" aria-live="polite">
+          <h2>Why this setup works</h2>
+          <dl id="pulleyReadout"></dl>
+          <p class="equation" id="pulleyEquation"></p>
+        </section>
+
+        <section class="card">
+          <h2>What to notice</h2>
+          <p id="pulleyNotice"></p>
+        </section>
+      </aside>
+    </main>
   </div>
   <script src="app.js"></script>
+  <script src="pulley.js"></script>
   <script src="world.js"></script>
 </body>
 </html>

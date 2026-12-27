@@ -260,6 +260,7 @@ canvas.is-dragging {
 .swatch.fulcrum { background: var(--fulcrum); }
 .swatch.effort { background: var(--effort); }
 .swatch.arm { background: var(--arm); }
+.swatch.pulley { background: #6b7c8a; }
 
 .stage-math {
   display: grid;
