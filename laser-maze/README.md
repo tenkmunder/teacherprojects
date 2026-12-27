@@ -19,7 +19,7 @@ No install is required.
 - Use portals on later levels: the beam enters one ring and leaves the other
 - Open **Levels** to replay any level they have unlocked
 
-There are 100 levels. Levels 1 and 2 teach aiming. Obstacles and mirrors start at level 3. By level 30 the routes need several mirrors and walls. Portals start at level 45, and the later levels combine portals, mirrors, and obstacles.
+There are 100 levels. Levels 1 and 2 teach aiming. From level 3 the routes change: different starting sides, several walls, and mirrors. By level 30 the paths are longer. Portals start at level 45, and some entrance portals sit behind the laser. Later levels mix those pieces in different orders.
 
 ## Local preview
 

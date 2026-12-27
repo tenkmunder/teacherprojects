@@ -1,18 +1,18 @@
 window.LASER_LEVELS = [
   {
     "id": 1,
-    "title": "Clear shot 1",
+    "title": "Find the target",
     "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle, or use the aim slider, until the beam crosses the target.",
+    "hint": "Drag the gold handle until the beam crosses the target.",
     "laser": {
       "x": 90,
-      "y": 150,
-      "angle": 52,
+      "y": 140,
+      "angle": 48.9,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
+      "x": 850,
       "y": 430,
       "r": 22
     },
@@ -24,19 +24,19 @@ window.LASER_LEVELS = [
   },
   {
     "id": 2,
-    "title": "Clear shot 2",
+    "title": "Aim back across",
     "goal": "Aim the laser so the beam reaches the target.",
-    "hint": "Drag the gold handle, or use the aim slider, until the beam crosses the target.",
+    "hint": "Drag the gold handle until the beam crosses the target.",
     "laser": {
-      "x": 90,
-      "y": 370,
-      "angle": 18.1,
+      "x": 860,
+      "y": 470,
+      "angle": 233.9,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 180,
+      "x": 120,
+      "y": 110,
       "r": 22
     },
     "walls": [],
@@ -47,43 +47,61 @@ window.LASER_LEVELS = [
   },
   {
     "id": 3,
-    "title": "Around the block 1",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Low start, high target",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 250,
-      "angle": 16,
+      "x": 80,
+      "y": 470,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 88,
+      "y": 90,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 36,
+        "x": 470,
+        "y": 160,
+        "w": 34,
         "h": 300
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 250,
-        "angle": 169,
-        "length": 88,
+        "x": 250,
+        "y": 470,
+        "angle": 167,
+        "length": 84,
         "movable": false,
         "rotatable": true
       },
       {
-        "x": 280,
-        "y": 88,
-        "angle": 285,
-        "length": 88,
+        "x": 250,
+        "y": 90,
+        "angle": 356,
+        "length": 84,
         "movable": false,
         "rotatable": true
       }
@@ -94,43 +112,73 @@ window.LASER_LEVELS = [
   },
   {
     "id": 4,
-    "title": "Around the block 2",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Shot from the right",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 278,
-      "angle": 24,
+      "x": 860,
+      "y": 120,
+      "angle": 198,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 512,
+      "x": 90,
+      "y": 500,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 48,
-        "w": 36,
-        "h": 300
+        "x": 360,
+        "y": 80,
+        "w": 32,
+        "h": 280
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 306,
-        "y": 278,
-        "angle": 87,
-        "length": 88,
+        "x": 620,
+        "y": 120,
+        "angle": 347,
+        "length": 84,
         "movable": false,
         "rotatable": true
       },
       {
-        "x": 306,
-        "y": 512,
-        "angle": 203,
-        "length": 88,
+        "x": 620,
+        "y": 500,
+        "angle": 176,
+        "length": 84,
         "movable": false,
         "rotatable": true
       }
@@ -141,43 +189,67 @@ window.LASER_LEVELS = [
   },
   {
     "id": 5,
-    "title": "Around the block 3",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Drop and cross",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 306,
-      "angle": 16,
+      "x": 140,
+      "y": 80,
+      "angle": 108,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 88,
+      "x": 800,
+      "y": 520,
       "r": 20
     },
     "walls": [
       {
+        "x": 300,
+        "y": 250,
+        "w": 280,
+        "h": 30
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
         "x": 500,
-        "y": 170,
-        "w": 36,
-        "h": 300
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 332,
-        "y": 306,
-        "angle": 169,
-        "length": 88,
+        "x": 140,
+        "y": 300,
+        "angle": 257,
+        "length": 84,
         "movable": false,
         "rotatable": true
       },
       {
-        "x": 332,
-        "y": 88,
-        "angle": 285,
-        "length": 88,
+        "x": 800,
+        "y": 300,
+        "angle": 86,
+        "length": 84,
         "movable": false,
         "rotatable": true
       }
@@ -188,44 +260,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 6,
-    "title": "Around the block 4",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Over the tall wall",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 334,
-      "angle": 16,
+      "x": 80,
+      "y": 300,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 512,
+      "y": 300,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 48,
-        "w": 36,
-        "h": 300
+        "x": 430,
+        "y": 150,
+        "w": 30,
+        "h": 320
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 334,
-        "angle": 79,
-        "length": 88,
-        "movable": true,
+        "x": 240,
+        "y": 300,
+        "angle": 167,
+        "length": 84,
+        "movable": false,
         "rotatable": true
       },
       {
-        "x": 280,
-        "y": 512,
-        "angle": 195,
-        "length": 88,
-        "movable": true,
+        "x": 240,
+        "y": 90,
+        "angle": 356,
+        "length": 84,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 90,
+        "angle": 95,
+        "length": 84,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 700,
+        "y": 300,
+        "angle": 284,
+        "length": 84,
+        "movable": false,
         "rotatable": true
       }
     ],
@@ -235,43 +341,77 @@ window.LASER_LEVELS = [
   },
   {
     "id": 7,
-    "title": "Around the block 5",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Up the side lane",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 250,
-      "angle": 16,
+      "x": 500,
+      "y": 520,
+      "angle": 288,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 88,
+      "x": 500,
+      "y": 80,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 170,
-        "w": 36,
-        "h": 300
+        "x": 300,
+        "y": 260,
+        "w": 400,
+        "h": 28
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
     "mirrors": [
       {
-        "x": 306,
-        "y": 250,
-        "angle": 169,
-        "length": 88,
+        "x": 500,
+        "y": 400,
+        "angle": 77,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 306,
-        "y": 88,
-        "angle": 285,
-        "length": 88,
+        "x": 160,
+        "y": 400,
+        "angle": 266,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 160,
+        "y": 160,
+        "angle": 5,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 500,
+        "y": 160,
+        "angle": 194,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -282,43 +422,73 @@ window.LASER_LEVELS = [
   },
   {
     "id": 8,
-    "title": "Around the block 6",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Through the gap",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 278,
-      "angle": 24,
+      "x": 90,
+      "y": 160,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 512,
+      "x": 840,
+      "y": 320,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 48,
-        "w": 36,
-        "h": 300
+        "x": 450,
+        "y": 40,
+        "w": 28,
+        "h": 230
+      },
+      {
+        "x": 450,
+        "y": 380,
+        "w": 28,
+        "h": 160
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 332,
-        "y": 278,
-        "angle": 87,
-        "length": 88,
+        "x": 280,
+        "y": 160,
+        "angle": 77,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 332,
-        "y": 512,
-        "angle": 203,
-        "length": 88,
+        "x": 280,
+        "y": 320,
+        "angle": 266,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -329,43 +499,55 @@ window.LASER_LEVELS = [
   },
   {
     "id": 9,
-    "title": "Around the block 7",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Back and upward",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 306,
-      "angle": 16,
+      "x": 820,
+      "y": 500,
+      "angle": 198,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 88,
+      "x": 120,
+      "y": 120,
       "r": 20
     },
     "walls": [
       {
+        "x": 300,
+        "y": 200,
+        "w": 300,
+        "h": 28
+      },
+      {
         "x": 500,
-        "y": 170,
-        "w": 36,
-        "h": 300
+        "y": 220,
+        "w": 26,
+        "h": 140
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 306,
-        "angle": 169,
-        "length": 88,
+        "x": 640,
+        "y": 500,
+        "angle": 257,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 280,
-        "y": 88,
-        "angle": 285,
-        "length": 88,
+        "x": 640,
+        "y": 120,
+        "angle": 86,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -376,43 +558,73 @@ window.LASER_LEVELS = [
   },
   {
     "id": 10,
-    "title": "Around the block 8",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Corner climb",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 334,
-      "angle": 16,
+      "x": 100,
+      "y": 520,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 512,
+      "x": 780,
+      "y": 200,
       "r": 20
     },
     "walls": [
       {
+        "x": 420,
+        "y": 300,
+        "w": 28,
+        "h": 220
+      },
+      {
+        "x": 560,
+        "y": 280,
+        "w": 24,
+        "h": 140
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
         "x": 500,
-        "y": 48,
-        "w": 36,
-        "h": 300
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 306,
-        "y": 334,
-        "angle": 79,
-        "length": 88,
+        "x": 260,
+        "y": 520,
+        "angle": 167,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 306,
-        "y": 512,
-        "angle": 195,
-        "length": 88,
+        "x": 260,
+        "y": 200,
+        "angle": 356,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -423,43 +635,95 @@ window.LASER_LEVELS = [
   },
   {
     "id": 11,
-    "title": "Around the block 9",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Step around two walls",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 250,
-      "angle": 16,
+      "x": 80,
+      "y": 90,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 860,
-      "y": 88,
+      "y": 500,
       "r": 20
     },
     "walls": [
       {
+        "x": 380,
+        "y": 40,
+        "w": 26,
+        "h": 180
+      },
+      {
+        "x": 380,
+        "y": 400,
+        "w": 26,
+        "h": 150
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
         "x": 500,
-        "y": 170,
-        "w": 36,
-        "h": 300
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 90,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 233.4,
+        "y": 120.1,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 332,
-        "y": 250,
-        "angle": 169,
-        "length": 88,
+        "x": 220,
+        "y": 90,
+        "angle": 77,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 332,
-        "y": 88,
-        "angle": 285,
-        "length": 88,
+        "x": 220,
+        "y": 340,
+        "angle": 266,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 640,
+        "y": 340,
+        "angle": 95,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 640,
+        "y": 500,
+        "angle": 284,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -470,43 +734,61 @@ window.LASER_LEVELS = [
   },
   {
     "id": 12,
-    "title": "Around the block 10",
-    "goal": "The wall blocks a straight shot. Use both mirrors to send the beam around it.",
-    "hint": "Turn the beam into the open lane, then turn it again toward the target.",
+    "title": "Under the shelf",
+    "goal": "The walls block a straight shot. Use the mirrors to reach the target.",
+    "hint": "Aim at the first mirror, then turn each mirror toward the next point on the path.",
     "laser": {
-      "x": 84,
-      "y": 278,
-      "angle": 24,
+      "x": 760,
+      "y": 80,
+      "angle": 108,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 512,
+      "x": 180,
+      "y": 80,
       "r": 20
     },
     "walls": [
       {
-        "x": 500,
-        "y": 48,
-        "w": 36,
-        "h": 300
+        "x": 300,
+        "y": 140,
+        "w": 320,
+        "h": 26
+      },
+      {
+        "x": 340,
+        "y": 360,
+        "w": 240,
+        "h": 24
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 280,
-        "y": 278,
-        "angle": 87,
-        "length": 88,
+        "x": 760,
+        "y": 280,
+        "angle": 167,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 280,
-        "y": 512,
-        "angle": 203,
-        "length": 88,
+        "x": 180,
+        "y": 280,
+        "angle": 266,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -517,49 +799,67 @@ window.LASER_LEVELS = [
   },
   {
     "id": 13,
-    "title": "Blocked lane 1",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 1",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 90,
-      "angle": 14,
+      "x": 80,
+      "y": 520,
+      "angle": 15,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 860,
+      "y": 80,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 360,
+        "y": 140,
+        "w": 26,
+        "h": 340
       },
       {
-        "x": 610,
+        "x": 560,
         "y": 180,
         "w": 24,
         "h": 160
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 90,
-        "angle": 71,
-        "length": 88,
+        "x": 200,
+        "y": 520,
+        "angle": 165,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 500,
-        "angle": 259,
-        "length": 88,
+        "x": 200,
+        "y": 80,
+        "angle": 354,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -570,49 +870,73 @@ window.LASER_LEVELS = [
   },
   {
     "id": 14,
-    "title": "Blocked lane 2",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 2",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 118,
-      "angle": 14,
+      "x": 860,
+      "y": 80,
+      "angle": 195,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 100,
+      "y": 500,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
+        "x": 400,
         "y": 160,
         "w": 28,
-        "h": 280
+        "h": 300
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 220,
+        "y": 80,
+        "w": 22,
+        "h": 140
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 274,
-        "y": 118,
-        "angle": 161,
-        "length": 88,
+        "x": 680,
+        "y": 80,
+        "angle": 345,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 274,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
+        "x": 680,
+        "y": 500,
+        "angle": 174,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -623,49 +947,75 @@ window.LASER_LEVELS = [
   },
   {
     "id": 15,
-    "title": "Blocked lane 3",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 3",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 146,
-      "angle": 14,
+      "x": 120,
+      "y": 100,
+      "angle": 105,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 820,
+      "y": 480,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
+        "x": 280,
         "y": 160,
-        "w": 28,
-        "h": 280
+        "w": 24,
+        "h": 120
       },
       {
-        "x": 610,
-        "y": 180,
+        "x": 640,
+        "y": 200,
         "w": 24,
-        "h": 160
+        "h": 180
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 298,
-        "y": 146,
-        "angle": 71,
-        "length": 88,
+        "x": 120,
+        "y": 320,
+        "angle": 255,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 298,
-        "y": 500,
-        "angle": 259,
-        "length": 88,
+        "x": 500,
+        "y": 320,
+        "angle": 84,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 500,
+        "y": 480,
+        "angle": 273,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -676,49 +1026,71 @@ window.LASER_LEVELS = [
   },
   {
     "id": 16,
-    "title": "Blocked lane 4",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 4",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 174,
-      "angle": 14,
+      "x": 80,
+      "y": 300,
+      "angle": 15,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 860,
+      "y": 120,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 400,
+        "y": 40,
+        "w": 26,
+        "h": 220
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
     "mirrors": [
       {
-        "x": 322,
-        "y": 174,
-        "angle": 161,
-        "length": 88,
+        "x": 240,
+        "y": 300,
+        "angle": 75,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 322,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
+        "x": 240,
+        "y": 500,
+        "angle": 264,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 640,
+        "y": 500,
+        "angle": 183,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 640,
+        "y": 120,
+        "angle": 12,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -729,49 +1101,77 @@ window.LASER_LEVELS = [
   },
   {
     "id": 17,
-    "title": "Blocked lane 5",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 5",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 202,
-      "angle": 14,
+      "x": 500,
+      "y": 520,
+      "angle": 285,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 120,
+      "y": 90,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 300,
+        "y": 200,
+        "w": 180,
+        "h": 24
       },
       {
-        "x": 610,
-        "y": 180,
+        "x": 620,
+        "y": 160,
         "w": 24,
-        "h": 160
+        "h": 140
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 388,
+        "y": 423,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 202,
-        "angle": 71,
-        "length": 88,
+        "x": 500,
+        "y": 360,
+        "angle": 345,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 500,
-        "angle": 259,
-        "length": 88,
+        "x": 800,
+        "y": 360,
+        "angle": 174,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 800,
+        "y": 90,
+        "angle": 93,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 120,
+        "y": 90,
+        "angle": 327,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -782,49 +1182,75 @@ window.LASER_LEVELS = [
   },
   {
     "id": 18,
-    "title": "Blocked lane 6",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 6",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 230,
-      "angle": 14,
+      "x": 90,
+      "y": 80,
+      "angle": 105,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 840,
+      "y": 520,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 480,
+        "y": 120,
+        "w": 22,
+        "h": 200
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 274,
-        "y": 230,
-        "angle": 161,
-        "length": 88,
+        "x": 90,
+        "y": 240,
+        "angle": 255,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 274,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
+        "x": 300,
+        "y": 240,
+        "angle": 84,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 300,
+        "y": 520,
+        "angle": 273,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -835,49 +1261,69 @@ window.LASER_LEVELS = [
   },
   {
     "id": 19,
-    "title": "Blocked lane 7",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 7",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 90,
-      "angle": 14,
+      "x": 840,
+      "y": 300,
+      "angle": 285,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 100,
+      "y": 300,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 560,
+        "y": 180,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 298,
-        "y": 90,
-        "angle": 71,
-        "length": 88,
+        "x": 840,
+        "y": 100,
+        "angle": 75,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 298,
-        "y": 500,
-        "angle": 259,
-        "length": 88,
+        "x": 400,
+        "y": 100,
+        "angle": 354,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 400,
+        "y": 300,
+        "angle": 183,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -888,49 +1334,81 @@ window.LASER_LEVELS = [
   },
   {
     "id": 20,
-    "title": "Blocked lane 8",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 8",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 118,
-      "angle": 14,
+      "x": 160,
+      "y": 500,
+      "angle": 285,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 760,
+      "y": 100,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 300,
+        "y": 260,
+        "w": 26,
+        "h": 180
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 600,
+        "y": 200,
+        "w": 22,
+        "h": 220
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 322,
-        "y": 118,
-        "angle": 161,
-        "length": 88,
+        "x": 160,
+        "y": 180,
+        "angle": 345,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 322,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
+        "x": 480,
+        "y": 180,
+        "angle": 174,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 480,
+        "y": 100,
+        "angle": 3,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -941,57 +1419,67 @@ window.LASER_LEVELS = [
   },
   {
     "id": 21,
-    "title": "Three mirrors 1",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 9",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 146,
-      "angle": 14,
+      "x": 80,
+      "y": 180,
+      "angle": 15,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 860,
+      "y": 420,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 420,
+        "y": 80,
+        "w": 24,
+        "h": 200
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 215.6,
+        "y": 222.6,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
         "x": 250,
-        "y": 146,
-        "angle": 71,
-        "length": 88,
+        "y": 180,
+        "angle": 75,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 250,
-        "y": 500,
-        "angle": 259,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 700,
-        "y": 500,
-        "angle": 42,
-        "length": 88,
+        "y": 420,
+        "angle": 264,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -1002,57 +1490,93 @@ window.LASER_LEVELS = [
   },
   {
     "id": 22,
-    "title": "Three mirrors 2",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 10",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 174,
-      "angle": 14,
+      "x": 700,
+      "y": 520,
+      "angle": 285,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 160,
+      "y": 160,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 520,
+        "y": 280,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
+        "x": 240,
+        "y": 260,
+        "w": 22,
         "h": 160
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 274,
-        "y": 174,
-        "angle": 161,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 274,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
         "x": 700,
-        "y": 86,
-        "angle": 42,
-        "length": 88,
+        "y": 200,
+        "angle": 75,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 400,
+        "y": 200,
+        "angle": 264,
+        "length": 84,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 400,
+        "y": 160,
+        "angle": 93,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -1063,57 +1587,73 @@ window.LASER_LEVELS = [
   },
   {
     "id": 23,
-    "title": "Three mirrors 3",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "New route 11",
+    "goal": "Follow a new route around the walls.",
+    "hint": "Each mirror should send the beam to the next mirror or the target.",
     "laser": {
-      "x": 78,
-      "y": 202,
-      "angle": 14,
+      "x": 100,
+      "y": 100,
+      "angle": 15,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
+      "x": 100,
       "y": 500,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
+        "x": 420,
         "y": 160,
-        "w": 28,
-        "h": 280
+        "w": 22,
+        "h": 220
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 64,
+        "y": 169,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 298,
-        "y": 202,
-        "angle": 71,
-        "length": 88,
+        "x": 280,
+        "y": 100,
+        "angle": 75,
+        "length": 84,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 298,
+        "x": 280,
         "y": 500,
-        "angle": 259,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 700,
-        "y": 500,
-        "angle": 42,
-        "length": 88,
+        "angle": 174,
+        "length": 84,
         "movable": true,
         "rotatable": true
       }
@@ -1124,238 +1664,351 @@ window.LASER_LEVELS = [
   },
   {
     "id": 24,
-    "title": "Three mirrors 4",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 1",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 230,
-      "angle": 14,
+      "x": 820,
+      "y": 500,
+      "angle": 195,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 820,
+      "y": 90,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
-      },
-      {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 322,
-        "y": 230,
-        "angle": 161,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 322,
-        "y": 86,
-        "angle": 349,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
-      },
-      {
         "x": 700,
-        "y": 86,
-        "angle": 42,
-        "length": 88,
-        "movable": true,
-        "rotatable": true
+        "y": 220,
+        "w": 160,
+        "h": 22
+      },
+      {
+        "x": 480,
+        "y": 180,
+        "w": 22,
+        "h": 180
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
+    "mirrors": [],
     "portals": [],
-    "inventory": 0,
+    "inventory": 2,
     "band": "Mirror routes"
   },
   {
     "id": 25,
-    "title": "Three mirrors 5",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 2",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 90,
-      "angle": 14,
+      "x": 90,
+      "y": 400,
+      "angle": 15,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 850,
+      "y": 400,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 380,
+        "y": 200,
+        "w": 24,
+        "h": 240
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
+        "x": 740,
+        "y": 80,
+        "w": 22,
         "h": 160
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [],
     "portals": [],
-    "inventory": 3,
+    "inventory": 4,
     "band": "Mirror routes"
   },
   {
     "id": 26,
-    "title": "Three mirrors 6",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 3",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 118,
-      "angle": 14,
+      "x": 480,
+      "y": 80,
+      "angle": 195,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 480,
+      "y": 520,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 300,
+        "y": 180,
+        "w": 280,
+        "h": 22
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 340,
+        "y": 360,
+        "w": 240,
+        "h": 22
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
       }
     ],
     "mirrors": [],
     "portals": [],
-    "inventory": 3,
+    "inventory": 2,
     "band": "Mirror routes"
   },
   {
     "id": 27,
-    "title": "Three mirrors 7",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 4",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 146,
-      "angle": 14,
+      "x": 80,
+      "y": 80,
+      "angle": 105,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 860,
+      "y": 80,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 220,
+        "y": 140,
+        "w": 22,
+        "h": 100
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
+        "x": 520,
+        "y": 200,
+        "w": 22,
         "h": 160
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [],
     "portals": [],
-    "inventory": 3,
+    "inventory": 5,
     "band": "Mirror routes"
   },
   {
     "id": 28,
-    "title": "Three mirrors 8",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 5",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 174,
-      "angle": 14,
+      "x": 860,
+      "y": 200,
+      "angle": 195,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 86,
+      "x": 120,
+      "y": 420,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
-        "y": 160,
-        "w": 28,
-        "h": 280
+        "x": 480,
+        "y": 80,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 180,
+        "y": 200,
+        "w": 22,
+        "h": 140
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 90,
+        "y": 250,
+        "w": 18,
+        "h": 80
       }
     ],
     "mirrors": [],
     "portals": [],
-    "inventory": 3,
+    "inventory": 4,
     "band": "Mirror routes"
   },
   {
     "id": 29,
-    "title": "Three mirrors 9",
-    "goal": "Route the beam around the obstacles. More than one mirror is required.",
-    "hint": "Follow the open lane. Each mirror should send the beam to the next mirror or the target.",
+    "title": "Place the route 6",
+    "goal": "Place the mirrors, then rotate them so the beam gets around the walls.",
+    "hint": "Drag each mirror from the tray onto the path, then rotate it.",
     "laser": {
-      "x": 78,
-      "y": 202,
-      "angle": 14,
+      "x": 200,
+      "y": 520,
+      "angle": 285,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 870,
-      "y": 500,
+      "x": 780,
+      "y": 200,
       "r": 18
     },
     "walls": [
       {
-        "x": 430,
+        "x": 340,
         "y": 160,
-        "w": 28,
-        "h": 280
+        "w": 22,
+        "h": 100
       },
       {
-        "x": 610,
-        "y": 180,
-        "w": 24,
-        "h": 160
+        "x": 640,
+        "y": 280,
+        "w": 22,
+        "h": 180
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 305,
+        "y": 420,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [],
@@ -1365,99 +2018,105 @@ window.LASER_LEVELS = [
   },
   {
     "id": 30,
-    "title": "Long route 1",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 1",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
+      "x": 80,
       "y": 500,
-      "angle": 16,
+      "angle": 14,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
+      "x": 860,
       "y": 90,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 520,
+        "y": 260,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
-      },
-      {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 780,
+        "y": 300,
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 486,
+        "x": 214,
+        "y": 488,
         "angle": 169,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
+        "x": 184,
+        "y": 152,
+        "angle": 358,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 494,
+        "y": 128,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 464,
+        "y": 432,
+        "angle": 286,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 754,
+        "y": 408,
+        "angle": 205,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
+        "x": 724,
         "y": 102,
-        "angle": 349,
-        "length": 80,
+        "angle": 34,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1468,99 +2127,117 @@ window.LASER_LEVELS = [
   },
   {
     "id": 31,
-    "title": "Long route 2",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 2",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 464,
-      "angle": 16,
+      "x": 860,
+      "y": 500,
+      "angle": 194,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 130,
+      "x": 100,
+      "y": 90,
       "r": 16
     },
     "walls": [
       {
         "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "y": 150,
+        "w": 22,
+        "h": 130
       },
       {
-        "x": 320,
+        "x": 550,
+        "y": 284,
+        "w": 22,
+        "h": 120
+      },
+      {
+        "x": 230,
         "y": 360,
-        "w": 24,
-        "h": 200
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 450,
-        "angle": 169,
-        "length": 80,
+        "x": 714,
+        "y": 488,
+        "angle": 259,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 684,
+        "y": 172,
+        "angle": 88,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 434,
+        "y": 148,
+        "angle": 7,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 404,
+        "y": 412,
+        "angle": 196,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
+        "y": 388,
+        "angle": 295,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 744,
-        "y": 142,
-        "angle": 349,
-        "length": 80,
+        "x": 164,
+        "y": 102,
+        "angle": 124,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1571,99 +2248,111 @@ window.LASER_LEVELS = [
   },
   {
     "id": 32,
-    "title": "Long route 3",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 3",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 428,
-      "angle": 16,
+      "x": 90,
+      "y": 90,
+      "angle": 14,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 170,
+      "x": 840,
+      "y": 500,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 580,
+        "y": 308,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 280,
+        "y": 400,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 150,
+        "y": 180,
+        "w": 60,
+        "h": 16
+      },
+      {
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 414,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
+        "x": 254,
+        "y": 78,
         "angle": 79,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 224,
+        "y": 312,
+        "angle": 268,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 534,
+        "y": 288,
+        "angle": 187,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 504,
+        "y": 132,
+        "angle": 16,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 108,
+        "angle": 115,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 744,
-        "y": 182,
-        "angle": 349,
-        "length": 80,
+        "y": 512,
+        "angle": 304,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1674,99 +2363,109 @@ window.LASER_LEVELS = [
   },
   {
     "id": 33,
-    "title": "Long route 4",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 4",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 392,
-      "angle": 16,
+      "x": 500,
+      "y": 520,
+      "angle": 284,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 210,
+      "x": 140,
+      "y": 80,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 610,
+        "y": 260,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
+        "x": 180,
         "y": 360,
-        "w": 24,
-        "h": 200
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
-        "y": 300,
-        "w": 150,
+        "x": 392,
+        "y": 421,
+        "w": 72,
         "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 378,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
+        "x": 514,
+        "y": 388,
         "angle": 349,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 764,
+        "y": 412,
+        "angle": 178,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 794,
+        "y": 148,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 304,
+        "y": 172,
+        "angle": 286,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 222,
-        "angle": 349,
-        "length": 80,
+        "x": 334,
+        "y": 68,
+        "angle": 115,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1777,99 +2476,99 @@ window.LASER_LEVELS = [
   },
   {
     "id": 34,
-    "title": "Long route 5",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 5",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 356,
-      "angle": 16,
+      "x": 80,
+      "y": 300,
+      "angle": 14,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 90,
+      "x": 860,
+      "y": 300,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 520,
+        "y": 284,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 230,
+        "y": 400,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
-        "y": 300,
-        "w": 150,
-        "h": 22
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 342,
+        "x": 214,
+        "y": 288,
         "angle": 169,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
+        "x": 184,
+        "y": 92,
+        "angle": 358,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 474,
+        "y": 68,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 444,
+        "y": 512,
+        "angle": 286,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 734,
+        "y": 488,
+        "angle": 205,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 102,
-        "angle": 349,
-        "length": 80,
+        "x": 704,
+        "y": 312,
+        "angle": 34,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1880,99 +2579,99 @@ window.LASER_LEVELS = [
   },
   {
     "id": 35,
-    "title": "Long route 6",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 6",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 500,
-      "angle": 16,
+      "x": 140,
+      "y": 80,
+      "angle": 104,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 130,
+      "x": 800,
+      "y": 80,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 550,
+        "y": 308,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       },
       {
-        "x": 250,
-        "y": 250,
-        "w": 60,
-        "h": 22
-      },
-      {
-        "x": 560,
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
+      },
+      {
+        "x": 261,
+        "y": 44,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 486,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 484,
-        "y": 482,
+        "x": 154,
+        "y": 248,
         "angle": 259,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 344,
+        "y": 272,
+        "angle": 88,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 142,
-        "angle": 349,
-        "length": 80,
+        "x": 374,
+        "y": 468,
+        "angle": 277,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 624,
+        "y": 492,
+        "angle": 196,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 654,
+        "y": 188,
+        "angle": 25,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 784,
+        "y": 212,
+        "angle": 214,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -1983,99 +2682,103 @@ window.LASER_LEVELS = [
   },
   {
     "id": 36,
-    "title": "Long route 7",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 7",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 464,
-      "angle": 16,
+      "x": 820,
+      "y": 100,
+      "angle": 104,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 170,
+      "x": 160,
+      "y": 500,
       "r": 16
     },
     "walls": [
       {
         "x": 320,
-        "y": 170,
-        "w": 24,
+        "y": 120,
+        "w": 22,
         "h": 150
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 180,
+        "y": 400,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 450,
+        "x": 834,
+        "y": 268,
         "angle": 169,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
+        "x": 544,
+        "y": 292,
+        "angle": 268,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 574,
+        "y": 68,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 284,
+        "y": 92,
+        "angle": 16,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 744,
-        "y": 182,
-        "angle": 349,
-        "length": 80,
+        "x": 314,
+        "y": 488,
+        "angle": 205,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2086,99 +2789,101 @@ window.LASER_LEVELS = [
   },
   {
     "id": 37,
-    "title": "Long route 8",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 8",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 428,
-      "angle": 16,
+      "x": 100,
+      "y": 500,
+      "angle": 14,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 210,
+      "x": 100,
+      "y": 90,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
-      },
-      {
-        "x": 620,
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
+        "x": 780,
         "y": 300,
-        "w": 150,
+        "w": 16,
+        "h": 60
+      },
+      {
+        "x": 64,
+        "y": 407,
+        "w": 72,
         "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 414,
+        "x": 294,
+        "y": 488,
         "angle": 169,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
+        "x": 264,
+        "y": 212,
+        "angle": 358,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 654,
+        "y": 188,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 624,
+        "y": 432,
+        "angle": 286,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 874,
+        "y": 408,
+        "angle": 205,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 222,
-        "angle": 349,
-        "length": 80,
+        "x": 844,
+        "y": 102,
+        "angle": 124,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 114,
+        "y": 78,
+        "angle": 358,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2189,99 +2894,83 @@ window.LASER_LEVELS = [
   },
   {
     "id": 38,
-    "title": "Long route 9",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 9",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 392,
-      "angle": 16,
+      "x": 480,
+      "y": 520,
+      "angle": 194,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 90,
+      "x": 480,
+      "y": 80,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 280,
+        "y": 400,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
-        "x": 620,
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
-        "y": 300,
-        "w": 150,
+        "x": 444,
+        "y": 421,
+        "w": 72,
         "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 378,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 484,
-        "y": 482,
+        "x": 214,
+        "y": 508,
         "angle": 259,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 184,
+        "y": 312,
+        "angle": 358,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 774,
+        "y": 288,
+        "angle": 187,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 744,
-        "y": 102,
-        "angle": 349,
-        "length": 80,
+        "y": 92,
+        "angle": 106,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2292,99 +2981,117 @@ window.LASER_LEVELS = [
   },
   {
     "id": 39,
-    "title": "Long route 10",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 10",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 356,
-      "angle": 16,
+      "x": 90,
+      "y": 200,
+      "angle": 104,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 130,
+      "x": 850,
+      "y": 200,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 440,
+        "y": 120,
+        "w": 22,
+        "h": 130
       },
       {
-        "x": 320,
+        "x": 550,
+        "y": 260,
+        "w": 22,
+        "h": 120
+      },
+      {
+        "x": 180,
         "y": 360,
-        "w": 24,
-        "h": 200
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 150,
+        "y": 180,
+        "w": 60,
+        "h": 16
+      },
+      {
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 342,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 484,
-        "y": 482,
+        "x": 104,
+        "y": 468,
         "angle": 259,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 324,
+        "y": 492,
+        "angle": 178,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 142,
-        "angle": 349,
-        "length": 80,
+        "x": 354,
+        "y": 88,
+        "angle": 7,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 604,
+        "y": 112,
+        "angle": 106,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 634,
+        "y": 468,
+        "angle": 295,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 834,
+        "y": 492,
+        "angle": 214,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2395,99 +3102,91 @@ window.LASER_LEVELS = [
   },
   {
     "id": 40,
-    "title": "Long route 11",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 11",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 500,
-      "angle": 16,
+      "x": 800,
+      "y": 480,
+      "angle": 284,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 170,
+      "x": 120,
+      "y": 120,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 580,
+        "y": 284,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
-        "y": 300,
-        "w": 150,
-        "h": 22
+        "x": 150,
+        "y": 180,
+        "w": 60,
+        "h": 16
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 486,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
+        "x": 814,
+        "y": 188,
         "angle": 79,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 524,
+        "y": 212,
+        "angle": 358,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 554,
+        "y": 448,
+        "angle": 187,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 182,
-        "angle": 349,
-        "length": 80,
+        "x": 264,
+        "y": 472,
+        "angle": 286,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 294,
+        "y": 108,
+        "angle": 115,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2498,99 +3197,97 @@ window.LASER_LEVELS = [
   },
   {
     "id": 41,
-    "title": "Long route 12",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 12",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 464,
-      "angle": 16,
+      "x": 160,
+      "y": 300,
+      "angle": 284,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 210,
+      "x": 800,
+      "y": 500,
       "r": 16
     },
     "walls": [
       {
         "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
-      },
-      {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
-      },
-      {
-        "x": 620,
         "y": 180,
-        "w": 24,
-        "h": 250
+        "w": 22,
+        "h": 170
       },
       {
-        "x": 250,
+        "x": 280,
+        "y": 360,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 450,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
+        "x": 174,
+        "y": 88,
         "angle": 349,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 404,
+        "y": 112,
+        "angle": 88,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 434,
+        "y": 348,
+        "angle": 277,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 664,
+        "y": 372,
+        "angle": 106,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 222,
-        "angle": 349,
-        "length": 80,
+        "x": 694,
+        "y": 488,
+        "angle": 295,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2601,99 +3298,123 @@ window.LASER_LEVELS = [
   },
   {
     "id": 42,
-    "title": "Long route 13",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 13",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 428,
-      "angle": 16,
+      "x": 80,
+      "y": 80,
+      "angle": 14,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 90,
+      "x": 860,
+      "y": 520,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 520,
+        "y": 260,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 180,
+        "y": 400,
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
-        "y": 180,
-        "w": 24,
-        "h": 250
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
-        "x": 250,
+        "x": 640,
         "y": 250,
-        "w": 60,
-        "h": 22
+        "w": 18,
+        "h": 80
       },
       {
-        "x": 560,
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 780,
+        "y": 300,
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 414,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
+        "x": 234,
+        "y": 68,
         "angle": 79,
-        "length": 80,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 204,
+        "y": 232,
+        "angle": 268,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 514,
+        "y": 208,
+        "angle": 97,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "y": 412,
+        "angle": 286,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 774,
+        "y": 388,
+        "angle": 115,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 744,
-        "y": 102,
-        "angle": 349,
-        "length": 80,
+        "y": 532,
+        "angle": 304,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2704,99 +3425,111 @@ window.LASER_LEVELS = [
   },
   {
     "id": 43,
-    "title": "Long route 14",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 14",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 392,
-      "angle": 16,
+      "x": 860,
+      "y": 80,
+      "angle": 194,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 130,
+      "x": 80,
+      "y": 520,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
-        "h": 150
+        "x": 550,
+        "y": 284,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 320,
+        "x": 230,
         "y": 360,
-        "w": 24,
-        "h": 200
+        "w": 90,
+        "h": 18
       },
       {
-        "x": 620,
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
+      },
+      {
+        "x": 615,
+        "y": 176,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 378,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
+        "x": 714,
+        "y": 68,
         "angle": 349,
-        "length": 80,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 518,
-        "y": 106,
-        "angle": 79,
-        "length": 80,
+        "x": 684,
+        "y": 272,
+        "angle": 178,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "x": 414,
+        "y": 248,
+        "angle": 7,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 384,
+        "y": 452,
+        "angle": 196,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 142,
-        "angle": 349,
-        "length": 80,
+        "x": 174,
+        "y": 428,
+        "angle": 25,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 144,
+        "y": 532,
+        "angle": 214,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2807,99 +3540,105 @@ window.LASER_LEVELS = [
   },
   {
     "id": 44,
-    "title": "Long route 15",
-    "goal": "Several walls block the target. Use every mirror to thread the beam through.",
-    "hint": "Build the path one bounce at a time. A mirror in the wrong place sends the beam into a wall.",
+    "title": "Challenge route 15",
+    "goal": "Several walls block the target. Move and rotate every mirror to thread the beam through.",
+    "hint": "Set one bounce at a time. A mirror left in the wrong spot sends the beam into a wall.",
     "laser": {
-      "x": 76,
-      "y": 356,
-      "angle": 16,
+      "x": 300,
+      "y": 520,
+      "angle": 284,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 170,
+      "x": 640,
+      "y": 80,
       "r": 16
     },
     "walls": [
       {
-        "x": 320,
-        "y": 170,
-        "w": 24,
+        "x": 440,
+        "y": 180,
+        "w": 22,
         "h": 150
       },
       {
-        "x": 320,
-        "y": 360,
-        "w": 24,
-        "h": 200
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
       },
       {
-        "x": 620,
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 150,
         "y": 180,
-        "w": 24,
-        "h": 250
-      },
-      {
-        "x": 250,
-        "y": 250,
         "w": 60,
-        "h": 22
+        "h": 16
       },
       {
-        "x": 560,
+        "x": 780,
         "y": 300,
-        "w": 150,
-        "h": 22
+        "w": 16,
+        "h": 60
       }
     ],
     "mirrors": [
       {
-        "x": 228,
-        "y": 342,
-        "angle": 169,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 194,
-        "y": 132,
-        "angle": 349,
-        "length": 80,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 518,
-        "y": 106,
+        "x": 314,
+        "y": 348,
         "angle": 79,
-        "length": 80,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 104,
+        "y": 372,
+        "angle": 268,
+        "length": 78,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 134,
+        "y": 128,
+        "angle": 7,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
         "x": 484,
-        "y": 482,
-        "angle": 259,
-        "length": 80,
+        "y": 152,
+        "angle": 106,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 778,
-        "y": 456,
-        "angle": 169,
-        "length": 80,
+        "x": 514,
+        "y": 288,
+        "angle": 295,
+        "length": 78,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 744,
-        "y": 182,
-        "angle": 349,
-        "length": 80,
+        "x": 624,
+        "y": 312,
+        "angle": 214,
+        "length": 78,
         "movable": true,
         "rotatable": true
       }
@@ -2910,48 +3649,74 @@ window.LASER_LEVELS = [
   },
   {
     "id": 45,
-    "title": "Portal bounce 1",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Down into the portal",
+    "goal": "Bounce down into portal A. Portal B keeps the beam moving down, then a mirror turns it to the target.",
+    "hint": "Aim at the first mirror. After the portal, the beam is still going the same way.",
     "laser": {
       "x": 80,
-      "y": 100,
-      "angle": 12,
+      "y": 130,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 860,
+      "y": 380,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
+        "x": 400,
         "y": 40,
-        "w": 28,
-        "h": 520
+        "w": 26,
+        "h": 240
       },
       {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 90
+        "x": 400,
+        "y": 360,
+        "w": 26,
+        "h": 180
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 100,
-        "angle": 77,
-        "length": 82,
+        "x": 250,
+        "y": 130,
+        "angle": 71,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 640,
+        "y": 380,
+        "angle": 259,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
+        "x": 250,
         "y": 430,
         "r": 20,
         "link": 1,
@@ -2959,7 +3724,7 @@ window.LASER_LEVELS = [
       },
       {
         "x": 640,
-        "y": 180,
+        "y": 160,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -2970,56 +3735,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 46,
-    "title": "Portal bounce 2",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Portal behind the shot",
+    "goal": "Portal A is behind the laser. Turn around, enter it, then use the mirror after portal B.",
+    "hint": "The target is not in front of the laser. Aim back into the portal behind you.",
     "laser": {
-      "x": 80,
-      "y": 122,
-      "angle": 12,
+      "x": 400,
+      "y": 180,
+      "angle": 200,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
+      "x": 620,
       "y": 500,
-      "r": 17
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
+        "x": 500,
         "y": 40,
-        "w": 28,
-        "h": 520
+        "w": 26,
+        "h": 280
       },
       {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 90
+        "x": 280,
+        "y": 340,
+        "w": 160,
+        "h": 20
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 408,
+        "y": 233,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 122,
-        "angle": 77,
-        "length": 82,
+        "x": 620,
+        "y": 200,
+        "angle": 349,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 120,
+        "y": 180,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 192,
+        "x": 840,
+        "y": 200,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3030,56 +3819,74 @@ window.LASER_LEVELS = [
   },
   {
     "id": 47,
-    "title": "Portal bounce 3",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Drop from the top",
+    "goal": "Send the beam across into the portal. It leaves the far portal still moving right.",
+    "hint": "Turn the downward shot across the board, then look where the exit beam goes.",
     "laser": {
-      "x": 80,
-      "y": 144,
-      "angle": 12,
+      "x": 180,
+      "y": 70,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 520,
+      "y": 470,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
-      },
-      {
-        "x": 720,
+        "x": 300,
         "y": 80,
         "w": 22,
         "h": 90
+      },
+      {
+        "x": 640,
+        "y": 280,
+        "w": 140,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 212,
+        "y": 139,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 144,
-        "angle": 77,
-        "length": 82,
+        "x": 180,
+        "y": 220,
+        "angle": 251,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 520,
+        "y": 220,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 204,
+        "x": 180,
+        "y": 470,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3090,56 +3897,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 48,
-    "title": "Portal bounce 4",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Portal below you",
+    "goal": "The entrance portal is behind the laser, straight down. The exit beam still travels downward.",
+    "hint": "Aim down into the portal under the laser, then turn the exit beam.",
     "laser": {
-      "x": 80,
-      "y": 166,
-      "angle": 12,
+      "x": 500,
+      "y": 260,
+      "angle": 72,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 720,
+      "y": 320,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
-      },
-      {
-        "x": 720,
+        "x": 620,
         "y": 80,
         "w": 22,
-        "h": 90
+        "h": 160
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 537.7,
+        "y": 218.6,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 166,
-        "angle": 77,
-        "length": 82,
+        "x": 140,
+        "y": 320,
+        "angle": 259,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 500,
+        "y": 510,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 216,
+        "x": 140,
+        "y": 90,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3150,56 +3981,76 @@ window.LASER_LEVELS = [
   },
   {
     "id": 49,
-    "title": "Portal bounce 5",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Right side, up the portal",
+    "goal": "Start on the right. The portal sends the beam to the left side, still moving up.",
+    "hint": "Use the mirror to send the beam up into portal A.",
     "laser": {
-      "x": 80,
-      "y": 188,
-      "angle": 12,
+      "x": 860,
+      "y": 420,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 760,
+      "y": 260,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
+        "x": 560,
+        "y": 80,
+        "w": 80,
+        "h": 18
       },
       {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 90
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 831.1,
+        "y": 360,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 188,
-        "angle": 77,
-        "length": 82,
+        "x": 680,
+        "y": 420,
+        "angle": 251,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 200,
+        "y": 260,
+        "angle": 349,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 680,
+        "y": 120,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 228,
+        "x": 200,
+        "y": 500,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3210,56 +4061,94 @@ window.LASER_LEVELS = [
   },
   {
     "id": 50,
-    "title": "Portal bounce 6",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Two turns, then behind",
+    "goal": "Two mirrors lead to the portal. The exit beam continues toward the target.",
+    "hint": "Build the path one mirror at a time.",
     "laser": {
-      "x": 80,
-      "y": 210,
-      "angle": 12,
+      "x": 90,
+      "y": 500,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 880,
+      "y": 320,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
+        "x": 400,
+        "y": 200,
+        "w": 22,
+        "h": 220
       },
       {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 90
+        "x": 520,
+        "y": 360,
+        "w": 140,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 355.7,
+        "y": 419.8,
+        "w": 16,
+        "h": 44
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 210,
-        "angle": 77,
-        "length": 82,
+        "x": 220,
+        "y": 500,
+        "angle": 161,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 220,
+        "y": 140,
+        "angle": 350,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 640,
+        "y": 140,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 240,
+        "x": 700,
+        "y": 320,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3270,56 +4159,100 @@ window.LASER_LEVELS = [
   },
   {
     "id": 51,
-    "title": "Portal bounce 7",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Straight through, then climb",
+    "goal": "Aim into the near portal. After the exit, two mirrors finish the route.",
+    "hint": "The beam leaves portal B moving the same way it entered.",
     "laser": {
       "x": 80,
-      "y": 232,
-      "angle": 12,
+      "y": 100,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 200,
+      "y": 320,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
+        "x": 380,
+        "y": 320,
+        "w": 24,
+        "h": 220
       },
       {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 90
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 52.2,
+        "y": 141.6,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 232,
-        "angle": 77,
-        "length": 82,
+        "x": 720,
+        "y": 420,
+        "angle": 169,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 720,
+        "y": 140,
+        "angle": 78.5,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 280,
+        "y": 100,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 252,
+        "x": 500,
+        "y": 420,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3330,56 +4263,92 @@ window.LASER_LEVELS = [
   },
   {
     "id": 52,
-    "title": "Portal bounce 8",
-    "goal": "Bounce the beam into portal A. After portal B, the beam must still reach the target.",
-    "hint": "Turn the beam down into the portal. It comes out of the far portal moving the same way.",
+    "title": "Climb, then cross",
+    "goal": "Turn the upward shot into the portal. The exit beam keeps moving right.",
+    "hint": "Follow the beam after it leaves the far portal.",
     "laser": {
-      "x": 80,
-      "y": 254,
-      "angle": 12,
+      "x": 320,
+      "y": 530,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 640,
-      "y": 500,
-      "r": 17
+      "x": 480,
+      "y": 150,
+      "r": 16
     },
     "walls": [
       {
-        "x": 450,
-        "y": 40,
-        "w": 28,
-        "h": 520
+        "x": 160,
+        "y": 280,
+        "w": 120,
+        "h": 20
       },
       {
-        "x": 720,
-        "y": 80,
+        "x": 520,
+        "y": 180,
         "w": 22,
-        "h": 90
+        "h": 140
+      },
+      {
+        "x": 520,
+        "y": 460,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 332.6,
+        "y": 450,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 254,
-        "angle": 77,
-        "length": 82,
+        "x": 320,
+        "y": 400,
+        "angle": 341,
+        "length": 76,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 240,
-        "y": 430,
+        "x": 700,
+        "y": 400,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 640,
-        "y": 264,
+        "x": 140,
+        "y": 150,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -3390,54 +4359,64 @@ window.LASER_LEVELS = [
   },
   {
     "id": 53,
-    "title": "Hard route 1",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind, then across",
+    "goal": "Portal A is behind the laser. After the exit, turn the beam across the board.",
+    "hint": "Aim down into the portal, then rotate the mirror on the exit path.",
     "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
+      "x": 430,
+      "y": 360,
+      "angle": 114,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
-      "r": 15
+      "x": 180,
+      "y": 340,
+      "r": 16
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 300,
+        "y": 80,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 366.4,
+        "y": 351.9,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
+        "x": 800,
+        "y": 340,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -3445,14 +4424,461 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 430,
+        "y": 520,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
+        "x": 800,
+        "y": 120,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
+  },
+  {
+    "id": 54,
+    "title": "Place a portal route",
+    "goal": "Place the mirror from the tray. It should send the beam into the portal.",
+    "hint": "Put the mirror where the upward shot can turn toward portal A.",
+    "laser": {
+      "x": 100,
+      "y": 520,
+      "angle": 286,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 880,
+      "y": 120,
+      "r": 16
+    },
+    "walls": [
+      {
+        "x": 260,
+        "y": 280,
+        "w": 22,
+        "h": 180
+      },
+      {
         "x": 560,
+        "y": 240,
+        "w": 22,
+        "h": 200
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      }
+    ],
+    "mirrors": [],
+    "portals": [
+      {
+        "x": 420,
+        "y": 180,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 700,
+        "y": 120,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 1,
+    "band": "Portals"
+  },
+  {
+    "id": 55,
+    "title": "Look back along the wall",
+    "goal": "Portal A is behind the laser. Aim back along the wall, then finish after the exit.",
+    "hint": "The beam leaves the far portal still moving left.",
+    "laser": {
+      "x": 340,
+      "y": 460,
+      "angle": 198,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 640,
+      "y": 500,
+      "r": 16
+    },
+    "walls": [
+      {
+        "x": 220,
+        "y": 80,
+        "w": 22,
+        "h": 220
+      },
+      {
+        "x": 480,
+        "y": 240,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 389,
+        "y": 432,
+        "w": 22,
+        "h": 72
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 640,
+        "y": 180,
+        "angle": 349,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 80,
+        "y": 460,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 860,
+        "y": 180,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
+  },
+  {
+    "id": 56,
+    "title": "Aim back to the right",
+    "goal": "The entrance portal sits behind the laser on the right. The exit beam still travels right.",
+    "hint": "Turn around and aim into the portal behind you.",
+    "laser": {
+      "x": 620,
+      "y": 150,
+      "angle": 22,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 480,
+      "y": 80,
+      "r": 16
+    },
+    "walls": [
+      {
+        "x": 300,
+        "y": 80,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 700,
+        "y": 280,
+        "w": 120,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 559,
+        "y": 109.1,
+        "w": 22,
+        "h": 72
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 480,
+        "y": 400,
+        "angle": 169,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 860,
+        "y": 150,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 140,
+        "y": 400,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
+  },
+  {
+    "id": 57,
+    "title": "Across, then down the exit",
+    "goal": "Bounce left into the portal. The exit beam still moves left, then a mirror sends it up.",
+    "hint": "Watch the exit direction before you turn the last mirror.",
+    "laser": {
+      "x": 500,
+      "y": 70,
+      "angle": 106,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 500,
+      "y": 560,
+      "r": 16
+    },
+    "walls": [
+      {
+        "x": 300,
+        "y": 300,
+        "w": 22,
+        "h": 180
+      },
+      {
+        "x": 640,
+        "y": 160,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 500,
+        "y": 230,
+        "angle": 161,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 500,
+        "y": 470,
+        "angle": 349,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 160,
+        "y": 230,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 820,
+        "y": 470,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
+  },
+  {
+    "id": 58,
+    "title": "Corner portal",
+    "goal": "Two mirrors reach the portal. After the exit, turn the beam toward the target.",
+    "hint": "The last mirror is on the far side, after the portal.",
+    "laser": {
+      "x": 120,
+      "y": 80,
+      "angle": 106,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 200,
+      "y": 360,
+      "r": 16
+    },
+    "walls": [
+      {
+        "x": 240,
+        "y": 80,
+        "w": 22,
+        "h": 140
+      },
+      {
+        "x": 620,
+        "y": 420,
+        "w": 140,
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 130.8,
+        "y": 116.2,
+        "w": 72,
+        "h": 22
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 120,
+        "y": 300,
+        "angle": 263,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 360,
+        "y": 300,
+        "angle": 92,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 780,
+        "y": 360,
+        "angle": 181,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 360,
+        "y": 500,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 780,
         "y": 140,
         "r": 20,
         "link": 0,
@@ -3460,58 +4886,70 @@ window.LASER_LEVELS = [
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "band": "Portals"
   },
   {
-    "id": 54,
-    "title": "Hard route 2",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "id": 59,
+    "title": "Behind and two mirrors",
+    "goal": "Aim behind the laser into portal A. Two mirrors after the exit reach the target.",
+    "hint": "Portal B leaves the beam moving left. Turn it twice.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 380,
+      "y": 150,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
-      "r": 15
+      "x": 860,
+      "y": 500,
+      "r": 16
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 260,
+        "y": 240,
         "w": 22,
-        "h": 140
+        "h": 180
+      },
+      {
+        "x": 700,
+        "y": 80,
+        "w": 22,
+        "h": 120
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
+        "x": 560,
+        "y": 280,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
+        "x": 560,
+        "y": 500,
+        "angle": 268,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -3519,310 +4957,14 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 100,
+        "y": 150,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 55,
-    "title": "Hard route 3",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 456,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 196,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 56,
-    "title": "Hard route 4",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 84,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 224,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 57,
-    "title": "Hard route 5",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 456,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 252,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 58,
-    "title": "Hard route 6",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 84,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
+        "x": 840,
         "y": 280,
         "r": 20,
         "link": 0,
@@ -3830,58 +4972,76 @@ window.LASER_LEVELS = [
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "band": "Portals"
   },
   {
-    "id": 59,
-    "title": "Hard route 7",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "id": 60,
+    "title": "Up the far lane",
+    "goal": "Start at the bottom right. The portal moves the beam, and a mirror sends it to the target.",
+    "hint": "Enter the portal going up. The exit beam is still going up.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 840,
+      "y": 500,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
-      "r": 15
+      "x": 480,
+      "y": 180,
+      "r": 16
     },
     "walls": [
       {
         "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "y": 360,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
+        "x": 520,
+        "y": 280,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 711.6,
+        "y": 365.7,
+        "w": 16,
+        "h": 44
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 640,
+        "y": 500,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
+        "x": 180,
+        "y": 180,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -3889,8 +5049,120 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 640,
+        "y": 180,
+        "r": 20,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 180,
+        "y": 460,
+        "r": 20,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "band": "Portals"
+  },
+  {
+    "id": 61,
+    "title": "Three mirrors after the exit",
+    "goal": "Enter the portal, then use the mirrors after portal B.",
+    "hint": "The exit beam keeps the direction it had when it entered.",
+    "laser": {
+      "x": 80,
+      "y": 90,
+      "angle": 16,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 780,
+      "y": 120,
+      "r": 15
+    },
+    "walls": [
+      {
+        "x": 380,
+        "y": 40,
+        "w": 24,
+        "h": 240
+      },
+      {
+        "x": 380,
+        "y": 360,
+        "w": 24,
+        "h": 180
+      },
+      {
+        "x": 680,
+        "y": 200,
+        "w": 20,
+        "h": 120
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 820,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 220,
+        "y": 90,
+        "angle": 71,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 560,
+        "y": 460,
+        "angle": 259,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 780,
+        "y": 460,
+        "angle": 178,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 220,
+        "y": 460,
         "r": 20,
         "link": 1,
         "pair": "A"
@@ -3898,154 +5170,6 @@ window.LASER_LEVELS = [
       {
         "x": 560,
         "y": 140,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 60,
-    "title": "Hard route 8",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 84,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 168,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 61,
-    "title": "Hard route 9",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
-    "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 456,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 200,
-        "y": 470,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 196,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4056,54 +5180,54 @@ window.LASER_LEVELS = [
   },
   {
     "id": 62,
-    "title": "Hard route 10",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind, over the wall",
+    "goal": "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
+    "hint": "Aim backward into portal A.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 430,
+      "y": 130,
+      "angle": 194,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 470,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 300,
+        "y": 220,
         "w": 22,
-        "h": 140
+        "h": 180
+      },
+      {
+        "x": 760,
+        "y": 300,
+        "w": 20,
+        "h": 120
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
+        "x": 640,
+        "y": 210,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
+        "x": 640,
+        "y": 470,
+        "angle": 268,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4111,15 +5235,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 120,
+        "y": 130,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 850,
+        "y": 210,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4130,54 +5254,72 @@ window.LASER_LEVELS = [
   },
   {
     "id": 63,
-    "title": "Hard route 11",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "From the right shelf",
+    "goal": "Start on the right. Use both mirrors, then send the beam through the portal.",
+    "hint": "The portal exit keeps the beam moving left.",
     "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
+      "x": 870,
+      "y": 460,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 70,
+      "y": 310,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 560,
+        "y": 200,
+        "w": 22,
+        "h": 200
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 340,
+        "y": 190,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 180,
+        "y": 420,
         "w": 90,
-        "h": 20
+        "h": 18
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
+        "x": 700,
+        "y": 460,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 255.1,
+        "x": 700,
+        "y": 130,
+        "angle": 80,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4185,15 +5327,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 470,
+        "y": 130,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 220,
+        "y": 310,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4204,54 +5346,92 @@ window.LASER_LEVELS = [
   },
   {
     "id": 64,
-    "title": "Hard route 12",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Up, across, and through",
+    "goal": "Mirrors lead into the portal. After the exit, one more mirror finishes the route.",
+    "hint": "Build the first path, enter the portal, then use the last mirror.",
     "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
+      "x": 110,
+      "y": 510,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
       "x": 880,
-      "y": 84,
+      "y": 470,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 500,
+        "y": 60,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
+        "x": 500,
+        "y": 340,
+        "w": 22,
+        "h": 170
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
+        "x": 110,
+        "y": 170,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 232.8,
+        "x": 330,
+        "y": 170,
+        "angle": 80,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 760,
+        "y": 470,
+        "angle": 259,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4259,15 +5439,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 330,
+        "y": 430,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 760,
+        "y": 150,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4278,70 +5458,72 @@ window.LASER_LEVELS = [
   },
   {
     "id": 65,
-    "title": "Hard route 13",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Portal under the top wall",
+    "goal": "Send the beam across the top lane into the portal, then turn the exit shot upward.",
+    "hint": "The exit beam is still moving right when it leaves portal B.",
     "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
+      "x": 200,
+      "y": 70,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 480,
+      "y": 90,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 340,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 100
+      },
+      {
+        "x": 680,
+        "y": 180,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
+        "x": 200,
+        "y": 250,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 480,
+        "y": 480,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4349,15 +5531,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 540,
+        "y": 250,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 160,
+        "y": 480,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4368,70 +5550,66 @@ window.LASER_LEVELS = [
   },
   {
     "id": 66,
-    "title": "Hard route 14",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind and down the left",
+    "goal": "Portal A is behind the laser, above it. After the exit, two mirrors reach the target.",
+    "hint": "Aim up into the portal behind you.",
     "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
+      "x": 520,
+      "y": 300,
+      "angle": 250,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 280,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 578.9,
+        "y": 291.9,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
+        "x": 140,
+        "y": 280,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 500,
+        "y": 280,
+        "angle": 43,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4439,15 +5617,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 520,
+        "y": 80,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 140,
+        "y": 520,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4458,70 +5636,92 @@ window.LASER_LEVELS = [
   },
   {
     "id": 67,
-    "title": "Hard route 15",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Left lane into the portal",
+    "goal": "Climb the left lane, enter the portal, then turn the exit beam toward the target.",
+    "hint": "The beam leaves portal B still moving right.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 80,
+      "y": 280,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 200,
+      "y": 520,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 400,
+        "y": 160,
+        "w": 22,
+        "h": 200
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 640,
+        "y": 200,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 68,
+        "y": 317,
+        "w": 72,
+        "h": 22
+      },
+      {
+        "x": 302.3,
+        "y": 155.5,
+        "w": 16,
+        "h": 44
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 230,
+        "y": 280,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 230,
+        "y": 80,
+        "angle": 350,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 800,
+        "y": 520,
+        "angle": 124,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4529,15 +5729,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 560,
+        "y": 80,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 180,
+        "y": 520,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4548,70 +5748,52 @@ window.LASER_LEVELS = [
   },
   {
     "id": 68,
-    "title": "Hard route 16",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Bottom right, portal behind",
+    "goal": "The portal is behind the laser on the right. Aim back into it.",
+    "hint": "After the exit, the beam is still moving right.",
     "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
+      "x": 700,
+      "y": 500,
+      "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 500,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
         "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 200
+      },
+      {
+        "x": 540,
+        "y": 240,
+        "w": 100,
+        "h": 18
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 500,
+        "y": 400,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4619,15 +5801,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 860,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 80,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4638,70 +5820,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 69,
-    "title": "Hard route 17",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Cross the middle gap",
+    "goal": "Two mirrors reach the portal. The exit beam continues right into the last mirror.",
+    "hint": "Use the gap, then check the far portal.",
     "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
+      "x": 90,
+      "y": 500,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 860,
+      "y": 360,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 380,
+        "y": 80,
+        "w": 22,
+        "h": 70
       },
       {
-        "x": 250,
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
         "y": 250,
-        "w": 90,
-        "h": 20
+        "w": 18,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 310,
+        "y": 422,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
+        "x": 250,
+        "y": 500,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 250,
+        "y": 180,
+        "angle": 350,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 520,
+        "y": 360,
+        "angle": 34,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4709,15 +5901,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 600,
+        "y": 180,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 180,
+        "y": 360,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4728,160 +5920,153 @@ window.LASER_LEVELS = [
   },
   {
     "id": 70,
-    "title": "Hard route 18",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Place the expert mirrors",
+    "goal": "Place every mirror from the tray, including the mirror after the portal.",
+    "hint": "The exit beam keeps moving left.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 860,
+      "y": 120,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 200,
+      "y": 160,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 520,
+        "y": 80,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
+        "x": 300,
+        "y": 240,
+        "w": 22,
+        "h": 120
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
         "y": 250,
-        "w": 90,
-        "h": 20
+        "w": 18,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
+    "mirrors": [],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 400,
+        "y": 420,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 860,
+        "y": 480,
         "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
-    "inventory": 0,
+    "inventory": 3,
     "band": "Expert"
   },
   {
     "id": 71,
-    "title": "Hard route 19",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Down from the right",
+    "goal": "Turn left into the portal. After the exit, send the beam across to the target.",
+    "hint": "The exit beam is still moving left.",
     "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
+      "x": 800,
+      "y": 80,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 200,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 320,
+        "y": 140,
+        "w": 22,
+        "h": 100
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 600,
+        "y": 420,
+        "w": 120,
+        "h": 18
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 669,
+        "y": 44,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
+        "x": 800,
+        "y": 300,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
+        "x": 200,
+        "y": 400,
         "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4889,15 +6074,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 480,
+        "y": 300,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 860,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4908,70 +6093,66 @@ window.LASER_LEVELS = [
   },
   {
     "id": 72,
-    "title": "Hard route 20",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind, then the long wall",
+    "goal": "Aim behind the laser. The long wall blocks a direct shot to the target.",
+    "hint": "Turn the exit beam down, then across.",
     "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
+      "x": 360,
+      "y": 220,
+      "angle": 192,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 480,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 240,
+        "y": 340,
         "w": 22,
-        "h": 140
+        "h": 160
+      },
+      {
+        "x": 460,
+        "y": 80,
+        "w": 22,
+        "h": 280
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
+        "x": 620,
+        "y": 120,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 620,
+        "y": 480,
+        "angle": 268,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -4979,15 +6160,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 90,
+        "y": 220,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 850,
+        "y": 120,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -4998,70 +6179,88 @@ window.LASER_LEVELS = [
   },
   {
     "id": 73,
-    "title": "Hard route 21",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Zigzag into portal A",
+    "goal": "Three mirrors lead into the portal. One mirror after the exit finishes it.",
+    "hint": "Keep each bounce on the open lane.",
     "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
+      "x": 120,
+      "y": 80,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 780,
+      "y": 520,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 220,
+        "y": 140,
+        "w": 22,
+        "h": 80
       },
       {
-        "x": 250,
+        "x": 480,
+        "y": 80,
+        "w": 22,
+        "h": 180
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
+        "x": 120,
+        "y": 280,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 340,
+        "y": 280,
+        "angle": 80,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
+        "x": 340,
+        "y": 500,
+        "angle": 269,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 780,
+        "y": 360,
+        "angle": 79,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5069,15 +6268,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 620,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 180,
+        "y": 360,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5088,70 +6287,60 @@ window.LASER_LEVELS = [
   },
   {
     "id": 74,
-    "title": "Hard route 22",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Top center, portal below",
+    "goal": "Portal A is behind the laser. Aim down, then use two mirrors after the exit.",
+    "hint": "The exit beam still travels downward.",
     "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
+      "x": 480,
+      "y": 70,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 640,
+      "y": 100,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 280,
+        "y": 160,
+        "w": 22,
+        "h": 200
       },
       {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
+        "x": 700,
+        "y": 200,
+        "w": 22,
+        "h": 180
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 517,
+        "y": 43,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
+        "x": 140,
+        "y": 440,
         "angle": 259,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 640,
+        "y": 440,
+        "angle": 178,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5159,15 +6348,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 480,
+        "y": 520,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 140,
+        "y": 180,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5178,70 +6367,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 75,
-    "title": "Hard route 23",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Around the shelf",
+    "goal": "Go around the shelf, through the portal, and back toward the left.",
+    "hint": "The exit beam keeps moving right until a mirror turns it.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 80,
+      "y": 160,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 300,
+      "y": 480,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 400,
+        "y": 80,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
+        "x": 400,
+        "y": 300,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 640,
+        "y": 260,
+        "w": 22,
+        "h": 120
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 88,
+        "y": 213,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 240,
+        "y": 160,
+        "angle": 71,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 240,
+        "y": 480,
+        "angle": 260,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 820,
+        "y": 480,
+        "angle": 124,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5249,15 +6448,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 520,
+        "y": 480,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 180,
+        "y": 480,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5268,70 +6467,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 76,
-    "title": "Hard route 24",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Right wall, then behind",
+    "goal": "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
+    "hint": "Aim right into the portal, then rebuild the path on the left.",
     "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
+      "x": 640,
+      "y": 400,
+      "angle": 20,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 760,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 300,
+        "y": 180,
+        "w": 22,
+        "h": 140
       },
       {
-        "x": 250,
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 670,
+        "y": 304.2,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
+        "x": 400,
+        "y": 360,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 400,
+        "y": 80,
+        "angle": 358,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5339,15 +6546,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 860,
+        "y": 400,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 80,
+        "y": 360,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5358,70 +6565,68 @@ window.LASER_LEVELS = [
   },
   {
     "id": 77,
-    "title": "Hard route 25",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Low start, high exit",
+    "goal": "Climb into the portal. The exit is low, and the beam still travels up.",
+    "hint": "Turn the upward exit beam toward the target.",
     "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
+      "x": 140,
+      "y": 520,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 200,
+      "y": 200,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 560,
+        "y": 240,
         "w": 22,
-        "h": 140
+        "h": 200
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 159.5,
+        "y": 386.9,
+        "w": 72,
+        "h": 22
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
+        "x": 140,
+        "y": 340,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 400,
+        "y": 340,
+        "angle": 170,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 740,
+        "y": 200,
+        "angle": 79,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5429,15 +6634,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 400,
+        "y": 90,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 740,
+        "y": 500,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5448,70 +6653,60 @@ window.LASER_LEVELS = [
   },
   {
     "id": 78,
-    "title": "Hard route 26",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Mirror before a hidden portal",
+    "goal": "Bounce left into the portal behind the turn. Then use the mirror after the exit.",
+    "hint": "The entrance is on the left wall, not in front of the laser.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 300,
+      "y": 140,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 580,
+      "y": 500,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 440,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 180
+      },
+      {
+        "x": 440,
+        "y": 340,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
+        "x": 300,
+        "y": 360,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 580,
+        "y": 180,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5519,15 +6714,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 80,
+        "y": 360,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 820,
+        "y": 180,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5538,70 +6733,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 79,
-    "title": "Hard route 27",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Two walls and a portal",
+    "goal": "Start on the right, go over the walls, and leave the portal moving left.",
+    "hint": "The target sits just left of the exit portal.",
     "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
+      "x": 860,
+      "y": 280,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 70,
+      "y": 400,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 540,
+        "y": 160,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
+        "x": 320,
+        "y": 180,
+        "w": 22,
+        "h": 200
+      },
+      {
+        "x": 160,
+        "y": 80,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
         "y": 250,
-        "w": 90,
-        "h": 20
+        "w": 18,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 90,
+        "y": 250,
+        "w": 18,
+        "h": 80
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
+        "x": 700,
+        "y": 280,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 700,
+        "y": 80,
+        "angle": 80,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5609,15 +6812,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 420,
+        "y": 80,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 200,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5628,160 +6831,135 @@ window.LASER_LEVELS = [
   },
   {
     "id": 80,
-    "title": "Hard route 28",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Place mirrors around the portal",
+    "goal": "Place the mirrors. Two lead into the portal, and one finishes the route after the exit.",
+    "hint": "The exit beam is still moving down.",
     "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
+      "x": 90,
+      "y": 90,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 400,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 200,
+        "y": 160,
         "w": 22,
-        "h": 140
+        "h": 80
+      },
+      {
+        "x": 480,
+        "y": 180,
+        "w": 22,
+        "h": 220
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 220.5,
+        "y": 335.9,
+        "w": 44,
+        "h": 16
       }
     ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
+    "mirrors": [],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 320,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 700,
+        "y": 120,
         "r": 20,
         "link": 0,
         "pair": "B"
       }
     ],
-    "inventory": 0,
+    "inventory": 3,
     "band": "Expert"
   },
   {
     "id": 81,
-    "title": "Hard route 29",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "High right, low target",
+    "goal": "Turn left into the portal, then bring the beam back across the bottom.",
+    "hint": "Follow the exit beam before the first turn.",
     "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
+      "x": 820,
+      "y": 90,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 200,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
         "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 120
+      },
+      {
+        "x": 680,
+        "y": 180,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
+        "x": 820,
+        "y": 280,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
+        "x": 200,
+        "y": 460,
         "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5789,15 +6967,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 540,
+        "y": 280,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 860,
+        "y": 460,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5808,70 +6986,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 82,
-    "title": "Hard route 30",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind the bottom laser",
+    "goal": "The portal is behind the laser. Aim down, then cross the board after the exit.",
+    "hint": "Portal B also sends the beam downward.",
     "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
+      "x": 470,
+      "y": 360,
+      "angle": 74,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 320,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 280,
+        "y": 80,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 640,
+        "y": 80,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 640,
+        "y": 400,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 538.8,
+        "y": 333.9,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
+        "x": 140,
+        "y": 320,
         "angle": 259,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 500,
+        "y": 320,
+        "angle": 43,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5879,15 +7065,15 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 470,
+        "y": 530,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 140,
+        "y": 100,
         "r": 20,
         "link": 0,
         "pair": "B"
@@ -5898,70 +7084,86 @@ window.LASER_LEVELS = [
   },
   {
     "id": 83,
-    "title": "Hard route 31",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Left start, right finish",
+    "goal": "Climb, cross into the portal, and turn the exit beam back to the left.",
+    "hint": "The beam leaves portal B moving right.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 70,
+      "y": 400,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 240,
+      "y": 500,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 340,
+        "y": 200,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 620,
+        "y": 160,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 620,
+        "y": 360,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 117.9,
+        "y": 419.5,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 210,
+        "y": 400,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 210,
+        "y": 120,
+        "angle": 350,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 800,
+        "y": 500,
+        "angle": 124,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -5969,32 +7171,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 500,
+        "y": 120,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 180,
+        "y": 500,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6002,70 +7190,70 @@ window.LASER_LEVELS = [
   },
   {
     "id": 84,
-    "title": "Hard route 32",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Aim up from behind",
+    "goal": "Portal A is above and behind the laser. One mirror after the exit reaches the target.",
+    "hint": "Aim up. The exit beam is still moving up.",
     "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
+      "x": 560,
+      "y": 280,
+      "angle": 288,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 760,
+      "y": 200,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 240,
+        "y": 160,
         "w": 22,
         "h": 140
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 600.9,
+        "y": 257.7,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 360,
+        "y": 200,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6073,32 +7261,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 560,
+        "y": 70,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 360,
+        "y": 520,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6106,70 +7280,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 85,
-    "title": "Hard route 33",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Shelf, gap, portal",
+    "goal": "Drop below the shelf, enter the portal, and turn the exit shot back across.",
+    "hint": "Keep the beam off the short walls.",
     "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
+      "x": 100,
+      "y": 240,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 800,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 400,
+        "y": 80,
+        "w": 22,
+        "h": 120
       },
       {
-        "x": 250,
+        "x": 400,
+        "y": 300,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 680,
+        "y": 240,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
         "y": 250,
-        "w": 90,
-        "h": 20
+        "w": 18,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
+        "x": 260,
+        "y": 240,
+        "angle": 71,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 260,
+        "y": 500,
+        "angle": 260,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 800,
+        "y": 400,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6177,32 +7361,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 560,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 180,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6210,70 +7380,72 @@ window.LASER_LEVELS = [
   },
   {
     "id": 86,
-    "title": "Hard route 34",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Three walls on the right",
+    "goal": "Start low on the right. The portal exit continues left into the target.",
+    "hint": "Aim the second mirror into portal A.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 840,
+      "y": 500,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 40,
+      "y": 360,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 520,
+        "y": 240,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 300,
+        "y": 220,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 760,
+        "y": 80,
+        "w": 22,
+        "h": 60
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
+        "x": 660,
+        "y": 500,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 660,
+        "y": 160,
+        "angle": 80,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6281,32 +7453,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 400,
+        "y": 160,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 140,
+        "y": 360,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6314,70 +7472,74 @@ window.LASER_LEVELS = [
   },
   {
     "id": 87,
-    "title": "Hard route 35",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Down the left edge",
+    "goal": "The first mirror sends the beam down into the portal. Two mirrors finish the far side.",
+    "hint": "Portal B leaves the beam moving down.",
     "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
+      "x": 160,
+      "y": 70,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 860,
+      "y": 120,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
+        "x": 740,
+        "y": 180,
+        "w": 22,
+        "h": 80
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
+      },
+      {
+        "x": 289,
+        "y": 44,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
+        "x": 160,
+        "y": 220,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 640,
+        "y": 400,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 640,
+        "y": 120,
+        "angle": 358,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6385,32 +7547,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 500,
+        "y": 220,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 180,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6418,70 +7566,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 88,
-    "title": "Hard route 36",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Center laser, portal left",
+    "goal": "Aim behind the laser into the left portal. Two mirrors after the exit reach the target.",
+    "hint": "The exit beam is still moving left.",
     "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
+      "x": 500,
+      "y": 200,
+      "angle": 194,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 200,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 340,
+        "y": 300,
+        "w": 22,
+        "h": 180
       },
       {
-        "x": 250,
+        "x": 720,
+        "y": 80,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 440.9,
+        "y": 110.3,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
+        "x": 600,
+        "y": 420,
         "angle": 259,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 600,
+        "y": 80,
+        "angle": 88,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6489,32 +7645,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 180,
+        "y": 200,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 840,
+        "y": 420,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6522,70 +7664,82 @@ window.LASER_LEVELS = [
   },
   {
     "id": 89,
-    "title": "Hard route 37",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Across the top shelf",
+    "goal": "Drop into the portal near the bottom, then use two mirrors on the right.",
+    "hint": "The exit beam is still moving down.",
     "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
+      "x": 80,
+      "y": 80,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 860,
+      "y": 520,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 180,
+        "y": 140,
         "w": 22,
-        "h": 140
+        "h": 70
+      },
+      {
+        "x": 460,
+        "y": 160,
+        "w": 22,
+        "h": 200
+      },
+      {
+        "x": 760,
+        "y": 120,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
+        "x": 80,
+        "y": 260,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
+        "x": 300,
+        "y": 260,
+        "angle": 80,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 680,
+        "y": 300,
         "angle": 259,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 860,
+        "y": 300,
+        "angle": 88,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6593,32 +7747,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 300,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 680,
+        "y": 80,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6626,174 +7766,175 @@ window.LASER_LEVELS = [
   },
   {
     "id": 90,
-    "title": "Hard route 38",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Place the behind route",
+    "goal": "Portal A is behind the laser. Place the mirrors after the exit.",
+    "hint": "Aim left first. The placed mirrors belong on the exit path.",
     "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
+      "x": 420,
+      "y": 340,
+      "angle": 198,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 480,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 260,
+        "y": 80,
         "w": 22,
         "h": 140
+      },
+      {
+        "x": 700,
+        "y": 260,
+        "w": 22,
+        "h": 140
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 497,
+        "y": 332,
+        "w": 22,
+        "h": 72
       }
     ],
-    "mirrors": [
-      {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
+    "mirrors": [],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 120,
+        "y": 340,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 820,
+        "y": 160,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
-    "inventory": 0,
+    "inventory": 2,
     "band": "Expert"
   },
   {
     "id": 91,
-    "title": "Hard route 39",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Low right zigzag",
+    "goal": "Three mirrors reach the low portal. One mirror after the exit turns the beam.",
+    "hint": "The exit beam is still moving down.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 860,
+      "y": 480,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 500,
+      "y": 360,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 320,
+        "y": 80,
+        "w": 22,
+        "h": 80
       },
       {
-        "x": 250,
+        "x": 580,
+        "y": 300,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 90,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 787.1,
+        "y": 389.6,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 700,
+        "y": 480,
+        "angle": 251,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
+        "x": 700,
+        "y": 200,
+        "angle": 80,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 460,
+        "y": 200,
+        "angle": 359,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 160,
+        "y": 360,
         "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6801,32 +7942,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 460,
+        "y": 500,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 160,
+        "y": 120,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6834,70 +7961,66 @@ window.LASER_LEVELS = [
   },
   {
     "id": 92,
-    "title": "Hard route 40",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Wall between laser and target",
+    "goal": "The tall wall blocks the target. Go through the portal and come back from the right.",
+    "hint": "The exit beam keeps moving right until the mirror turns it.",
     "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
+      "x": 200,
+      "y": 500,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 820,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
         "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "y": 80,
         "w": 22,
         "h": 140
+      },
+      {
+        "x": 640,
+        "y": 200,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
+        "x": 200,
+        "y": 300,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 820,
+        "y": 430,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -6905,32 +8028,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 520,
+        "y": 300,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 100,
+        "y": 430,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -6938,70 +8047,60 @@ window.LASER_LEVELS = [
   },
   {
     "id": 93,
-    "title": "Hard route 41",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Top right drop",
+    "goal": "Turn left into the portal. The exit is lower, and a mirror sends the beam right.",
+    "hint": "Watch the left side after the portal.",
     "laser": {
-      "x": 74,
-      "y": 80,
-      "angle": 10,
+      "x": 800,
+      "y": 70,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 220,
+      "y": 480,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 320,
+        "y": 300,
         "w": 22,
-        "h": 140
+        "h": 200
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 100,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 70,
-        "angle": 73,
+        "x": 800,
+        "y": 240,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 220,
+        "y": 140,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7009,32 +8108,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 500,
+        "y": 240,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 860,
+        "y": 140,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7042,70 +8127,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 94,
-    "title": "Hard route 42",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Behind, then the corner",
+    "goal": "Aim behind the laser to the right. Two mirrors after the exit reach the lower target.",
+    "hint": "The exit beam still moves right.",
     "laser": {
-      "x": 74,
-      "y": 98,
-      "angle": 10,
+      "x": 640,
+      "y": 180,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 800,
+      "y": 500,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 300,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 80
+      },
+      {
+        "x": 300,
+        "y": 280,
+        "w": 22,
+        "h": 200
+      },
+      {
+        "x": 700,
+        "y": 300,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 340,
+        "y": 300,
+        "w": 18,
+        "h": 64
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 88,
-        "angle": 73,
+        "x": 400,
+        "y": 200,
+        "angle": 79,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 400,
+        "y": 500,
+        "angle": 268,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7113,32 +8206,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 860,
+        "y": 180,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 80,
+        "y": 200,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7146,70 +8225,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 95,
-    "title": "Hard route 43",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Narrow lane portal",
+    "goal": "Climb the lane, cross into the portal, and turn the exit beam back left.",
+    "hint": "Use the open space between the walls.",
     "laser": {
-      "x": 74,
-      "y": 116,
-      "angle": 10,
+      "x": 90,
+      "y": 360,
+      "angle": 16,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 760,
+      "y": 160,
       "r": 15
     },
     "walls": [
       {
         "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "y": 180,
+        "w": 22,
+        "h": 200
       },
       {
-        "x": 250,
+        "x": 600,
+        "y": 80,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 600,
+        "y": 340,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 640,
         "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 106,
-        "angle": 73,
+        "x": 240,
+        "y": 360,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 240,
+        "y": 100,
+        "angle": 350,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 760,
+        "y": 500,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7217,32 +8306,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 480,
+        "y": 100,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 140,
+        "x": 180,
+        "y": 500,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7250,70 +8325,86 @@ window.LASER_LEVELS = [
   },
   {
     "id": 96,
-    "title": "Hard route 44",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Laser in the corner",
+    "goal": "Climb from the corner, enter the portal going up, then turn the exit beam right.",
+    "hint": "Portal B leaves the beam moving up.",
     "laser": {
-      "x": 74,
-      "y": 134,
-      "angle": 10,
+      "x": 80,
+      "y": 520,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 180,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
+        "x": 180,
         "y": 200,
         "w": 22,
+        "h": 80
+      },
+      {
+        "x": 440,
+        "y": 160,
+        "w": 22,
+        "h": 220
+      },
+      {
+        "x": 760,
+        "y": 280,
+        "w": 22,
         "h": 140
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 124,
-        "angle": 73,
+        "x": 80,
+        "y": 360,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 280,
+        "y": 360,
+        "angle": 170,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 640,
+        "y": 180,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7321,32 +8412,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 280,
+        "y": 100,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 168,
+        "x": 640,
+        "y": 480,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7354,70 +8431,78 @@ window.LASER_LEVELS = [
   },
   {
     "id": 97,
-    "title": "Hard route 45",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Middle gap, right portal",
+    "goal": "Turn the upward shot into the right portal. The exit beam still moves right.",
+    "hint": "A mirror on the left turns the exit beam.",
     "laser": {
-      "x": 74,
-      "y": 152,
-      "angle": 10,
+      "x": 480,
+      "y": 520,
+      "angle": 286,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 200,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 280,
+        "y": 80,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 280,
+        "y": 360,
+        "w": 22,
+        "h": 140
+      },
+      {
+        "x": 600,
+        "y": 160,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 760,
+        "y": 500,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
-        "w": 22,
-        "h": 140
+        "y": 160,
+        "w": 18,
+        "h": 70
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 142,
-        "angle": 73,
+        "x": 480,
+        "y": 340,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
+        "x": 200,
+        "y": 400,
+        "angle": 169,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7425,32 +8510,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 780,
+        "y": 340,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 196,
+        "x": 80,
+        "y": 400,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7458,70 +8529,80 @@ window.LASER_LEVELS = [
   },
   {
     "id": 98,
-    "title": "Hard route 46",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Two mirrors behind the laser",
+    "goal": "Bounce down, then left into the portal. Two mirrors finish the route after the exit.",
+    "hint": "The entrance is on the left, after the first mirror.",
     "laser": {
-      "x": 74,
-      "y": 170,
-      "angle": 10,
+      "x": 340,
+      "y": 260,
+      "angle": 106,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 840,
+      "y": 420,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 220,
+        "y": 80,
         "w": 22,
-        "h": 140
+        "h": 120
+      },
+      {
+        "x": 700,
+        "y": 240,
+        "w": 22,
+        "h": 100
+      },
+      {
+        "x": 440,
+        "y": 300,
+        "w": 80,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 640,
+        "y": 250,
+        "w": 18,
+        "h": 80
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 160,
-        "angle": 73,
+        "x": 340,
+        "y": 460,
+        "angle": 161,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 560,
+        "y": 140,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 560,
+        "y": 420,
+        "angle": 268,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7529,32 +8610,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 100,
+        "y": 460,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 224,
+        "x": 840,
+        "y": 140,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7562,70 +8629,74 @@ window.LASER_LEVELS = [
   },
   {
     "id": 99,
-    "title": "Hard route 47",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Final shelf route",
+    "goal": "Work down the right side, through the portal, and back across to the target.",
+    "hint": "The exit beam keeps moving left.",
     "laser": {
-      "x": 74,
-      "y": 188,
-      "angle": 10,
+      "x": 860,
+      "y": 160,
+      "angle": 196,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 456,
+      "x": 220,
+      "y": 80,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
-      },
-      {
-        "x": 250,
-        "y": 250,
-        "w": 90,
-        "h": 20
-      },
-      {
-        "x": 820,
-        "y": 200,
+        "x": 300,
+        "y": 180,
         "w": 22,
         "h": 140
+      },
+      {
+        "x": 560,
+        "y": 80,
+        "w": 22,
+        "h": 160
+      },
+      {
+        "x": 180,
+        "y": 430,
+        "w": 90,
+        "h": 18
+      },
+      {
+        "x": 500,
+        "y": 500,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 779.4,
+        "y": 242.2,
+        "w": 44,
+        "h": 16
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 178,
-        "angle": 73,
+        "x": 680,
+        "y": 160,
+        "angle": 341,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
+        "x": 680,
+        "y": 420,
+        "angle": 170,
+        "length": 76,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 220,
+        "y": 340,
         "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 446,
-        "angle": 1,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7633,32 +8704,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 400,
+        "y": 420,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 252,
+        "x": 860,
+        "y": 340,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,
@@ -7666,70 +8723,92 @@ window.LASER_LEVELS = [
   },
   {
     "id": 100,
-    "title": "Hard route 48",
-    "goal": "Use the mirrors and the portal together. The target is behind several obstacles.",
-    "hint": "Send the beam down into portal A. After portal B, rebuild the path with the remaining mirrors.",
+    "title": "Last portal behind",
+    "goal": "Portal A is behind the laser. After the exit, three turns bring the beam to the target.",
+    "hint": "Aim up into the portal. The exit beam is still moving up.",
     "laser": {
-      "x": 74,
-      "y": 206,
-      "angle": 10,
+      "x": 500,
+      "y": 300,
+      "angle": 252,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 880,
-      "y": 84,
+      "x": 860,
+      "y": 500,
       "r": 15
     },
     "walls": [
       {
-        "x": 360,
-        "y": 40,
-        "w": 26,
-        "h": 520
+        "x": 280,
+        "y": 240,
+        "w": 22,
+        "h": 160
       },
       {
-        "x": 250,
-        "y": 250,
+        "x": 640,
+        "y": 120,
+        "w": 22,
+        "h": 200
+      },
+      {
+        "x": 640,
+        "y": 400,
+        "w": 22,
+        "h": 80
+      },
+      {
+        "x": 120,
+        "y": 70,
+        "w": 70,
+        "h": 18
+      },
+      {
+        "x": 430,
+        "y": 60,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 180,
+        "y": 430,
         "w": 90,
-        "h": 20
+        "h": 18
       },
       {
         "x": 820,
-        "y": 200,
+        "y": 160,
+        "w": 18,
+        "h": 70
+      },
+      {
+        "x": 561,
+        "y": 304,
         "w": 22,
-        "h": 140
+        "h": 72
       }
     ],
     "mirrors": [
       {
-        "x": 214,
-        "y": 196,
-        "angle": 73,
+        "x": 140,
+        "y": 160,
+        "angle": 349,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 574,
-        "y": 490,
-        "angle": 259,
+        "x": 420,
+        "y": 160,
+        "angle": 88,
         "length": 76,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 774,
-        "y": 490,
-        "angle": 175,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 774,
-        "y": 74,
-        "angle": 1,
+        "x": 420,
+        "y": 500,
+        "angle": 277,
         "length": 76,
         "movable": true,
         "rotatable": true
@@ -7737,32 +8816,18 @@ window.LASER_LEVELS = [
     ],
     "portals": [
       {
-        "x": 200,
-        "y": 470,
+        "x": 500,
+        "y": 80,
         "r": 20,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 560,
-        "y": 280,
+        "x": 140,
+        "y": 420,
         "r": 20,
         "link": 0,
         "pair": "B"
-      },
-      {
-        "x": 470,
-        "y": 540,
-        "r": 20,
-        "link": 3,
-        "pair": "C"
-      },
-      {
-        "x": 900,
-        "y": 300,
-        "r": 20,
-        "link": 2,
-        "pair": "D"
       }
     ],
     "inventory": 0,

@@ -1,7 +1,7 @@
 const canvas = document.getElementById("mazeCanvas");
 const ctx = canvas.getContext("2d");
 const levels = window.LASER_LEVELS;
-const STORAGE_KEY = "laser-maze-progress-v2";
+const STORAGE_KEY = "laser-maze-progress-v3";
 
 const ui = {
   progressLabel: document.getElementById("progressLabel"),
