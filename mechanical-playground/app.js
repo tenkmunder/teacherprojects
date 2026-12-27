@@ -633,6 +633,9 @@ buildLoadChoices();
 render();
 
 window.leverLab = {
+  refresh() {
+    render();
+  },
   getState() {
     return {
       leverLeft: state.leverLeft,

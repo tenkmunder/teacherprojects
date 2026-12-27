@@ -13,17 +13,36 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">Mechanical systems · Station 1</p>
-          <h1>Levers</h1>
+          <h1>Lever workshop</h1>
         </div>
       </div>
-      <p class="station-note">First-class lever. The fulcrum sits between the load and the effort.</p>
+      <p class="station-note">Walk to the bench, then operate the first-class lever.</p>
     </header>
 
-    <main class="layout">
+    <section class="world-panel" id="worldView">
+      <div class="stage-toolbar">
+        <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.</p>
+        <button class="push-btn operate-btn" id="operateBtn" type="button" disabled>Operate lever</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Workshop. Walk the student to the lever bench."></canvas>
+      </div>
+      <div class="walk-pad" aria-label="Walk controls">
+        <button type="button" data-dir="up" aria-label="Walk up">Up</button>
+        <button type="button" data-dir="left" aria-label="Walk left">Left</button>
+        <button type="button" data-dir="down" aria-label="Walk down">Down</button>
+        <button type="button" data-dir="right" aria-label="Walk right">Right</button>
+      </div>
+    </section>
+
+    <main class="layout" id="operateView" hidden>
       <section class="stage-panel">
         <div class="stage-toolbar">
           <p id="stageHint">Drag the plank to move the lever. Drag the fulcrum, load, or effort handle to change the setup.</p>
-          <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+          <div class="toolbar-actions">
+            <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
+            <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+          </div>
         </div>
         <div class="canvas-wrap">
           <canvas id="leverCanvas" width="960" height="460" tabindex="0" aria-label="Lever bench. Drag the lever, fulcrum, load, or effort."></canvas>
@@ -80,5 +99,6 @@
     </main>
   </div>
   <script src="app.js"></script>
+  <script src="world.js"></script>
 </body>
 </html>
