@@ -8,7 +8,7 @@ After GitHub Pages is enabled:
 
 - Site: https://tenkmunder.github.io/teacherprojects/
 - Light Ray Lab: https://tenkmunder.github.io/teacherprojects/light-ray-lab/
-- Laser Maze: open `laser-maze/index.html` in Chrome. This app is not published yet.
+- Laser Maze: https://tenkmunder.github.io/teacherprojects/laser-maze/
 
 ## Projects
 
