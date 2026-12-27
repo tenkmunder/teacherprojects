@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laser Maze</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Science puzzle</p>
+          <h1>Laser Maze</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <p class="progress-label" id="progressLabel">Level 1 of 100</p>
+        <button class="ghost-btn" id="levelsBtn" type="button">Levels</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-panel">
+        <div class="stage-toolbar">
+          <div>
+            <p class="level-kicker" id="levelBand">Aim</p>
+            <h2 id="levelTitle">Clear shot 1</h2>
+            <p id="stageHint">Aim the laser so the beam reaches the target.</p>
+          </div>
+          <button class="ghost-btn" id="resetBtn" type="button">Reset level</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="mazeCanvas" width="960" height="600" tabindex="0" aria-label="Laser maze board. Aim the laser and move mirrors so the beam hits the target."></canvas>
+        </div>
+        <div class="win-banner hidden" id="winBanner" hidden>
+          <p id="winText">Target hit.</p>
+          <button class="primary-btn" id="nextBtn" type="button">Next level</button>
+        </div>
+        <p class="legend">
+          <span><i class="swatch beam"></i> Laser beam</span>
+          <span><i class="swatch mirror"></i> Mirror</span>
+          <span><i class="swatch target"></i> Target</span>
+          <span><i class="swatch portal"></i> Portal</span>
+        </p>
+      </section>
+
+      <aside class="controls">
+        <section class="card">
+          <h2>Laser</h2>
+          <label class="field" id="aimField">
+            Aim
+            <input type="range" id="aimSlider" min="0" max="359" step="1" value="0" />
+            <span class="slider-value" id="aimValue">0°</span>
+          </label>
+          <div class="nudge-row">
+            <button class="ghost-btn" id="aimLeftBtn" type="button">Aim left</button>
+            <button class="ghost-btn" id="aimRightBtn" type="button">Aim right</button>
+          </div>
+          <p class="help" id="laserHelp">Drag the gold handle to aim.</p>
+        </section>
+
+        <section class="card">
+          <h2>Mirrors</h2>
+          <p class="help" id="mirrorHelp">Select a mirror to rotate it.</p>
+          <label class="field">
+            Rotate selected mirror
+            <input type="range" id="rotateSlider" min="0" max="179" step="1" value="0" />
+            <span class="slider-value" id="rotateValue">0°</span>
+          </label>
+          <div class="nudge-row">
+            <button class="ghost-btn" id="rotateLeftBtn" type="button">Turn left</button>
+            <button class="ghost-btn" id="rotateRightBtn" type="button">Turn right</button>
+          </div>
+          <div class="tray" id="mirrorTray" hidden></div>
+          <button class="ghost-btn" id="returnMirrorBtn" type="button" hidden>Return mirror to tray</button>
+        </section>
+
+        <section class="card" aria-live="polite">
+          <h2>Status</h2>
+          <p id="statusText">The beam has not reached the target yet.</p>
+        </section>
+
+        <section class="card">
+          <h2>Hint</h2>
+          <p class="help" id="hintText">Try the level first, then open a hint if you want one.</p>
+          <button class="ghost-btn" id="hintBtn" type="button">Show hint</button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog class="level-dialog" id="levelDialog">
+    <form method="dialog" class="dialog-head">
+      <h2>Choose a level</h2>
+      <button class="ghost-btn" value="close" type="submit">Close</button>
+    </form>
+    <p class="help">Finish a level to unlock the next one. Progress stays on this Chromebook.</p>
+    <div class="level-grid" id="levelGrid"></div>
+  </dialog>
+
+  <script src="physics.js"></script>
+  <script src="levels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
