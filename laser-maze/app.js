@@ -1,7 +1,7 @@
 const canvas = document.getElementById("mazeCanvas");
 const ctx = canvas.getContext("2d");
 const levels = window.LASER_LEVELS;
-const STORAGE_KEY = "laser-maze-progress-v2";
+const STORAGE_KEY = "laser-maze-progress-v4";
 
 const ui = {
   progressLabel: document.getElementById("progressLabel"),
@@ -22,6 +22,11 @@ const ui = {
   mirrorTray: document.getElementById("mirrorTray"),
   returnMirrorBtn: document.getElementById("returnMirrorBtn"),
   statusText: document.getElementById("statusText"),
+  pieceList: document.getElementById("pieceList"),
+  pieceRule: document.getElementById("pieceRule"),
+  lensLegend: document.getElementById("lensLegend"),
+  pieceHeading: document.getElementById("pieceHeading"),
+  rotateLabel: document.getElementById("rotateLabel"),
   hintText: document.getElementById("hintText"),
   hintBtn: document.getElementById("hintBtn"),
   winBanner: document.getElementById("winBanner"),
@@ -37,8 +42,10 @@ const state = {
   levelIndex: 0,
   laser: null,
   mirrors: [],
+  lenses: [],
   inventoryLeft: 0,
   selected: -1,
+  selectedLens: -1,
   placing: false,
   completed: [],
   setups: {},
@@ -76,6 +83,7 @@ function saveProgress() {
   state.setups[String(level.id)] = {
     laser: clone(state.laser),
     mirrors: clone(state.mirrors),
+    lenses: clone(state.lenses),
     inventoryLeft: state.inventoryLeft,
   };
   localStorage.setItem(
@@ -97,11 +105,20 @@ function isComplete(id) {
   return state.completed.includes(id);
 }
 
+function selectFirst() {
+  state.selected = state.mirrors.length ? 0 : -1;
+  state.selectedLens = -1;
+  if (state.selected < 0) {
+    state.selectedLens = state.lenses.findIndex((lens) => lens.rotatable);
+  }
+}
+
 function freshState(level) {
   state.laser = clone(level.laser);
   state.mirrors = clone(level.mirrors);
+  state.lenses = clone(level.lenses || []);
   state.inventoryLeft = level.inventory || 0;
-  state.selected = state.mirrors.length ? 0 : -1;
+  selectFirst();
   state.placing = false;
   state.won = false;
   state.hintShown = false;
@@ -114,8 +131,9 @@ function loadLevel(index, restore) {
   if (saved && saved.laser && Array.isArray(saved.mirrors)) {
     state.laser = clone(saved.laser);
     state.mirrors = clone(saved.mirrors);
+    state.lenses = clone(Array.isArray(saved.lenses) ? saved.lenses : level.lenses || []);
     state.inventoryLeft = Number.isFinite(saved.inventoryLeft) ? saved.inventoryLeft : level.inventory || 0;
-    state.selected = state.mirrors.length ? 0 : -1;
+    selectFirst();
     state.placing = false;
     state.won = false;
     state.hintShown = false;
@@ -166,8 +184,12 @@ function dist(a, b) {
 }
 
 function hitMirror(point) {
-  for (let i = state.mirrors.length - 1; i >= 0; i -= 1) {
-    const mirror = state.mirrors[i];
+  return hitPiece(point, state.mirrors, 16);
+}
+
+function hitPiece(point, pieces, reach) {
+  for (let i = pieces.length - 1; i >= 0; i -= 1) {
+    const mirror = pieces[i];
     const segment = LaserPhysics.mirrorSegment(mirror);
     const vx = segment.x2 - segment.x1;
     const vy = segment.y2 - segment.y1;
@@ -175,7 +197,7 @@ function hitMirror(point) {
     const t = Math.max(0, Math.min(1, ((point.x - segment.x1) * vx + (point.y - segment.y1) * vy) / (length * length)));
     const px = segment.x1 + vx * t;
     const py = segment.y1 + vy * t;
-    if (Math.hypot(point.x - px, point.y - py) <= 16) return i;
+    if (Math.hypot(point.x - px, point.y - py) <= reach) return i;
   }
   return -1;
 }
@@ -188,7 +210,43 @@ function clampToBoard(x, y) {
 }
 
 function selectedMirror() {
+  if (state.selectedLens >= 0) return state.lenses[state.selectedLens] || null;
   return state.selected >= 0 ? state.mirrors[state.selected] : null;
+}
+
+function pieceNames(pieces) {
+  const names = [];
+  const add = (key, one, many) => {
+    const left = pieces[key].total - pieces[key].used;
+    if (left > 0) names.push(`${left} ${left === 1 ? one : many}`);
+  };
+  add("mirrors", "mirror", "mirrors");
+  add("portals", "portal pair", "portal pairs");
+  add("lenses", "lens", "lenses");
+  return names;
+}
+
+function renderPieces(level, trace) {
+  const rows = [];
+  const pieces = trace.pieces;
+  if (pieces.mirrors.total) rows.push(["Mirrors", pieces.mirrors]);
+  if (pieces.portals.total) rows.push(["Portals", pieces.portals]);
+  if (pieces.lenses.total) rows.push(["Lenses", pieces.lenses]);
+  if (trace.beams.length > 1) rows.push(["Beams on target", { used: trace.beamsHit, total: trace.beams.length }]);
+  ui.pieceRule.hidden = rows.length === 0;
+  ui.pieceRule.textContent =
+    trace.beams.length > 1
+      ? "Every beam must reach the target, and every mirror, portal, and lens must be used."
+      : "Use every mirror and portal on the way to the target.";
+  ui.pieceList.innerHTML = "";
+  rows.forEach(([label, count]) => {
+    const item = document.createElement("li");
+    const done = count.used >= count.total;
+    item.className = done ? "is-done" : "";
+    item.textContent = `${label}: ${count.used} of ${count.total}`;
+    ui.pieceList.appendChild(item);
+  });
+  ui.lensLegend.hidden = !(level.lenses && level.lenses.length);
 }
 
 function setAim(angle) {
@@ -213,18 +271,35 @@ function afterChange() {
 
 function evaluate() {
   const level = currentLevel();
-  const trace = LaserPhysics.traceBeam(level, { laser: state.laser, mirrors: state.mirrors });
+  const trace = LaserPhysics.traceBeam(level, {
+    laser: state.laser,
+    mirrors: state.mirrors,
+    lenses: state.lenses,
+    inventoryLeft: state.inventoryLeft,
+  });
   state.trace = trace;
-  if (trace.hitTarget) {
+  renderPieces(level, trace);
+  if (trace.solved) {
     markComplete();
-    ui.statusText.textContent = "The beam reached the target. This level is complete.";
+    ui.statusText.textContent =
+      trace.beams.length > 1
+        ? "Every beam reached the target. This level is complete."
+        : "The beam reached the target. This level is complete.";
     ui.winBanner.hidden = false;
     ui.winBanner.classList.remove("hidden");
     ui.winText.textContent = level.id === levels.length ? "Target hit. You finished the maze." : "Target hit. Level complete.";
     ui.nextBtn.textContent = level.id === levels.length ? "Back to level 1" : "Next level";
   } else {
     state.won = false;
-    ui.statusText.textContent = "The beam has not reached the target yet.";
+    if (trace.hitTarget) {
+      ui.statusText.textContent = `The target is hit, but you still need to use ${pieceNames(trace.pieces).join(" and ")}.`;
+    } else if (trace.beams.length > 1 && trace.beamsHit > 0) {
+      ui.statusText.textContent = `${trace.beamsHit} of ${trace.beams.length} beams reached the target. Every beam has to get there.`;
+    } else if (trace.beams.length > 1) {
+      ui.statusText.textContent = "The beams have not reached the target yet.";
+    } else {
+      ui.statusText.textContent = "The beam has not reached the target yet.";
+    }
     ui.winBanner.hidden = true;
     ui.winBanner.classList.add("hidden");
   }
@@ -255,11 +330,22 @@ function syncControls() {
   ui.rotateRightBtn.disabled = !canRotate;
   ui.rotateSlider.value = String(mirror ? Math.round(mirror.angle) % 180 : 0);
   ui.rotateValue.textContent = `${mirror ? Math.round(mirror.angle) % 180 : 0}°`;
-  ui.mirrorHelp.textContent = state.mirrors.length
-    ? "Select a mirror, then drag its blue handle or use Rotate."
-    : level.inventory
-      ? "Place a mirror from the tray, then rotate it."
-      : "This level has no mirrors.";
+  ui.pieceHeading.textContent = state.lenses.length ? "Mirrors and lenses" : "Mirrors";
+  ui.rotateLabel.textContent = state.selectedLens >= 0 ? "Rotate selected lens" : "Rotate selected mirror";
+  if (state.lenses.length) {
+    const lens = state.selectedLens >= 0 ? state.lenses[state.selectedLens] : null;
+    ui.mirrorHelp.textContent = lens
+      ? `${lens.kind === "concave" ? "Concave" : "Convex"} lens selected. ${lens.movable ? "Drag it to move it, and use" : "Use"} Rotate to turn it.`
+      : state.mirrors.length || level.inventory || state.lenses.some((item) => item.rotatable)
+        ? "Select a mirror or a lens, then use Rotate."
+        : "This lens stays in place. Aim the laser through it.";
+  } else {
+    ui.mirrorHelp.textContent = state.mirrors.length
+      ? "Select a mirror, then drag its blue handle or use Rotate."
+      : level.inventory
+        ? "Place a mirror from the tray, then rotate it."
+        : "This level has no mirrors.";
+  }
 
   ui.mirrorTray.hidden = !level.inventory;
   ui.mirrorTray.innerHTML = "";
@@ -300,7 +386,7 @@ function renderLevelGrid() {
   });
 }
 
-function drawBeam(points) {
+function drawBeam(points, thin) {
   if (points.length < 2) return;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -316,10 +402,10 @@ function drawBeam(points) {
     ctx.stroke();
   };
   ctx.strokeStyle = "rgba(255, 77, 109, 0.28)";
-  ctx.lineWidth = 10;
+  ctx.lineWidth = thin ? 6 : 10;
   strokePath();
   ctx.strokeStyle = "#ff4d6d";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = thin ? 2.5 : 3;
   strokePath();
 }
 
@@ -375,11 +461,57 @@ function draw() {
   ctx.strokeStyle = "#3dd68c";
   ctx.stroke();
 
-  drawBeam((state.trace && state.trace.points) || []);
+  const beams = (state.trace && state.trace.beams) || [];
+  beams.forEach((points) => drawBeam(points, beams.length > 1));
+  const used = (state.trace && state.trace.used) || { mirrors: [], lenses: [], portals: [] };
+
+  state.lenses.forEach((lens, index) => {
+    const selected = index === state.selectedLens;
+    const half = lens.length / 2;
+    ctx.save();
+    ctx.translate(lens.x, lens.y);
+    ctx.rotate((lens.angle * Math.PI) / 180);
+    ctx.beginPath();
+    if (lens.kind === "concave") {
+      ctx.moveTo(-half, -14);
+      ctx.quadraticCurveTo(0, 4, half, -14);
+      ctx.lineTo(half, 14);
+      ctx.quadraticCurveTo(0, -4, -half, 14);
+    } else {
+      ctx.moveTo(-half, 0);
+      ctx.quadraticCurveTo(0, -28, half, 0);
+      ctx.quadraticCurveTo(0, 28, -half, 0);
+    }
+    ctx.closePath();
+    ctx.fillStyle = lens.kind === "concave" ? "rgba(255, 196, 87, 0.32)" : "rgba(120, 230, 220, 0.32)";
+    ctx.fill();
+    ctx.lineWidth = selected ? 4 : 3;
+    ctx.strokeStyle = selected ? "#9fd0ff" : lens.kind === "concave" ? "#ffc457" : "#78e6dc";
+    ctx.stroke();
+    ctx.restore();
+
+    const normal = LaserPhysics.directionFromAngle(lens.angle + 90);
+    ctx.font = "700 13px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = lens.kind === "concave" ? "#ffd98a" : "#a8f3ec";
+    const labelAt = LaserPhysics.directionFromAngle(lens.angle);
+    const lx = lens.x - labelAt.x * (half + 10) + normal.x * 26;
+    const ly = lens.y - labelAt.y * (half + 10) + normal.y * 26;
+    ctx.fillText(lens.kind === "concave" ? "Concave" : "Convex", Math.min(920, Math.max(40, lx)), Math.min(585, Math.max(15, ly)));
+
+    if (selected && lens.rotatable) {
+      const handle = rotateHandle(lens);
+      ctx.beginPath();
+      ctx.arc(handle.x, handle.y, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#4ea3ff";
+      ctx.fill();
+    }
+  });
 
   state.mirrors.forEach((mirror, index) => {
     const segment = LaserPhysics.mirrorSegment(mirror);
-    ctx.strokeStyle = index === state.selected ? "#9fd0ff" : "#e6eef6";
+    ctx.strokeStyle = index === state.selected ? "#9fd0ff" : used.mirrors.includes(index) ? "#c8f5dc" : "#e6eef6";
     ctx.lineWidth = index === state.selected ? 8 : 6;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -400,10 +532,11 @@ function draw() {
   ctx.save();
   ctx.translate(laser.x, laser.y);
   ctx.rotate((laser.angle * Math.PI) / 180);
+  const spread = beams.length > 1 ? ((beams.length - 1) / 2) * (level.beamSpacing || 18) : 0;
   ctx.fillStyle = "#d9e2ec";
-  ctx.fillRect(-16, -10, 28, 20);
+  ctx.fillRect(-16, -10 - spread, 28, 20 + spread * 2);
   ctx.fillStyle = "#ff4d6d";
-  ctx.fillRect(10, -4, 12, 8);
+  ctx.fillRect(10, -4 - spread, 12, 8 + spread * 2);
   ctx.restore();
 
   if (laser.aimable) {
@@ -439,25 +572,35 @@ canvas.addEventListener("pointerdown", (event) => {
       x: spot.x,
       y: spot.y,
       angle: 45,
-      length: 96,
+      length: level.trayLength || 96,
       movable: true,
       rotatable: true,
       fromTray: true,
     });
     state.inventoryLeft -= 1;
     state.selected = state.mirrors.length - 1;
+    state.selectedLens = -1;
     state.placing = state.inventoryLeft > 0;
     canvas.classList.add("is-dragging");
     afterChange();
     return;
   }
 
+  const activeLens = state.selectedLens >= 0 ? state.lenses[state.selectedLens] : null;
   if (state.laser.aimable && dist(point, aimHandle()) <= 18) {
     state.drag = { type: "aim" };
+  } else if (activeLens && activeLens.rotatable && dist(point, rotateHandle(activeLens)) <= 16) {
+    state.drag = { type: "rotate-lens", index: state.selectedLens };
   } else {
     const mirrorIndex = hitMirror(point);
-    if (mirrorIndex >= 0) {
+    const lensIndex = mirrorIndex >= 0 ? -1 : hitPiece(point, state.lenses, 18);
+    if (lensIndex >= 0) {
+      state.selected = -1;
+      state.selectedLens = lensIndex;
+      state.drag = state.lenses[lensIndex].movable ? { type: "move-lens", index: lensIndex } : { type: "select", index: lensIndex };
+    } else if (mirrorIndex >= 0) {
       state.selected = mirrorIndex;
+      state.selectedLens = -1;
       const mirror = state.mirrors[mirrorIndex];
       if (mirror.rotatable && dist(point, rotateHandle(mirror)) <= 16) state.drag = { type: "rotate", index: mirrorIndex };
       else if (mirror.movable) state.drag = { type: "move-mirror", index: mirrorIndex };
@@ -485,6 +628,13 @@ canvas.addEventListener("pointermove", (event) => {
     const spot = clampToBoard(point.x, point.y);
     state.mirrors[state.drag.index].x = spot.x;
     state.mirrors[state.drag.index].y = spot.y;
+  } else if (state.drag.type === "move-lens") {
+    const spot = clampToBoard(point.x, point.y);
+    state.lenses[state.drag.index].x = spot.x;
+    state.lenses[state.drag.index].y = spot.y;
+  } else if (state.drag.type === "rotate-lens") {
+    const lens = state.lenses[state.drag.index];
+    lens.angle = angleOf(point.x - lens.x, point.y - lens.y);
   } else if (state.drag.type === "rotate") {
     const mirror = state.mirrors[state.drag.index];
     mirror.angle = angleOf(point.x - mirror.x, point.y - mirror.y);
@@ -531,7 +681,7 @@ ui.returnMirrorBtn.addEventListener("click", () => {
   if (!mirror || !mirror.fromTray) return;
   state.mirrors.splice(state.selected, 1);
   state.inventoryLeft += 1;
-  state.selected = state.mirrors.length ? 0 : -1;
+  selectFirst();
   afterChange();
 });
 ui.resetBtn.addEventListener("click", () => {

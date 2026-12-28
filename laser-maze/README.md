@@ -6,7 +6,7 @@ A browser puzzle for class. Students aim a laser, rotate mirrors, and later use 
 
 1. Open `index.html` in Chrome, or serve this folder and visit the page.
 2. Start at level 1. Aim the laser, then use mirrors and obstacles from level 3.
-3. A level is complete only when the beam hits the target.
+3. A level is complete only when the beam hits the target and every mirror, portal, and lens has been used.
 4. Progress is saved in the browser, so a student can close the page and continue later.
 
 No install is required.
@@ -17,9 +17,10 @@ No install is required.
 - Rotate a mirror with the blue handle or the rotate slider
 - Place mirrors from the tray when a level gives them
 - Use portals on later levels: the beam enters one ring and leaves the other
+- Use convex lenses from level 60 and concave lenses from level 80, where all three beams must reach the target
 - Open **Levels** to replay any level they have unlocked
 
-There are 100 levels. Levels 1 and 2 teach aiming. Obstacles and mirrors start at level 3. By level 30 the routes need several mirrors and walls. Portals start at level 45, and the later levels combine portals, mirrors, and obstacles.
+There are 100 levels. Levels 1 and 2 teach aiming. From level 3 the routes change: different starting sides, several walls, and mirrors. By level 30 the paths are longer. Portals start at level 45, and some entrance portals sit behind the laser. Convex lenses start at level 60 and bend the beams together. Concave lenses start at level 80 and spread the beams apart, so a convex lens is needed to gather them again.
 
 ## Local preview
 

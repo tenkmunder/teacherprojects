@@ -171,6 +171,32 @@ canvas.is-dragging { cursor: grabbing; }
 .swatch.mirror { background: #d5dee8; height: 8px; }
 .swatch.target { background: #3dd68c; height: 10px; width: 10px; border-radius: 50%; }
 .swatch.portal { background: #7c6cff; height: 10px; width: 10px; border-radius: 50%; }
+.swatch.lens { background: #3fc9bd; height: 10px; width: 16px; border-radius: 50%; }
+.legend span[hidden] { display: none; }
+
+.piece-rule { margin-top: 8px; }
+.piece-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.piece-list:empty { display: none; }
+.piece-list li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #f4f8fb;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.piece-list li.is-done {
+  border-color: #b7e4c7;
+  background: #e5f8ee;
+  color: #17663c;
+}
 
 .controls {
   display: flex;
