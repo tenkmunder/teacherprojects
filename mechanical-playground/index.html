@@ -119,7 +119,7 @@
     <main class="layout" id="pulleyView" hidden>
       <section class="stage-panel">
         <div class="stage-toolbar">
-          <p id="pulleyHint">Choose how many rope strands hold the load. More strands means less force and more rope to pull.</p>
+          <p id="pulleyHint">Mount fixed and movable pulleys, thread the rope, and choose how much rope to use.</p>
           <div class="toolbar-actions">
             <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
             <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
@@ -127,7 +127,7 @@
         </div>
         <p class="job-goal operate-goal" id="pulleyJobGoal"></p>
         <div class="canvas-wrap">
-          <canvas id="pulleyCanvas" width="960" height="460" tabindex="0" aria-label="Pulley station. The rope and load update with the setup."></canvas>
+          <canvas id="pulleyCanvas" width="960" height="520" tabindex="0" aria-label="Pulley station. Mount pulleys on the beam or the load, then thread the rope."></canvas>
         </div>
         <p class="legend">
           <span><i class="swatch load"></i> Load</span>
@@ -152,11 +152,28 @@
         </section>
 
         <section class="card">
-          <h2>Setup</h2>
-          <p class="help">Each supporting strand is held by the pulleys in this setup. Count the pulleys and the rope you will pull.</p>
-          <div class="choice-grid" id="strandChoices" role="group" aria-label="Supporting strands"></div>
+          <h2>1. Mount pulleys</h2>
+          <p class="help" id="pulleyParts">Pick a fixed or movable pulley, then click a mount on the picture.</p>
+          <div class="choice-grid" id="pulleyTools" role="group" aria-label="Pulley tools"></div>
+          <div class="mount-grid" id="mountButtons" role="group" aria-label="Pulley mounts"></div>
+        </section>
+
+        <section class="card">
+          <h2>2. Thread the rope</h2>
+          <p class="help">Tie the rope to the beam or the load. Run it over your pulleys, alternating top and bottom, then finish at your hand.</p>
+          <div class="mount-grid" id="ropeButtons" role="group" aria-label="Rope path"></div>
+          <p class="rope-path" id="ropePath"></p>
+        </section>
+
+        <section class="card">
+          <h2>3. Choose your rope</h2>
+          <p class="help">Each section of rope uses 0.50 m. Add the rope you will pull while the load rises.</p>
+          <label class="field">
+            Rope length
+            <input type="range" id="ropeSlider" min="0" max="60" step="1" value="0" />
+            <span class="slider-value" id="ropeValue">0.00 m</span>
+          </label>
           <button class="push-btn" id="pullBtn" type="button">Pull the rope</button>
-          <p class="help">The pull uses the effort force needed to lift this load.</p>
         </section>
 
         <section class="card measurements" aria-live="polite">
