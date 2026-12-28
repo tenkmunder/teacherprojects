@@ -429,6 +429,7 @@ window.workshopGame = {
     progress.done = [];
     progress.finished = false;
     saveProgress();
+    window.pulleyLab.clearJob();
     applyCurrentJob();
   },
 };
