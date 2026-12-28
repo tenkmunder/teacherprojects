@@ -116,37 +116,39 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Share the load",
-    story: "The lever jobs are done. At the pulley frame, more supporting strands share the load.",
-    goal: "Raise the 50 N crate using at least 2 strands.",
+    story: "The lever jobs are done. Build a pulley system where more than one rope strand holds up the crate.",
+    goal: "Raise the 50 N crate with at least 2 supporting strands. You have 2 pulleys and up to 2.50 m of rope.",
     loadN: 50,
     rise: 0.2,
-    strands: 1,
     minStrands: 2,
+    maxPulleys: 2,
+    maxRope: 2.5,
   },
   {
     id: "p-force",
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Heavy crate",
-    story: "This crate is 100 N. You can pull with only 30 N, so the strands have to share more of the load.",
-    goal: "Raise the 100 N crate with an effort force of 30.00 N or less.",
+    story: "This crate is 100 N. You can pull with only 30 N, and you have to pull down on the rope.",
+    goal: "Raise the 100 N crate with 30.00 N or less, pulling down. You have 4 pulleys and up to 4.00 m of rope.",
     loadN: 100,
     rise: 0.2,
-    strands: 1,
+    maxPulleys: 4,
+    maxRope: 4.0,
     maxEffort: 30,
+    pullDown: true,
   },
   {
     id: "p-rope",
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Short rope",
-    story: "The crate must rise 0.40 m. You have only 2 pulleys and 0.80 m of rope. More strands need more rope.",
-    goal: "Raise the 40 N crate 0.40 m. Use at most 2 pulleys, at most 0.80 m of rope, and at most 25.00 N.",
+    story: "The crate must rise 0.40 m, and rope is scarce. Find the setup that uses the least rope.",
+    goal: "Raise the 40 N crate 0.40 m with 25.00 N or less. You have 2 pulleys and only 2.00 m of rope.",
     loadN: 40,
     rise: 0.4,
-    strands: 1,
     maxPulleys: 2,
-    maxRope: 0.8,
+    maxRope: 2.0,
     maxEffort: 25,
   },
   {
@@ -154,14 +156,15 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Pull the door up",
-    story: "The workshop door weighs 80 N and must rise 0.40 m. You have 3 pulleys and 1.20 m of rope, and you can pull with 40 N.",
-    goal: "Raise the door 0.40 m. Use at most 3 pulleys, at most 1.20 m of rope, and at most 40.00 N.",
+    story: "The workshop door weighs 80 N and must rise 0.40 m. You stand on the floor, so you have to pull down.",
+    goal: "Raise the door 0.40 m with 40.00 N or less, pulling down. You have 3 pulleys and up to 3.40 m of rope.",
     loadN: 80,
     rise: 0.4,
-    strands: 1,
     maxPulleys: 3,
-    maxRope: 1.2,
+    maxRope: 3.4,
     maxEffort: 40,
+    pullDown: true,
+    isDoor: true,
   },
 ];
 
@@ -244,18 +247,23 @@ function leverReasons(job, setup) {
 }
 
 function pulleyReasons(job, setup) {
+  if (!setup.valid) return [setup.problem];
   const reasons = [];
+  if (setup.ropeChosen + 1e-9 < setup.ropeNeeded) {
+    reasons.push(`You chose ${formatM(setup.ropeChosen)} of rope. This setup needs ${formatM(setup.ropeNeeded)}.`);
+  }
+  if (!job) return reasons;
   if (job.minStrands != null && setup.strands < job.minStrands) {
-    reasons.push(`This setup uses ${setup.strands} strand. This job needs at least ${job.minStrands} strands.`);
+    reasons.push(`This setup has ${setup.strands} supporting strand. This job needs at least ${job.minStrands}.`);
   }
-  if (job.maxPulleys != null && setup.pulleys > job.maxPulleys) {
-    reasons.push(`This setup uses ${setup.pulleys} pulleys. This job allows ${job.maxPulleys}.`);
-  }
-  if (job.maxRope != null && setup.ropePull > job.maxRope + 1e-9) {
-    reasons.push(`This setup pulls ${formatM(setup.ropePull)} of rope. This job allows ${formatM(job.maxRope)}.`);
+  if (job.maxRope != null && setup.ropeChosen > job.maxRope + 1e-9) {
+    reasons.push(`You chose ${formatM(setup.ropeChosen)} of rope. This job allows ${formatM(job.maxRope)}.`);
   }
   if (job.maxEffort != null && setup.effortForce > job.maxEffort + 0.005) {
     reasons.push(`The effort force is ${formatN(setup.effortForce)}. This job needs ${formatN(job.maxEffort)} or less.`);
+  }
+  if (job.pullDown && setup.direction !== "down") {
+    reasons.push("You are pulling up. End the rope over a fixed pulley so you can pull down.");
   }
   return reasons;
 }
@@ -324,7 +332,8 @@ function applyCurrentJob() {
     window.pulleyLab.applySetup({
       loadN: job.loadN,
       rise: job.rise,
-      strands: job.strands,
+      pullDown: Boolean(job.pullDown),
+      isDoor: Boolean(job.isDoor),
       lockLoad: true,
       maxPulleys: job.maxPulleys || 0,
       maxRope: job.maxRope || 0,
@@ -360,15 +369,21 @@ function onLeverAttempt() {
   completeJob(job);
 }
 
+function checkPulleyAttempt() {
+  const job = currentJob();
+  const reasons = pulleyReasons(job && job.station === "pulley" ? job : null, window.pulleyLab.getState());
+  if (reasons.length) {
+    setResult(pulleyJobResult, reasons.join(" "), false);
+    return false;
+  }
+  setResult(pulleyJobResult, "", false);
+  return true;
+}
+
 function onPulleyAttempt() {
   const job = currentJob();
   if (!job || job.station !== "pulley") {
     setResult(pulleyJobResult, "The load rose. Check the effort force and the rope pulled.", true);
-    return;
-  }
-  const reasons = pulleyReasons(job, window.pulleyLab.getState());
-  if (reasons.length) {
-    setResult(pulleyJobResult, reasons.join(" "), false);
     return;
   }
   completeJob(job);
@@ -398,6 +413,7 @@ window.workshopGame = {
   allDone,
   markDoorOpened,
   onLeverAttempt,
+  checkPulleyAttempt,
   onPulleyAttempt,
   applyCurrentJob,
   getState() {

@@ -20,7 +20,7 @@ No install is required. Progress stays in the browser on that Chromebook.
 
 **Class 3 levers** — effort between the fulcrum and the load. Three jobs where the load must travel farther or faster than the hands.
 
-**Pulleys** — four jobs after the lever jobs. Later jobs limit the effort force, the number of pulleys, and the length of rope. The last job pulls the workshop door up. More than one pulley setup can finish that door job.
+**Pulleys** — four jobs after the lever jobs. Students mount fixed pulleys on the beam and movable pulleys on the load, thread the rope from a tie to their hand, and choose how much rope to use. Each job limits the pulleys and rope available, and some require pulling down. The last job pulls the workshop door up. More than one pulley setup can finish that door job.
 
 A job can be finished in more than one setup when several setups meet the goal.
 

@@ -180,6 +180,45 @@ h2 {
   grid-template-columns: 1fr;
 }
 
+.mount-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.mount-grid button {
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fbfd;
+  color: var(--ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.mount-grid button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.mount-grid button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rope-path {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.rope-path.is-bad {
+  color: #a33b12;
+}
+
 .choice:disabled {
   opacity: 0.55;
   cursor: default;
