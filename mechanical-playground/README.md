@@ -10,7 +10,7 @@ A browser workshop game for a Grade 8 mechanical-systems unit. Students walk a s
 4. Change the setup, try the lift or the pull, and read why the job passed or what still needs to change.
 5. After every job works, walk to the door.
 
-No install is required. Progress stays in the browser on that Chromebook.
+No install is required. Progress stays in the browser on that Chromebook. Use **Restart game** on the workshop screen to begin again from the first job.
 
 ## Jobs
 

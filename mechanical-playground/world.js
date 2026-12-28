@@ -357,6 +357,7 @@ worldCanvas.addEventListener("pointerdown", (event) => {
 
 window.addEventListener("keydown", (event) => {
   if (!worldRunning) return;
+  if (event.target.closest && event.target.closest("#restartBtn, #restartCancelBtn") && (event.key === "Enter" || event.key === " ")) return;
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d", " "].includes(key) || event.key === " ") {
     event.preventDefault();
@@ -385,6 +386,31 @@ document.querySelectorAll(".walk-pad button").forEach((button) => {
   button.addEventListener("pointerup", stop);
   button.addEventListener("pointerleave", stop);
   button.addEventListener("pointercancel", stop);
+});
+
+const restartBtn = document.getElementById("restartBtn");
+const restartCancelBtn = document.getElementById("restartCancelBtn");
+
+function setRestartConfirm(confirming) {
+  restartBtn.textContent = confirming ? "Yes, start over" : "Restart game";
+  restartCancelBtn.hidden = !confirming;
+}
+
+restartBtn.addEventListener("click", () => {
+  if (restartCancelBtn.hidden && window.workshopGame.getState().done.length) {
+    setRestartConfirm(true);
+    return;
+  }
+  setRestartConfirm(false);
+  window.workshopGame.resetProgress();
+  player.x = 300;
+  player.y = 430;
+  walkTarget = null;
+  worldCanvas.focus();
+});
+restartCancelBtn.addEventListener("click", () => {
+  setRestartConfirm(false);
+  worldCanvas.focus();
 });
 
 operateBtn.addEventListener("click", enterStation);
