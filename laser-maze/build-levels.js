@@ -51,7 +51,7 @@ function bounceAngle(prev, at, next) {
 }
 
 function startState(level) {
-  return { laser: clone(level.laser), mirrors: clone(level.mirrors) };
+  return { laser: clone(level.laser), mirrors: clone(level.mirrors), lenses: clone(level.lenses || []) };
 }
 
 function applySolution(level, solution) {
@@ -60,8 +60,13 @@ function applySolution(level, solution) {
   if (solution.mirrors) {
     solution.mirrors.forEach((item, index) => Object.assign(state.mirrors[index], item));
   }
+  if (solution.lenses) {
+    solution.lenses.forEach((item, index) => Object.assign(state.lenses[index], item));
+  }
   if (solution.place) {
-    solution.place.forEach((item) => state.mirrors.push(mirror(item.x, item.y, item.angle, item)));
+    solution.place.forEach((item) =>
+      state.mirrors.push(mirror(item.x, item.y, item.angle, { length: level.trayLength || 96, fromTray: true }))
+    );
   }
   return state;
 }
@@ -75,8 +80,9 @@ function bandTitle(id) {
   if (id <= 12) return "Obstacles";
   if (id <= 29) return "Mirror routes";
   if (id <= 44) return "Challenge";
-  if (id <= 60) return "Portals";
-  return "Expert";
+  if (id <= 59) return "Portals";
+  if (id <= 79) return "Convex lenses";
+  return "Concave lenses";
 }
 
 function overlaps(a, b, pad) {
@@ -107,12 +113,13 @@ function segmentHitsWall(a, b, item, pad) {
 }
 
 function pathSegments(level, state) {
-  const points = Physics.traceBeam(level, state).points;
   const segments = [];
-  for (let i = 1; i < points.length; i += 1) {
-    if (points[i].portal) continue;
-    segments.push([points[i - 1], points[i]]);
-  }
+  Physics.traceBeam(level, state).beams.forEach((points) => {
+    for (let i = 1; i < points.length; i += 1) {
+      if (points[i].portal) continue;
+      segments.push([points[i - 1], points[i]]);
+    }
+  });
   return segments;
 }
 
@@ -123,6 +130,7 @@ function wallIsSafe(level, solution, candidate) {
   if ((level.portals || []).some((item) => wallHitsDisk(candidate, item.x, item.y, item.r + 14))) return false;
   const solved = applySolution(level, solution);
   if (solved.mirrors.some((item) => wallHitsDisk(candidate, item.x, item.y, 28))) return false;
+  if (solved.lenses.some((item) => wallHitsDisk(candidate, item.x, item.y, item.length / 2 + 8))) return false;
   if (level.walls.some((item) => overlaps(item, candidate, 8))) return false;
   const segments = pathSegments(level, solved);
   return !segments.some((segment) => segmentHitsWall(segment[0], segment[1], candidate, 10));
@@ -270,6 +278,10 @@ function commit(spec) {
   blockStraightShot(level, spec.solution);
   blockAccidentalAims(level, spec.solution);
   scrambleStart(level);
+  const finalTrace = Physics.traceBeam(level, applySolution(level, spec.solution));
+  if (!finalTrace.solved) {
+    throw new Error(`Level ${level.id} (${level.title}) skips a piece: ${JSON.stringify(finalTrace.pieces)}`);
+  }
   level.band = bandTitle(level.id);
   levels.push(level);
 }
@@ -364,7 +376,7 @@ const midRoutes = [
   { laser: [860, 80], target: [100, 500], path: [[680, 80], [680, 500]], walls: [wall(400, 160, 28, 300), wall(220, 80, 22, 140)] },
   { laser: [120, 100], target: [820, 480], path: [[120, 320], [500, 320], [500, 480]], walls: [wall(280, 160, 24, 120), wall(640, 200, 24, 180)] },
   { laser: [80, 300], target: [860, 120], path: [[240, 300], [240, 500], [640, 500], [640, 120]], walls: [wall(400, 40, 26, 220), wall(400, 340, 26, 200)] },
-  { laser: [500, 520], target: [120, 90], path: [[500, 360], [800, 360], [800, 90], [120, 90]], walls: [wall(300, 200, 180, 24), wall(620, 160, 24, 140)] },
+  { laser: [500, 520], target: [120, 300], path: [[500, 360], [800, 360], [800, 90], [120, 90]], walls: [wall(300, 200, 180, 24), wall(620, 160, 24, 140)] },
   { laser: [90, 80], target: [840, 520], path: [[90, 240], [300, 240], [300, 520]], walls: [wall(180, 340, 200, 22), wall(480, 120, 22, 200)] },
   { laser: [840, 300], target: [100, 300], path: [[840, 100], [400, 100], [400, 300]], walls: [wall(560, 180, 22, 180), wall(240, 180, 22, 200)] },
   { laser: [160, 500], target: [760, 100], path: [[160, 180], [480, 180], [480, 100]], walls: [wall(300, 260, 26, 180), wall(600, 200, 22, 220)] },
@@ -410,7 +422,7 @@ const hardRoutes = [
   [[80, 300], [860, 300], [[200, 300], [200, 80], [460, 80], [460, 500], [720, 500], [720, 300]]],
   [[140, 80], [800, 80], [[140, 260], [360, 260], [360, 480], [640, 480], [640, 200], [800, 200]]],
   [[820, 100], [160, 500], [[820, 280], [560, 280], [560, 80], [300, 80], [300, 500]]],
-  [[100, 500], [100, 90], [[280, 500], [280, 200], [640, 200], [640, 420], [860, 420], [860, 90], [100, 90]]],
+  [[100, 500], [100, 300], [[280, 500], [280, 200], [640, 200], [640, 420], [860, 420], [860, 90], [100, 90]]],
   [[480, 520], [480, 80], [[200, 520], [200, 300], [760, 300], [760, 80]]],
   [[90, 200], [850, 200], [[90, 480], [340, 480], [340, 100], [620, 100], [620, 480], [850, 480]]],
   [[800, 480], [120, 120], [[800, 200], [540, 200], [540, 460], [280, 460], [280, 120]]],
@@ -679,503 +691,27 @@ function portalLevel(spec) {
     goal: "Aim behind the laser into portal A. Two mirrors after the exit reach the target.",
     hint: "Portal B leaves the beam moving left. Turn it twice.",
   },
-  {
-    title: "Up the far lane",
-    laser: [840, 500],
-    before: [[640, 500]],
-    entry: [640, 180],
-    exit: [180, 460],
-    after: [[180, 180]],
-    target: [480, 180],
-    walls: [wall(360, 80, 22, 200), wall(360, 360, 22, 160), wall(520, 280, 80, 18)],
-    goal: "Start at the bottom right. The portal moves the beam, and a mirror sends it to the target.",
-    hint: "Enter the portal going up. The exit beam is still going up.",
-  },
 ].forEach((spec, index) => portalLevel(Object.assign({ seed: index + 2 }, spec)));
 
-// 61-100: expert routes mix start sides, wall shapes, and portal directions.
-[
-  {
-    title: "Three mirrors after the exit",
-    laser: [80, 90],
-    before: [[220, 90]],
-    entry: [220, 460],
-    exit: [560, 140],
-    after: [[560, 460], [780, 460]],
-    target: [780, 120],
-    walls: [wall(380, 40, 24, 240), wall(380, 360, 24, 180), wall(680, 200, 20, 120)],
-    goal: "Enter the portal, then use the mirrors after portal B.",
-    hint: "The exit beam keeps the direction it had when it entered.",
-  },
-  {
-    title: "Behind, over the wall",
-    laser: [430, 130],
-    entry: [120, 130],
-    exit: [850, 210],
-    after: [[640, 210], [640, 470]],
-    target: [860, 470],
-    walls: [wall(300, 220, 22, 180), wall(760, 300, 20, 120)],
-    aimWrong: 14,
-    goal: "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
-    hint: "Aim backward into portal A.",
-  },
-  {
-    title: "From the right shelf",
-    laser: [870, 460],
-    before: [[700, 460], [700, 130]],
-    entry: [470, 130],
-    exit: [220, 310],
-    target: [70, 310],
-    walls: [wall(560, 200, 22, 200), wall(340, 190, 22, 160), wall(180, 420, 90, 18)],
-    goal: "Start on the right. Use both mirrors, then send the beam through the portal.",
-    hint: "The portal exit keeps the beam moving left.",
-  },
-  {
-    title: "Up, across, and through",
-    laser: [110, 510],
-    before: [[110, 170], [330, 170]],
-    entry: [330, 430],
-    exit: [760, 150],
-    after: [[760, 470]],
-    target: [880, 470],
-    walls: [wall(500, 60, 22, 180), wall(500, 340, 22, 170)],
-    goal: "Mirrors lead into the portal. After the exit, one more mirror finishes the route.",
-    hint: "Build the first path, enter the portal, then use the last mirror.",
-  },
-  {
-    title: "Portal under the top wall",
-    laser: [200, 70],
-    before: [[200, 250]],
-    entry: [540, 250],
-    exit: [160, 480],
-    after: [[480, 480]],
-    target: [480, 90],
-    walls: [wall(340, 80, 22, 100), wall(340, 320, 22, 180), wall(680, 180, 22, 160)],
-    goal: "Send the beam across the top lane into the portal, then turn the exit shot upward.",
-    hint: "The exit beam is still moving right when it leaves portal B.",
-  },
-  {
-    title: "Behind and down the left",
-    laser: [520, 300],
-    entry: [520, 80],
-    exit: [140, 520],
-    after: [[140, 280], [500, 280]],
-    target: [860, 280],
-    walls: [wall(280, 180, 22, 160), wall(640, 160, 22, 200)],
-    aimWrong: -20,
-    goal: "Portal A is behind the laser, above it. After the exit, two mirrors reach the target.",
-    hint: "Aim up into the portal behind you.",
-  },
-  {
-    title: "Left lane into the portal",
-    laser: [80, 280],
-    before: [[230, 280], [230, 80]],
-    entry: [560, 80],
-    exit: [180, 520],
-    after: [[800, 520]],
-    target: [200, 520],
-    walls: [wall(400, 160, 22, 200), wall(640, 200, 22, 100)],
-    goal: "Climb the left lane, enter the portal, then turn the exit beam toward the target.",
-    hint: "The beam leaves portal B still moving right.",
-  },
-  {
-    title: "Bottom right, portal behind",
-    laser: [700, 500],
-    entry: [860, 500],
-    exit: [80, 400],
-    after: [[500, 400]],
-    target: [500, 80],
-    walls: [wall(360, 80, 22, 200), wall(360, 360, 22, 140), wall(540, 240, 100, 18)],
-    aimWrong: 18,
-    goal: "The portal is behind the laser on the right. Aim back into it.",
-    hint: "After the exit, the beam is still moving right.",
-  },
-  {
-    title: "Cross the middle gap",
-    laser: [90, 500],
-    before: [[250, 500], [250, 180]],
-    entry: [600, 180],
-    exit: [180, 360],
-    after: [[520, 360]],
-    target: [860, 360],
-    walls: [wall(380, 80, 22, 70), wall(380, 280, 22, 220), wall(700, 240, 22, 140)],
-    goal: "Two mirrors reach the portal. The exit beam continues right into the last mirror.",
-    hint: "Use the gap, then check the far portal.",
-  },
-  {
-    title: "Place the expert mirrors",
-    laser: [860, 120],
-    before: [[680, 120], [680, 420]],
-    entry: [400, 420],
-    exit: [860, 480],
-    after: [[200, 480]],
-    target: [200, 160],
-    walls: [wall(520, 80, 22, 160), wall(300, 240, 22, 120)],
-    tray: true,
-    goal: "Place every mirror from the tray, including the mirror after the portal.",
-    hint: "The exit beam keeps moving left.",
-  },
-  {
-    title: "Down from the right",
-    laser: [800, 80],
-    before: [[800, 300]],
-    entry: [480, 300],
-    exit: [860, 400],
-    after: [[200, 400]],
-    target: [200, 80],
-    walls: [wall(320, 140, 22, 100), wall(320, 360, 22, 160), wall(600, 420, 120, 18)],
-    goal: "Turn left into the portal. After the exit, send the beam across to the target.",
-    hint: "The exit beam is still moving left.",
-  },
-  {
-    title: "Behind, then the long wall",
-    laser: [360, 220],
-    entry: [90, 220],
-    exit: [850, 120],
-    after: [[620, 120], [620, 480]],
-    target: [860, 480],
-    walls: [wall(240, 340, 22, 160), wall(460, 80, 22, 280)],
-    aimWrong: 12,
-    goal: "Aim behind the laser. The long wall blocks a direct shot to the target.",
-    hint: "Turn the exit beam down, then across.",
-  },
-  {
-    title: "Zigzag into portal A",
-    laser: [120, 80],
-    before: [[120, 280], [340, 280], [340, 500]],
-    entry: [620, 500],
-    exit: [180, 360],
-    after: [[780, 360]],
-    target: [780, 520],
-    walls: [wall(220, 140, 22, 80), wall(480, 80, 22, 180), wall(480, 360, 22, 140)],
-    goal: "Three mirrors lead into the portal. One mirror after the exit finishes it.",
-    hint: "Keep each bounce on the open lane.",
-  },
-  {
-    title: "Top center, portal below",
-    laser: [480, 70],
-    entry: [480, 520],
-    exit: [140, 180],
-    after: [[140, 440], [640, 440]],
-    target: [640, 100],
-    walls: [wall(280, 160, 22, 200), wall(700, 200, 22, 180)],
-    aimWrong: 16,
-    goal: "Portal A is behind the laser. Aim down, then use two mirrors after the exit.",
-    hint: "The exit beam still travels downward.",
-  },
-  {
-    title: "Around the shelf",
-    laser: [80, 160],
-    before: [[240, 160], [240, 480]],
-    entry: [520, 480],
-    exit: [180, 480],
-    after: [[820, 480]],
-    target: [300, 480],
-    walls: [wall(400, 80, 22, 180), wall(400, 300, 22, 80), wall(640, 260, 22, 120)],
-    goal: "Go around the shelf, through the portal, and back toward the left.",
-    hint: "The exit beam keeps moving right until a mirror turns it.",
-  },
-  {
-    title: "Right wall, then behind",
-    laser: [640, 400],
-    entry: [860, 400],
-    exit: [80, 360],
-    after: [[400, 360], [400, 80]],
-    target: [760, 80],
-    walls: [wall(300, 180, 22, 140), wall(700, 80, 22, 200)],
-    aimWrong: 20,
-    goal: "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
-    hint: "Aim right into the portal, then rebuild the path on the left.",
-  },
-  {
-    title: "Low start, high exit",
-    laser: [140, 520],
-    before: [[140, 340], [400, 340]],
-    entry: [400, 90],
-    exit: [740, 500],
-    after: [[740, 200]],
-    target: [200, 200],
-    walls: [wall(260, 180, 22, 100), wall(560, 240, 22, 200)],
-    goal: "Climb into the portal. The exit is low, and the beam still travels up.",
-    hint: "Turn the upward exit beam toward the target.",
-  },
-  {
-    title: "Mirror before a hidden portal",
-    laser: [300, 140],
-    before: [[300, 360]],
-    entry: [80, 360],
-    exit: [820, 180],
-    after: [[580, 180]],
-    target: [580, 500],
-    walls: [wall(440, 80, 22, 180), wall(440, 340, 22, 160)],
-    goal: "Bounce left into the portal behind the turn. Then use the mirror after the exit.",
-    hint: "The entrance is on the left wall, not in front of the laser.",
-  },
-  {
-    title: "Two walls and a portal",
-    laser: [860, 280],
-    before: [[700, 280], [700, 80]],
-    entry: [420, 80],
-    exit: [200, 400],
-    target: [70, 400],
-    walls: [wall(540, 160, 22, 180), wall(320, 180, 22, 200), wall(160, 80, 80, 18)],
-    goal: "Start on the right, go over the walls, and leave the portal moving left.",
-    hint: "The target sits just left of the exit portal.",
-  },
-  {
-    title: "Place mirrors around the portal",
-    laser: [90, 90],
-    before: [[90, 300], [320, 300]],
-    entry: [320, 500],
-    exit: [700, 120],
-    after: [[700, 400]],
-    target: [860, 400],
-    walls: [wall(200, 160, 22, 80), wall(480, 180, 22, 220)],
-    tray: true,
-    goal: "Place the mirrors. Two lead into the portal, and one finishes the route after the exit.",
-    hint: "The exit beam is still moving down.",
-  },
-  {
-    title: "High right, low target",
-    laser: [820, 90],
-    before: [[820, 280]],
-    entry: [540, 280],
-    exit: [860, 460],
-    after: [[200, 460]],
-    target: [200, 80],
-    walls: [wall(360, 80, 22, 120), wall(360, 340, 22, 180), wall(680, 180, 22, 80)],
-    goal: "Turn left into the portal, then bring the beam back across the bottom.",
-    hint: "Follow the exit beam before the first turn.",
-  },
-  {
-    title: "Behind the bottom laser",
-    laser: [470, 360],
-    entry: [470, 530],
-    exit: [140, 100],
-    after: [[140, 320], [500, 320]],
-    target: [860, 320],
-    walls: [wall(280, 80, 22, 160), wall(640, 80, 22, 160), wall(640, 400, 22, 100)],
-    aimWrong: -16,
-    goal: "The portal is behind the laser. Aim down, then cross the board after the exit.",
-    hint: "Portal B also sends the beam downward.",
-  },
-  {
-    title: "Left start, right finish",
-    laser: [70, 400],
-    before: [[210, 400], [210, 120]],
-    entry: [500, 120],
-    exit: [180, 500],
-    after: [[800, 500]],
-    target: [240, 500],
-    walls: [wall(340, 200, 22, 160), wall(620, 160, 22, 100), wall(620, 360, 22, 100)],
-    goal: "Climb, cross into the portal, and turn the exit beam back to the left.",
-    hint: "The beam leaves portal B moving right.",
-  },
-  {
-    title: "Aim up from behind",
-    laser: [560, 280],
-    entry: [560, 70],
-    exit: [360, 520],
-    after: [[360, 200]],
-    target: [760, 200],
-    walls: [wall(240, 160, 22, 140), wall(700, 180, 22, 220)],
-    aimWrong: 18,
-    goal: "Portal A is above and behind the laser. One mirror after the exit reaches the target.",
-    hint: "Aim up. The exit beam is still moving up.",
-  },
-  {
-    title: "Shelf, gap, portal",
-    laser: [100, 240],
-    before: [[260, 240], [260, 500]],
-    entry: [560, 500],
-    exit: [180, 400],
-    after: [[800, 400]],
-    target: [800, 80],
-    walls: [wall(400, 80, 22, 120), wall(400, 300, 22, 80), wall(680, 240, 22, 80)],
-    goal: "Drop below the shelf, enter the portal, and turn the exit shot back across.",
-    hint: "Keep the beam off the short walls.",
-  },
-  {
-    title: "Three walls on the right",
-    laser: [840, 500],
-    before: [[660, 500], [660, 160]],
-    entry: [400, 160],
-    exit: [140, 360],
-    target: [40, 360],
-    walls: [wall(520, 240, 22, 180), wall(300, 220, 22, 100), wall(760, 80, 22, 60)],
-    goal: "Start low on the right. The portal exit continues left into the target.",
-    hint: "Aim the second mirror into portal A.",
-  },
-  {
-    title: "Down the left edge",
-    laser: [160, 70],
-    before: [[160, 220]],
-    entry: [500, 220],
-    exit: [180, 400],
-    after: [[640, 400], [640, 120]],
-    target: [860, 120],
-    walls: [wall(360, 80, 22, 200), wall(360, 360, 22, 160), wall(740, 180, 22, 80)],
-    goal: "The first mirror sends the beam down into the portal. Two mirrors finish the far side.",
-    hint: "Portal B leaves the beam moving down.",
-  },
-  {
-    title: "Center laser, portal left",
-    laser: [500, 200],
-    entry: [180, 200],
-    exit: [840, 420],
-    after: [[600, 420], [600, 80]],
-    target: [200, 80],
-    walls: [wall(340, 300, 22, 180), wall(720, 80, 22, 160)],
-    aimWrong: 14,
-    goal: "Aim behind the laser into the left portal. Two mirrors after the exit reach the target.",
-    hint: "The exit beam is still moving left.",
-  },
-  {
-    title: "Across the top shelf",
-    laser: [80, 80],
-    before: [[80, 260], [300, 260]],
-    entry: [300, 500],
-    exit: [680, 80],
-    after: [[680, 300], [860, 300]],
-    target: [860, 520],
-    walls: [wall(180, 140, 22, 70), wall(460, 160, 22, 200), wall(760, 120, 22, 80)],
-    goal: "Drop into the portal near the bottom, then use two mirrors on the right.",
-    hint: "The exit beam is still moving down.",
-  },
-  {
-    title: "Place the behind route",
-    laser: [420, 340],
-    entry: [120, 340],
-    exit: [820, 160],
-    after: [[560, 160], [560, 480]],
-    target: [860, 480],
-    walls: [wall(260, 80, 22, 140), wall(700, 260, 22, 140)],
-    tray: true,
-    aimWrong: 18,
-    goal: "Portal A is behind the laser. Place the mirrors after the exit.",
-    hint: "Aim left first. The placed mirrors belong on the exit path.",
-  },
-  {
-    title: "Low right zigzag",
-    laser: [860, 480],
-    before: [[700, 480], [700, 200], [460, 200]],
-    entry: [460, 500],
-    exit: [160, 120],
-    after: [[160, 360]],
-    target: [500, 360],
-    walls: [wall(320, 80, 22, 80), wall(320, 300, 22, 140), wall(580, 300, 22, 80)],
-    goal: "Three mirrors reach the low portal. One mirror after the exit turns the beam.",
-    hint: "The exit beam is still moving down.",
-  },
-  {
-    title: "Wall between laser and target",
-    laser: [200, 500],
-    before: [[200, 300]],
-    entry: [520, 300],
-    exit: [100, 430],
-    after: [[820, 430]],
-    target: [820, 80],
-    walls: [wall(360, 80, 22, 140), wall(360, 360, 22, 180), wall(640, 200, 22, 80)],
-    goal: "The tall wall blocks the target. Go through the portal and come back from the right.",
-    hint: "The exit beam keeps moving right until the mirror turns it.",
-  },
-  {
-    title: "Top right drop",
-    laser: [800, 70],
-    before: [[800, 240]],
-    entry: [500, 240],
-    exit: [860, 140],
-    after: [[220, 140]],
-    target: [220, 480],
-    walls: [wall(320, 80, 22, 90), wall(320, 300, 22, 200), wall(640, 320, 100, 18)],
-    goal: "Turn left into the portal. The exit is lower, and a mirror sends the beam right.",
-    hint: "Watch the left side after the portal.",
-  },
-  {
-    title: "Behind, then the corner",
-    laser: [640, 180],
-    entry: [860, 180],
-    exit: [80, 200],
-    after: [[400, 200], [400, 500]],
-    target: [800, 500],
-    walls: [wall(300, 80, 22, 80), wall(300, 280, 22, 200), wall(700, 300, 22, 80)],
-    aimWrong: 16,
-    goal: "Aim behind the laser to the right. Two mirrors after the exit reach the lower target.",
-    hint: "The exit beam still moves right.",
-  },
-  {
-    title: "Narrow lane portal",
-    laser: [90, 360],
-    before: [[240, 360], [240, 100]],
-    entry: [480, 100],
-    exit: [180, 500],
-    after: [[760, 500]],
-    target: [760, 160],
-    walls: [wall(360, 180, 22, 200), wall(600, 80, 22, 100), wall(600, 340, 22, 80)],
-    goal: "Climb the lane, cross into the portal, and turn the exit beam back left.",
-    hint: "Use the open space between the walls.",
-  },
-  {
-    title: "Laser in the corner",
-    laser: [80, 520],
-    before: [[80, 360], [280, 360]],
-    entry: [280, 100],
-    exit: [640, 480],
-    after: [[640, 180]],
-    target: [860, 180],
-    walls: [wall(180, 200, 22, 80), wall(440, 160, 22, 220), wall(760, 280, 22, 140)],
-    goal: "Climb from the corner, enter the portal going up, then turn the exit beam right.",
-    hint: "Portal B leaves the beam moving up.",
-  },
-  {
-    title: "Middle gap, right portal",
-    laser: [480, 520],
-    before: [[480, 340]],
-    entry: [780, 340],
-    exit: [80, 400],
-    after: [[200, 400]],
-    target: [200, 80],
-    walls: [wall(280, 80, 22, 160), wall(280, 360, 22, 140), wall(600, 160, 22, 100)],
-    goal: "Turn the upward shot into the right portal. The exit beam still moves right.",
-    hint: "A mirror on the left turns the exit beam.",
-  },
-  {
-    title: "Two mirrors behind the laser",
-    laser: [340, 260],
-    before: [[340, 460]],
-    entry: [100, 460],
-    exit: [840, 140],
-    after: [[560, 140], [560, 420]],
-    target: [840, 420],
-    walls: [wall(220, 80, 22, 120), wall(700, 240, 22, 100), wall(440, 300, 80, 18)],
-    goal: "Bounce down, then left into the portal. Two mirrors finish the route after the exit.",
-    hint: "The entrance is on the left, after the first mirror.",
-  },
-  {
-    title: "Final shelf route",
-    laser: [860, 160],
-    before: [[680, 160], [680, 420]],
-    entry: [400, 420],
-    exit: [860, 340],
-    after: [[220, 340]],
-    target: [220, 80],
-    walls: [wall(300, 180, 22, 140), wall(560, 80, 22, 160), wall(560, 400, 22, 80)],
-    goal: "Work down the right side, through the portal, and back across to the target.",
-    hint: "The exit beam keeps moving left.",
-  },
-  {
-    title: "Last portal behind",
-    laser: [500, 300],
-    entry: [500, 80],
-    exit: [140, 420],
-    after: [[140, 160], [420, 160], [420, 500]],
-    target: [860, 500],
-    walls: [wall(280, 240, 22, 160), wall(640, 120, 22, 200), wall(640, 400, 22, 80)],
-    aimWrong: -18,
-    goal: "Portal A is behind the laser. After the exit, three turns bring the beam to the target.",
-    hint: "Aim up into the portal. The exit beam is still moving up.",
-  },
-].forEach((spec, index) => portalLevel(Object.assign({ seed: index + 5, radius: 15 }, spec)));
+// 60-100: convex lenses from 60, concave lenses from 80.
+require("./build-lens-levels.js")({
+  levels,
+  savedSolutions,
+  Physics,
+  laser,
+  target,
+  mirror,
+  wall,
+  portal,
+  aimAngle,
+  bounceAngle,
+  wrapAngle,
+  applySolution,
+  startState,
+  wallIsSafe,
+  pathSegments,
+  bandTitle,
+});
 
 if (levels.length !== 100) throw new Error(`Expected 100 levels, built ${levels.length}`);
 

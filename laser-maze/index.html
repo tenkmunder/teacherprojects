@@ -44,6 +44,7 @@
           <span><i class="swatch mirror"></i> Mirror</span>
           <span><i class="swatch target"></i> Target</span>
           <span><i class="swatch portal"></i> Portal</span>
+          <span id="lensLegend" hidden><i class="swatch lens"></i> Lens</span>
         </p>
       </section>
 
@@ -63,10 +64,10 @@
         </section>
 
         <section class="card">
-          <h2>Mirrors</h2>
+          <h2 id="pieceHeading">Mirrors</h2>
           <p class="help" id="mirrorHelp">Select a mirror to rotate it.</p>
           <label class="field">
-            Rotate selected mirror
+            <span id="rotateLabel">Rotate selected mirror</span>
             <input type="range" id="rotateSlider" min="0" max="179" step="1" value="0" />
             <span class="slider-value" id="rotateValue">0°</span>
           </label>
@@ -81,6 +82,8 @@
         <section class="card" aria-live="polite">
           <h2>Status</h2>
           <p id="statusText">The beam has not reached the target yet.</p>
+          <p class="help piece-rule" id="pieceRule" hidden></p>
+          <ul class="piece-list" id="pieceList"></ul>
         </section>
 
         <section class="card">

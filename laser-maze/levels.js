@@ -1113,7 +1113,7 @@ window.LASER_LEVELS = [
     },
     "target": {
       "x": 120,
-      "y": 90,
+      "y": 300,
       "r": 18
     },
     "walls": [
@@ -1136,10 +1136,10 @@ window.LASER_LEVELS = [
         "h": 18
       },
       {
-        "x": 388,
-        "y": 423,
-        "w": 72,
-        "h": 22
+        "x": 413,
+        "y": 440,
+        "w": 22,
+        "h": 72
       }
     ],
     "mirrors": [
@@ -1170,7 +1170,7 @@ window.LASER_LEVELS = [
       {
         "x": 120,
         "y": 90,
-        "angle": 327,
+        "angle": 12,
         "length": 84,
         "movable": true,
         "rotatable": true
@@ -2801,7 +2801,7 @@ window.LASER_LEVELS = [
     },
     "target": {
       "x": 100,
-      "y": 90,
+      "y": 300,
       "r": 16
     },
     "walls": [
@@ -2825,7 +2825,7 @@ window.LASER_LEVELS = [
       },
       {
         "x": 64,
-        "y": 407,
+        "y": 429,
         "w": 72,
         "h": 22
       }
@@ -2882,7 +2882,7 @@ window.LASER_LEVELS = [
       {
         "x": 114,
         "y": 78,
-        "angle": 358,
+        "angle": 43,
         "length": 78,
         "movable": true,
         "rotatable": true
@@ -4976,2089 +4976,701 @@ window.LASER_LEVELS = [
   },
   {
     "id": 60,
-    "title": "Up the far lane",
-    "goal": "Start at the bottom right. The portal moves the beam, and a mirror sends it to the target.",
-    "hint": "Enter the portal going up. The exit beam is still going up.",
+    "title": "Meet the convex lens",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens and watch them meet at the target.",
     "laser": {
-      "x": 840,
-      "y": 500,
-      "angle": 196,
+      "x": 129,
+      "y": 98,
+      "angle": 72,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 480,
-      "y": 180,
-      "r": 16
+      "x": 129,
+      "y": 459,
+      "r": 24
     },
     "walls": [
       {
-        "x": 360,
-        "y": 360,
-        "w": 22,
-        "h": 160
+        "x": 49,
+        "y": 275.2,
+        "w": 20,
+        "h": 131.6
       },
       {
-        "x": 520,
-        "y": 280,
-        "w": 80,
-        "h": 18
+        "x": 239,
+        "y": 172,
+        "w": 152,
+        "h": 20
       },
       {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 711.6,
-        "y": 365.7,
-        "w": 16,
-        "h": 44
+        "x": 638,
+        "y": 107,
+        "w": 20,
+        "h": 135
       }
     ],
-    "mirrors": [
-      {
-        "x": 640,
-        "y": 500,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 180,
-        "y": 180,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 640,
-        "y": 180,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 460,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
+    "mirrors": [],
+    "portals": [],
     "inventory": 0,
-    "band": "Portals"
+    "lenses": [
+      {
+        "x": 129,
+        "y": 247,
+        "angle": 0,
+        "length": 110,
+        "kind": "convex",
+        "focal": 212,
+        "movable": false,
+        "rotatable": false
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
   },
   {
     "id": 61,
-    "title": "Three mirrors after the exit",
-    "goal": "Enter the portal, then use the mirrors after portal B.",
-    "hint": "The exit beam keeps the direction it had when it entered.",
+    "title": "Bring the beams together",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens and watch them meet at the target.",
     "laser": {
-      "x": 80,
-      "y": 90,
-      "angle": 16,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 780,
-      "y": 120,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 380,
-        "y": 40,
-        "w": 24,
-        "h": 240
-      },
-      {
-        "x": 380,
-        "y": 360,
-        "w": 24,
-        "h": 180
-      },
-      {
-        "x": 680,
-        "y": 200,
-        "w": 20,
-        "h": 120
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 220,
-        "y": 90,
-        "angle": 71,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 560,
-        "y": 460,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 780,
-        "y": 460,
-        "angle": 178,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 220,
-        "y": 460,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 560,
-        "y": 140,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 62,
-    "title": "Behind, over the wall",
-    "goal": "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
-    "hint": "Aim backward into portal A.",
-    "laser": {
-      "x": 430,
-      "y": 130,
-      "angle": 194,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 470,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 300,
-        "y": 220,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 760,
-        "y": 300,
-        "w": 20,
-        "h": 120
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 640,
-        "y": 210,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 640,
-        "y": 470,
-        "angle": 268,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 120,
-        "y": 130,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 850,
-        "y": 210,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 63,
-    "title": "From the right shelf",
-    "goal": "Start on the right. Use both mirrors, then send the beam through the portal.",
-    "hint": "The portal exit keeps the beam moving left.",
-    "laser": {
-      "x": 870,
-      "y": 460,
-      "angle": 196,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 70,
-      "y": 310,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 560,
-        "y": 200,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 340,
-        "y": 190,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 180,
-        "y": 420,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 700,
-        "y": 460,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 700,
-        "y": 130,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 470,
-        "y": 130,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 220,
-        "y": 310,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 64,
-    "title": "Up, across, and through",
-    "goal": "Mirrors lead into the portal. After the exit, one more mirror finishes the route.",
-    "hint": "Build the first path, enter the portal, then use the last mirror.",
-    "laser": {
-      "x": 110,
-      "y": 510,
-      "angle": 286,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 880,
-      "y": 470,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 500,
-        "y": 60,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 500,
-        "y": 340,
-        "w": 22,
-        "h": 170
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 110,
-        "y": 170,
-        "angle": 341,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 330,
-        "y": 170,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 760,
-        "y": 470,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 330,
-        "y": 430,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 760,
-        "y": 150,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 65,
-    "title": "Portal under the top wall",
-    "goal": "Send the beam across the top lane into the portal, then turn the exit shot upward.",
-    "hint": "The exit beam is still moving right when it leaves portal B.",
-    "laser": {
-      "x": 200,
-      "y": 70,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 480,
-      "y": 90,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 340,
-        "y": 80,
-        "w": 22,
-        "h": 100
-      },
-      {
-        "x": 680,
-        "y": 180,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 200,
-        "y": 250,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 480,
-        "y": 480,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 540,
-        "y": 250,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 160,
-        "y": 480,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 66,
-    "title": "Behind and down the left",
-    "goal": "Portal A is behind the laser, above it. After the exit, two mirrors reach the target.",
-    "hint": "Aim up into the portal behind you.",
-    "laser": {
-      "x": 520,
-      "y": 300,
-      "angle": 250,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 280,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 578.9,
-        "y": 291.9,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 140,
-        "y": 280,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 500,
-        "y": 280,
-        "angle": 43,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 520,
-        "y": 80,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 140,
-        "y": 520,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 67,
-    "title": "Left lane into the portal",
-    "goal": "Climb the left lane, enter the portal, then turn the exit beam toward the target.",
-    "hint": "The beam leaves portal B still moving right.",
-    "laser": {
-      "x": 80,
-      "y": 280,
-      "angle": 16,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 520,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 400,
-        "y": 160,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 640,
-        "y": 200,
-        "w": 22,
-        "h": 100
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 340,
-        "y": 300,
-        "w": 18,
-        "h": 64
-      },
-      {
-        "x": 68,
-        "y": 317,
-        "w": 72,
-        "h": 22
-      },
-      {
-        "x": 302.3,
-        "y": 155.5,
-        "w": 16,
-        "h": 44
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 230,
-        "y": 280,
-        "angle": 161,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 230,
-        "y": 80,
-        "angle": 350,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 800,
-        "y": 520,
-        "angle": 124,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 560,
-        "y": 80,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 520,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 68,
-    "title": "Bottom right, portal behind",
-    "goal": "The portal is behind the laser on the right. Aim back into it.",
-    "hint": "After the exit, the beam is still moving right.",
-    "laser": {
-      "x": 700,
-      "y": 500,
+      "x": 209,
+      "y": 131,
       "angle": 18,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 500,
-      "y": 80,
-      "r": 15
+      "x": 382,
+      "y": 511,
+      "r": 24
     },
     "walls": [
       {
-        "x": 360,
-        "y": 80,
-        "w": 22,
-        "h": 200
+        "x": 177.6,
+        "y": 196,
+        "w": 132,
+        "h": 22
       },
       {
-        "x": 540,
-        "y": 240,
-        "w": 100,
-        "h": 18
+        "x": 211,
+        "y": 532,
+        "w": 127,
+        "h": 20
       },
       {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
+        "x": 682,
+        "y": 76,
+        "w": 126,
+        "h": 20
       }
     ],
     "mirrors": [
       {
-        "x": 500,
-        "y": 400,
-        "angle": 169,
-        "length": 76,
+        "x": 382,
+        "y": 131,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 382,
+        "y": 303,
+        "angle": 0,
+        "length": 110,
+        "kind": "convex",
+        "focal": 208,
+        "movable": false,
+        "rotatable": false
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 62,
+    "title": "Focus through the portal",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 405,
+      "y": 467,
+      "angle": 162,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 131,
+      "y": 135,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 301.7,
+        "y": 389.6,
+        "w": 97,
+        "h": 22
+      },
+      {
+        "x": 235.2,
+        "y": 306.6,
+        "w": 93,
+        "h": 22
+      },
+      {
+        "x": 355,
+        "y": 206,
+        "w": 150,
+        "h": 20
+      },
+      {
+        "x": 141,
+        "y": 41,
+        "w": 151,
+        "h": 20
+      },
+      {
+        "x": 702,
+        "y": 73,
+        "w": 20,
+        "h": 163
+      },
+      {
+        "x": 657,
+        "y": 334,
+        "w": 20,
+        "h": 170
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 531,
+        "y": 286,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 531,
+        "y": 135,
+        "angle": 77,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 860,
-        "y": 500,
-        "r": 20,
+        "x": 236,
+        "y": 467,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 80,
-        "y": 400,
-        "r": 20,
+        "x": 656,
+        "y": 286,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 314,
+        "y": 135,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 183,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
   },
   {
-    "id": 69,
-    "title": "Cross the middle gap",
-    "goal": "Two mirrors reach the portal. The exit beam continues right into the last mirror.",
-    "hint": "Use the gap, then check the far portal.",
+    "id": 63,
+    "title": "Lens after the portal",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
     "laser": {
-      "x": 90,
-      "y": 500,
-      "angle": 16,
+      "x": 744,
+      "y": 262,
+      "angle": 72,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 360,
-      "r": 15
+      "x": 571,
+      "y": 231,
+      "r": 24
     },
     "walls": [
       {
-        "x": 380,
-        "y": 80,
+        "x": 672.5,
+        "y": 193.7,
         "w": 22,
-        "h": 70
+        "h": 115
       },
       {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 310,
-        "y": 422,
+        "x": 629.2,
+        "y": 190.9,
         "w": 22,
-        "h": 72
+        "h": 105
+      },
+      {
+        "x": 591.7,
+        "y": 26.6,
+        "w": 78.6,
+        "h": 20
+      },
+      {
+        "x": 712.3,
+        "y": 185,
+        "w": 99.4,
+        "h": 20
+      },
+      {
+        "x": 880,
+        "y": 416,
+        "w": 20,
+        "h": 123
+      },
+      {
+        "x": 225,
+        "y": 134,
+        "w": 161,
+        "h": 20
       }
     ],
     "mirrors": [
       {
-        "x": 250,
-        "y": 500,
-        "angle": 161,
-        "length": 76,
+        "x": 744,
+        "y": 431,
+        "angle": 160,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 250,
-        "y": 180,
-        "angle": 350,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 520,
-        "y": 360,
-        "angle": 34,
-        "length": 76,
+        "x": 571,
+        "y": 112,
+        "angle": 347,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 600,
-        "y": 180,
-        "r": 20,
+        "x": 568,
+        "y": 431,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 180,
-        "y": 360,
-        "r": 20,
+        "x": 833,
+        "y": 112,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 691,
+        "y": 112,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 239,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
   },
   {
-    "id": 70,
-    "title": "Place the expert mirrors",
-    "goal": "Place every mirror from the tray, including the mirror after the portal.",
-    "hint": "The exit beam keeps moving left.",
+    "id": 64,
+    "title": "Behind the laser, into focus",
+    "goal": "Portal A is behind the laser. A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
     "laser": {
-      "x": 860,
-      "y": 120,
-      "angle": 196,
+      "x": 508,
+      "y": 419,
+      "angle": 0,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 200,
-      "y": 160,
-      "r": 15
+      "x": 636,
+      "y": 52,
+      "r": 24
     },
     "walls": [
       {
-        "x": 520,
-        "y": 80,
-        "w": 22,
-        "h": 160
+        "x": 462.1,
+        "y": 334.6,
+        "w": 143,
+        "h": 22
       },
       {
-        "x": 300,
-        "y": 240,
-        "w": 22,
-        "h": 120
+        "x": 382.2,
+        "y": 493,
+        "w": 103.6,
+        "h": 20
       },
       {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 340,
-        "y": 300,
-        "w": 18,
-        "h": 64
-      }
-    ],
-    "mirrors": [],
-    "portals": [
-      {
-        "x": 400,
-        "y": 420,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 860,
-        "y": 480,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 3,
-    "band": "Expert"
-  },
-  {
-    "id": 71,
-    "title": "Down from the right",
-    "goal": "Turn left into the portal. After the exit, send the beam across to the target.",
-    "hint": "The exit beam is still moving left.",
-    "laser": {
-      "x": 800,
-      "y": 80,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 320,
-        "y": 140,
-        "w": 22,
+        "x": 153,
+        "y": 56,
+        "w": 20,
         "h": 100
       },
       {
-        "x": 600,
-        "y": 420,
+        "x": 97,
+        "y": 365,
+        "w": 20,
+        "h": 151
+      },
+      {
+        "x": 235,
+        "y": 113,
+        "w": 20,
+        "h": 154
+      },
+      {
+        "x": 817,
+        "y": 126,
+        "w": 20,
+        "h": 133
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 636,
+        "y": 427,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 334,
+        "y": 419,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 769,
+        "y": 427,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 636,
+        "y": 261,
+        "angle": 20,
+        "length": 110,
+        "kind": "convex",
+        "focal": 209,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 65,
+    "title": "Walls around the lens",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 607,
+      "y": 333,
+      "angle": 162,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 837,
+      "y": 146,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 653.5,
+        "y": 237.8,
+        "w": 22,
+        "h": 97
+      },
+      {
+        "x": 496.5,
+        "y": 280,
+        "w": 91,
+        "h": 20
+      },
+      {
+        "x": 685.9,
+        "y": 59.7,
+        "w": 109.6,
+        "h": 20
+      },
+      {
+        "x": 491.3,
+        "y": 67,
+        "w": 136.5,
+        "h": 20
+      },
+      {
+        "x": 379,
+        "y": 184.6,
+        "w": 20,
+        "h": 109.9
+      },
+      {
+        "x": 693,
+        "y": 337,
         "w": 120,
-        "h": 18
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 462,
+        "y": 333,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 462,
+        "y": 146,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 657,
+        "y": 146,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 180,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 66,
+    "title": "Turn the focused beams",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 450,
+      "y": 410,
+      "angle": 288,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 685,
+      "y": 538,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 486,
+        "y": 361.6,
+        "w": 22,
+        "h": 148
+      },
+      {
+        "x": 544.8,
+        "y": 401.1,
+        "w": 22,
+        "h": 133
+      },
+      {
+        "x": 756,
+        "y": 243.6,
+        "w": 20,
+        "h": 100.8
+      },
+      {
+        "x": 293.6,
+        "y": 183,
+        "w": 128.8,
+        "h": 20
+      },
+      {
+        "x": 189,
+        "y": 297.9,
+        "w": 20,
+        "h": 125.3
+      },
+      {
+        "x": 806,
+        "y": 94,
+        "w": 20,
+        "h": 133
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 450,
+        "y": 256,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 266,
+        "y": 256,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 266,
+        "y": 476,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 685,
+        "y": 222,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 685,
+        "y": 366,
+        "angle": 20,
+        "length": 110,
+        "kind": "convex",
+        "focal": 172,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 67,
+    "title": "Gather the three beams",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 98,
+      "y": 347,
+      "angle": 18,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 642,
+      "y": 249,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 118.9,
+        "y": 383,
+        "w": 97.3,
+        "h": 20
+      },
+      {
+        "x": 293.6,
+        "y": 445,
+        "w": 123.9,
+        "h": 20
+      },
+      {
+        "x": 776,
+        "y": 263,
+        "w": 121,
+        "h": 20
+      },
+      {
+        "x": 762,
+        "y": 307,
+        "w": 137,
+        "h": 20
+      },
+      {
+        "x": 382,
+        "y": 113,
+        "w": 109,
+        "h": 20
       },
       {
         "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 669,
-        "y": 44,
-        "w": 22,
-        "h": 72
+        "y": 123,
+        "w": 20,
+        "h": 88
       }
     ],
     "mirrors": [
       {
-        "x": 800,
-        "y": 300,
-        "angle": 161,
-        "length": 76,
+        "x": 252,
+        "y": 347,
+        "angle": 70,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 200,
-        "y": 400,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 480,
-        "y": 300,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 860,
-        "y": 400,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 72,
-    "title": "Behind, then the long wall",
-    "goal": "Aim behind the laser. The long wall blocks a direct shot to the target.",
-    "hint": "Turn the exit beam down, then across.",
-    "laser": {
-      "x": 360,
-      "y": 220,
-      "angle": 192,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 480,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 240,
-        "y": 340,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 460,
-        "y": 80,
-        "w": 22,
-        "h": 280
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 620,
-        "y": 120,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 620,
-        "y": 480,
-        "angle": 268,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 90,
-        "y": 220,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 850,
-        "y": 120,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 73,
-    "title": "Zigzag into portal A",
-    "goal": "Three mirrors lead into the portal. One mirror after the exit finishes it.",
-    "hint": "Keep each bounce on the open lane.",
-    "laser": {
-      "x": 120,
-      "y": 80,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 780,
-      "y": 520,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 220,
-        "y": 140,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 480,
-        "y": 80,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 120,
-        "y": 280,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 340,
-        "y": 280,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 340,
-        "y": 500,
-        "angle": 269,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 780,
-        "y": 360,
-        "angle": 79,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 620,
-        "y": 500,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 360,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 74,
-    "title": "Top center, portal below",
-    "goal": "Portal A is behind the laser. Aim down, then use two mirrors after the exit.",
-    "hint": "The exit beam still travels downward.",
-    "laser": {
-      "x": 480,
-      "y": 70,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 640,
-      "y": 100,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 280,
-        "y": 160,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 700,
-        "y": 200,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 517,
-        "y": 43,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 140,
-        "y": 440,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 640,
-        "y": 440,
-        "angle": 178,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 480,
-        "y": 520,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 140,
-        "y": 180,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 75,
-    "title": "Around the shelf",
-    "goal": "Go around the shelf, through the portal, and back toward the left.",
-    "hint": "The exit beam keeps moving right until a mirror turns it.",
-    "laser": {
-      "x": 80,
-      "y": 160,
-      "angle": 16,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 300,
-      "y": 480,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 400,
-        "y": 80,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 400,
-        "y": 300,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 640,
-        "y": 260,
-        "w": 22,
-        "h": 120
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 340,
-        "y": 300,
-        "w": 18,
-        "h": 64
-      },
-      {
-        "x": 88,
-        "y": 213,
-        "w": 72,
-        "h": 22
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 240,
-        "y": 160,
-        "angle": 71,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 240,
-        "y": 480,
-        "angle": 260,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 820,
-        "y": 480,
-        "angle": 124,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 520,
-        "y": 480,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 480,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 76,
-    "title": "Right wall, then behind",
-    "goal": "The entrance portal is behind the laser. Two mirrors after the exit reach the target.",
-    "hint": "Aim right into the portal, then rebuild the path on the left.",
-    "laser": {
-      "x": 640,
-      "y": 400,
-      "angle": 20,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 760,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 300,
-        "y": 180,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 670,
-        "y": 304.2,
-        "w": 72,
-        "h": 22
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 400,
-        "y": 360,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 400,
-        "y": 80,
-        "angle": 358,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 860,
-        "y": 400,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 80,
-        "y": 360,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 77,
-    "title": "Low start, high exit",
-    "goal": "Climb into the portal. The exit is low, and the beam still travels up.",
-    "hint": "Turn the upward exit beam toward the target.",
-    "laser": {
-      "x": 140,
-      "y": 520,
-      "angle": 286,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 200,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 560,
-        "y": 240,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 159.5,
-        "y": 386.9,
-        "w": 72,
-        "h": 22
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 140,
-        "y": 340,
-        "angle": 341,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 400,
-        "y": 340,
-        "angle": 170,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 740,
-        "y": 200,
-        "angle": 79,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 400,
-        "y": 90,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 740,
-        "y": 500,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 78,
-    "title": "Mirror before a hidden portal",
-    "goal": "Bounce left into the portal behind the turn. Then use the mirror after the exit.",
-    "hint": "The entrance is on the left wall, not in front of the laser.",
-    "laser": {
-      "x": 300,
-      "y": 140,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 580,
-      "y": 500,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 440,
-        "y": 80,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 440,
-        "y": 340,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 300,
-        "y": 360,
-        "angle": 161,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 580,
-        "y": 180,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 80,
-        "y": 360,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 820,
-        "y": 180,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 79,
-    "title": "Two walls and a portal",
-    "goal": "Start on the right, go over the walls, and leave the portal moving left.",
-    "hint": "The target sits just left of the exit portal.",
-    "laser": {
-      "x": 860,
-      "y": 280,
-      "angle": 196,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 70,
-      "y": 400,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 540,
-        "y": 160,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 320,
-        "y": 180,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 160,
-        "y": 80,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 90,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 700,
-        "y": 280,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 700,
-        "y": 80,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 420,
-        "y": 80,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 200,
-        "y": 400,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 80,
-    "title": "Place mirrors around the portal",
-    "goal": "Place the mirrors. Two lead into the portal, and one finishes the route after the exit.",
-    "hint": "The exit beam is still moving down.",
-    "laser": {
-      "x": 90,
-      "y": 90,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 400,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 200,
-        "y": 160,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 480,
-        "y": 180,
-        "w": 22,
-        "h": 220
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 220.5,
-        "y": 335.9,
-        "w": 44,
-        "h": 16
-      }
-    ],
-    "mirrors": [],
-    "portals": [
-      {
-        "x": 320,
-        "y": 500,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 700,
-        "y": 120,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 3,
-    "band": "Expert"
-  },
-  {
-    "id": 81,
-    "title": "High right, low target",
-    "goal": "Turn left into the portal, then bring the beam back across the bottom.",
-    "hint": "Follow the exit beam before the first turn.",
-    "laser": {
-      "x": 820,
-      "y": 90,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 80,
-        "w": 22,
-        "h": 120
-      },
-      {
-        "x": 680,
-        "y": 180,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 820,
-        "y": 280,
-        "angle": 161,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 200,
-        "y": 460,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 540,
-        "y": 280,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 860,
-        "y": 460,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 82,
-    "title": "Behind the bottom laser",
-    "goal": "The portal is behind the laser. Aim down, then cross the board after the exit.",
-    "hint": "Portal B also sends the beam downward.",
-    "laser": {
-      "x": 470,
-      "y": 360,
-      "angle": 74,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 320,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 280,
-        "y": 80,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 640,
-        "y": 80,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 640,
-        "y": 400,
-        "w": 22,
-        "h": 100
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 538.8,
-        "y": 333.9,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 140,
-        "y": 320,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 500,
-        "y": 320,
-        "angle": 43,
-        "length": 76,
+        "x": 252,
+        "y": 508,
+        "angle": 257,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
@@ -7066,1771 +5678,3680 @@ window.LASER_LEVELS = [
     "portals": [
       {
         "x": 470,
-        "y": 530,
-        "r": 20,
+        "y": 508,
+        "r": 30,
         "link": 1,
         "pair": "A"
+      },
+      {
+        "x": 338,
+        "y": 249,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 470,
+        "y": 249,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 172,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 68,
+    "title": "Route to the convex lens",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 190,
+      "y": 348,
+      "angle": 18,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 414,
+      "y": 254,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 347,
+        "y": 230,
+        "w": 22,
+        "h": 95
+      },
+      {
+        "x": 806,
+        "y": 133.6,
+        "w": 20,
+        "h": 86.8
       },
       {
         "x": 140,
-        "y": 100,
-        "r": 20,
+        "y": 52,
+        "w": 20,
+        "h": 104
+      },
+      {
+        "x": 101,
+        "y": 189,
+        "w": 91,
+        "h": 20
+      },
+      {
+        "x": 499,
+        "y": 131,
+        "w": 20,
+        "h": 100
+      },
+      {
+        "x": 461,
+        "y": 273,
+        "w": 20,
+        "h": 87
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 337,
+        "y": 338,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 732,
+        "y": 264,
+        "angle": 167,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 327,
+        "y": 488,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 742,
+        "y": 115,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 610,
+        "y": 254,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 196,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
   },
   {
-    "id": 83,
-    "title": "Left start, right finish",
-    "goal": "Climb, cross into the portal, and turn the exit beam back to the left.",
-    "hint": "The beam leaves portal B moving right.",
+    "id": 69,
+    "title": "Place mirrors for the lens",
+    "goal": "Portal A is behind the laser. A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
     "laser": {
-      "x": 70,
-      "y": 400,
-      "angle": 16,
+      "x": 623,
+      "y": 481,
+      "angle": 0,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 240,
-      "y": 500,
-      "r": 15
+      "x": 322,
+      "y": 184,
+      "r": 24
     },
     "walls": [
       {
-        "x": 340,
-        "y": 200,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 620,
-        "y": 160,
+        "x": 506.7,
+        "y": 327.1,
         "w": 22,
         "h": 100
       },
       {
-        "x": 620,
-        "y": 360,
+        "x": 431.4,
+        "y": 254.8,
         "w": 22,
-        "h": 100
+        "h": 96
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
+        "x": 696.4,
+        "y": 406,
+        "w": 104.3,
+        "h": 20
       },
       {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
+        "x": 151,
+        "y": 268,
+        "w": 130,
+        "h": 20
       },
       {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 117.9,
-        "y": 419.5,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 210,
-        "y": 400,
-        "angle": 161,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 210,
-        "y": 120,
-        "angle": 350,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 800,
-        "y": 500,
-        "angle": 124,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 500,
-        "y": 120,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 500,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 84,
-    "title": "Aim up from behind",
-    "goal": "Portal A is above and behind the laser. One mirror after the exit reaches the target.",
-    "hint": "Aim up. The exit beam is still moving up.",
-    "laser": {
-      "x": 560,
-      "y": 280,
-      "angle": 288,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 760,
-      "y": 200,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 240,
-        "y": 160,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
+        "x": 883,
         "y": 60,
-        "w": 18,
-        "h": 70
+        "w": 20,
+        "h": 151
       },
       {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 600.9,
-        "y": 257.7,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 360,
-        "y": 200,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 560,
-        "y": 70,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 360,
-        "y": 520,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 85,
-    "title": "Shelf, gap, portal",
-    "goal": "Drop below the shelf, enter the portal, and turn the exit shot back across.",
-    "hint": "Keep the beam off the short walls.",
-    "laser": {
-      "x": 100,
-      "y": 240,
-      "angle": 16,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 800,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 400,
-        "y": 80,
-        "w": 22,
-        "h": 120
-      },
-      {
-        "x": 400,
-        "y": 300,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 680,
-        "y": 240,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 260,
-        "y": 240,
-        "angle": 71,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 260,
-        "y": 500,
-        "angle": 260,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 800,
-        "y": 400,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 560,
-        "y": 500,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 400,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 86,
-    "title": "Three walls on the right",
-    "goal": "Start low on the right. The portal exit continues left into the target.",
-    "hint": "Aim the second mirror into portal A.",
-    "laser": {
-      "x": 840,
-      "y": 500,
-      "angle": 196,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 40,
-      "y": 360,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 520,
-        "y": 240,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 300,
-        "y": 220,
-        "w": 22,
-        "h": 100
-      },
-      {
-        "x": 760,
-        "y": 80,
-        "w": 22,
-        "h": 60
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 660,
-        "y": 500,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 660,
-        "y": 160,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 400,
-        "y": 160,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 140,
-        "y": 360,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 87,
-    "title": "Down the left edge",
-    "goal": "The first mirror sends the beam down into the portal. Two mirrors finish the far side.",
-    "hint": "Portal B leaves the beam moving down.",
-    "laser": {
-      "x": 160,
-      "y": 70,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 120,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 740,
-        "y": 180,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 340,
-        "y": 300,
-        "w": 18,
-        "h": 64
-      },
-      {
-        "x": 289,
-        "y": 44,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 160,
-        "y": 220,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 640,
-        "y": 400,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 640,
-        "y": 120,
-        "angle": 358,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 500,
-        "y": 220,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 400,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 88,
-    "title": "Center laser, portal left",
-    "goal": "Aim behind the laser into the left portal. Two mirrors after the exit reach the target.",
-    "hint": "The exit beam is still moving left.",
-    "laser": {
-      "x": 500,
-      "y": 200,
-      "angle": 194,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 340,
-        "y": 300,
-        "w": 22,
-        "h": 180
-      },
-      {
-        "x": 720,
-        "y": 80,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 440.9,
-        "y": 110.3,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 600,
-        "y": 420,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 600,
-        "y": 80,
-        "angle": 88,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 180,
-        "y": 200,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 840,
-        "y": 420,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 89,
-    "title": "Across the top shelf",
-    "goal": "Drop into the portal near the bottom, then use two mirrors on the right.",
-    "hint": "The exit beam is still moving down.",
-    "laser": {
-      "x": 80,
-      "y": 80,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 520,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 180,
-        "y": 140,
-        "w": 22,
-        "h": 70
-      },
-      {
-        "x": 460,
-        "y": 160,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 760,
-        "y": 120,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 80,
-        "y": 260,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 300,
-        "y": 260,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 680,
-        "y": 300,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 860,
-        "y": 300,
-        "angle": 88,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 300,
-        "y": 500,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 680,
-        "y": 80,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 90,
-    "title": "Place the behind route",
-    "goal": "Portal A is behind the laser. Place the mirrors after the exit.",
-    "hint": "Aim left first. The placed mirrors belong on the exit path.",
-    "laser": {
-      "x": 420,
-      "y": 340,
-      "angle": 198,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 480,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 260,
-        "y": 80,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 700,
-        "y": 260,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 497,
-        "y": 332,
-        "w": 22,
-        "h": 72
+        "x": 550,
+        "y": 91,
+        "w": 129,
+        "h": 20
       }
     ],
     "mirrors": [],
     "portals": [
       {
-        "x": 120,
-        "y": 340,
-        "r": 20,
+        "x": 487,
+        "y": 481,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 820,
-        "y": 160,
-        "r": 20,
+        "x": 823,
+        "y": 350,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 2,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 508,
+        "y": 184,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 186,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "trayLength": 104,
+    "band": "Convex lenses"
   },
   {
-    "id": 91,
-    "title": "Low right zigzag",
-    "goal": "Three mirrors reach the low portal. One mirror after the exit turns the beam.",
-    "hint": "The exit beam is still moving down.",
+    "id": 70,
+    "title": "Portal behind, lens ahead",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
     "laser": {
-      "x": 860,
-      "y": 480,
-      "angle": 196,
+      "x": 644,
+      "y": 267,
+      "angle": 72,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 500,
-      "y": 360,
-      "r": 15
+      "x": 208,
+      "y": 359,
+      "r": 28
     },
     "walls": [
       {
-        "x": 320,
-        "y": 80,
-        "w": 22,
-        "h": 80
+        "x": 685,
+        "y": 106,
+        "w": 90,
+        "h": 20
       },
       {
-        "x": 580,
-        "y": 300,
-        "w": 22,
-        "h": 80
+        "x": 579,
+        "y": 232,
+        "w": 20,
+        "h": 112
       },
+      {
+        "x": 217,
+        "y": 416,
+        "w": 20,
+        "h": 108
+      },
+      {
+        "x": 868,
+        "y": 226,
+        "w": 20,
+        "h": 126
+      },
+      {
+        "x": 134,
+        "y": 185,
+        "w": 130,
+        "h": 20
+      },
+      {
+        "x": 586,
+        "y": 198,
+        "w": 101,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 654,
+        "y": 424,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 782,
+        "y": 444,
+        "angle": 167,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 522,
+        "y": 252,
+        "angle": 84,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 198,
+        "y": 272,
+        "angle": 1,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 792,
+        "y": 254,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 512,
+        "y": 389,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 306,
+        "y": 276,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 195,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 71,
+    "title": "Through the lens",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 878,
+      "y": 480,
+      "angle": 198,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 616,
+      "y": 299,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 696.7,
+        "y": 287.4,
+        "w": 22,
+        "h": 150
+      },
+      {
+        "x": 101,
+        "y": 168,
+        "w": 90,
+        "h": 20
+      },
+      {
+        "x": 347,
+        "y": 497,
+        "w": 87,
+        "h": 20
+      },
+      {
+        "x": 270,
+        "y": 370,
+        "w": 20,
+        "h": 157
+      },
+      {
+        "x": 749,
+        "y": 299,
+        "w": 89,
+        "h": 20
+      },
+      {
+        "x": 118,
+        "y": 94,
+        "w": 157,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 358,
+        "y": 359,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 338,
+        "y": 196,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 626,
+        "y": 176,
+        "angle": 84,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 748,
+        "y": 480,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 485,
+        "y": 369,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 502,
+        "y": 200,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 227,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 72,
+    "title": "Across to the focus",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 167,
+      "y": 508,
+      "angle": 342,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 842,
+      "y": 410,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 392.3,
+        "y": 416.7,
+        "w": 22,
+        "h": 114
+      },
+      {
+        "x": 186.8,
+        "y": 414,
+        "w": 92.4,
+        "h": 20
+      },
+      {
+        "x": 359.3,
+        "y": 170,
+        "w": 94.5,
+        "h": 20
+      },
+      {
+        "x": 666.1,
+        "y": 468,
+        "w": 121.8,
+        "h": 20
+      },
+      {
+        "x": 107,
+        "y": 312,
+        "w": 126,
+        "h": 20
+      },
+      {
+        "x": 73,
+        "y": 86,
+        "w": 20,
+        "h": 118
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 484,
+        "y": 235,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 464,
+        "y": 420,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 325,
+        "y": 508,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 339,
+        "y": 245,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
       {
         "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
+        "y": 410,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 202,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 73,
+    "title": "Focus past the walls",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 372,
+      "y": 467,
+      "angle": 342,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 282,
+      "y": 370,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 816,
+        "y": 83,
+        "w": 20,
+        "h": 84
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
+        "x": 515,
+        "y": 168,
+        "w": 147,
+        "h": 20
       },
       {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
+        "x": 638,
+        "y": 316,
+        "w": 20,
+        "h": 154
       },
       {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
+        "x": 761,
+        "y": 346,
+        "w": 149,
+        "h": 20
+      },
+      {
+        "x": 608,
+        "y": 232,
+        "w": 147,
+        "h": 20
+      },
+      {
+        "x": 407,
+        "y": 156,
+        "w": 97,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 558,
+        "y": 457,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 538,
+        "y": 271,
+        "angle": 77,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 292,
+        "y": 251,
+        "angle": 354,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 391,
+        "y": 275,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 218,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 74,
+    "title": "Mirror maze to the lens",
+    "goal": "Portal A is behind the laser. A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
+    "laser": {
+      "x": 850,
+      "y": 338,
+      "angle": 270,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 97,
+      "y": 317,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 688.4,
+        "y": 271.3,
+        "w": 22,
+        "h": 125
+      },
+      {
+        "x": 311.9,
+        "y": 252.3,
+        "w": 22,
+        "h": 142
+      },
+      {
+        "x": 791,
+        "y": 356.3,
+        "w": 20,
+        "h": 85.4
+      },
+      {
+        "x": 243.3,
+        "y": 495,
+        "w": 127.4,
+        "h": 20
+      },
+      {
+        "x": 692,
+        "y": 501,
+        "w": 97,
+        "h": 20
+      },
+      {
+        "x": 182,
+        "y": 219,
+        "w": 20,
+        "h": 96
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 628,
+        "y": 292,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 403,
+        "y": 312,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 423,
+        "y": 426,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 87,
+        "y": 446,
+        "angle": 271,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 850,
+        "y": 486,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 618,
+        "y": 192,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 216,
+        "y": 450,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 238,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 75,
+    "title": "Back into the portal",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 536,
+      "y": 75,
+      "angle": 108,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 504,
+      "y": 356,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 595,
+        "y": 98.1,
+        "w": 20,
+        "h": 107.8
+      },
+      {
+        "x": 407.9,
+        "y": 191,
+        "w": 93.1,
+        "h": 20
+      },
+      {
+        "x": 628,
+        "y": 532,
+        "w": 98,
+        "h": 20
+      },
+      {
+        "x": 288,
+        "y": 450,
+        "w": 93,
+        "h": 20
+      },
+      {
+        "x": 224,
+        "y": 110,
+        "w": 144,
+        "h": 20
+      },
+      {
+        "x": 52,
+        "y": 534,
+        "w": 133,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 546,
+        "y": 234,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 752,
+        "y": 277,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 772,
+        "y": 449,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 494,
+        "y": 469,
+        "angle": 271,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 362,
+        "y": 244,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 880,
+        "y": 267,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 607,
+        "y": 473,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 206,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 76,
+    "title": "Lens between the walls",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 726,
+      "y": 393,
+      "angle": 288,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 359,
+      "y": 534,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 641.6,
+        "y": 371.7,
+        "w": 22,
+        "h": 99
+      },
+      {
+        "x": 549.9,
+        "y": 389,
+        "w": 22,
+        "h": 135
+      },
+      {
+        "x": 150,
+        "y": 244,
+        "w": 20,
+        "h": 150
+      },
+      {
+        "x": 793,
+        "y": 360,
+        "w": 20,
+        "h": 135
+      },
+      {
+        "x": 389,
+        "y": 269,
+        "w": 20,
+        "h": 111
+      },
+      {
+        "x": 329,
+        "y": 152,
+        "w": 93,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 736,
+        "y": 262,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 76,
+        "y": 220,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 96,
+        "y": 418,
+        "angle": 264,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 349,
+        "y": 438,
+        "angle": 91,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 548,
+        "y": 272,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 203,
+        "y": 210,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 252,
+        "y": 428,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 213,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 77,
+    "title": "Long way to the focus",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 196,
+      "y": 99,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 109,
+      "y": 489,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 831,
+        "y": 172,
+        "w": 20,
+        "h": 114
+      },
+      {
+        "x": 597,
+        "y": 208,
+        "w": 159,
+        "h": 20
+      },
+      {
+        "x": 442,
+        "y": 192,
+        "w": 102,
+        "h": 20
+      },
+      {
+        "x": 390,
+        "y": 49,
+        "w": 20,
+        "h": 144
+      },
+      {
+        "x": 437,
+        "y": 403,
+        "w": 108,
+        "h": 20
+      },
+      {
+        "x": 81,
+        "y": 97,
+        "w": 20,
+        "h": 86
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 206,
+        "y": 239,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 361,
+        "y": 259,
+        "angle": 77,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 381,
+        "y": 380,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 99,
+        "y": 400,
+        "angle": 1,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 208,
+        "y": 390,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 198,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 78,
+    "title": "Place the focusing route",
+    "goal": "A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Send all three beams through the convex lens. Turn the lens until the beams meet at the target.",
+    "laser": {
+      "x": 253,
+      "y": 531,
+      "angle": 288,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 573,
+      "y": 454,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 306,
+        "y": 467.6,
+        "w": 22,
+        "h": 96
+      },
+      {
+        "x": 386,
+        "y": 450.4,
+        "w": 22,
+        "h": 92
+      },
+      {
+        "x": 425.4,
+        "y": 28,
+        "w": 109.2,
+        "h": 20
+      },
+      {
+        "x": 74,
+        "y": 469,
+        "w": 95,
+        "h": 20
+      },
+      {
+        "x": 154,
+        "y": 258,
+        "w": 20,
+        "h": 128
+      },
+      {
+        "x": 63,
+        "y": 134,
+        "w": 20,
+        "h": 159
+      }
+    ],
+    "mirrors": [],
+    "portals": [
+      {
+        "x": 253,
+        "y": 391,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 387,
+        "y": 248,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 2,
+    "lenses": [
+      {
+        "x": 587,
+        "y": 269,
+        "angle": 20,
+        "length": 110,
+        "kind": "convex",
+        "focal": 185,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "trayLength": 104,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 79,
+    "title": "Convex lens challenge",
+    "goal": "Portal A is behind the laser. A convex lens bends the beams together. Guide every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
+    "laser": {
+      "x": 297,
+      "y": 381,
+      "angle": 90,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 224,
+      "y": 183,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 75,
+        "y": 246,
+        "w": 142,
+        "h": 20
+      },
+      {
+        "x": 736,
+        "y": 41,
+        "w": 124,
+        "h": 20
+      },
+      {
+        "x": 62,
+        "y": 67,
+        "w": 115,
+        "h": 20
+      },
+      {
+        "x": 364,
+        "y": 495,
+        "w": 130,
+        "h": 20
       },
       {
         "x": 90,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 787.1,
-        "y": 389.6,
-        "w": 22,
-        "h": 72
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 700,
-        "y": 480,
-        "angle": 251,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 700,
-        "y": 200,
-        "angle": 80,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 460,
-        "y": 200,
-        "angle": 359,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 160,
-        "y": 360,
-        "angle": 259,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 460,
-        "y": 500,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 160,
-        "y": 120,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 92,
-    "title": "Wall between laser and target",
-    "goal": "The tall wall blocks the target. Go through the portal and come back from the right.",
-    "hint": "The exit beam keeps moving right until the mirror turns it.",
-    "laser": {
-      "x": 200,
-      "y": 500,
-      "angle": 286,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 820,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 360,
-        "y": 80,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 640,
-        "y": 200,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 200,
-        "y": 300,
-        "angle": 341,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 820,
-        "y": 430,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 520,
-        "y": 300,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 100,
-        "y": 430,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 93,
-    "title": "Top right drop",
-    "goal": "Turn left into the portal. The exit is lower, and a mirror sends the beam right.",
-    "hint": "Watch the left side after the portal.",
-    "laser": {
-      "x": 800,
-      "y": 70,
-      "angle": 106,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 220,
-      "y": 480,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 320,
-        "y": 300,
-        "w": 22,
-        "h": 200
-      },
-      {
-        "x": 640,
-        "y": 320,
+        "y": 105,
         "w": 100,
-        "h": 18
+        "h": 20
       },
       {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
+        "x": 316,
+        "y": 52,
+        "w": 20,
+        "h": 113
       }
     ],
     "mirrors": [
       {
-        "x": 800,
-        "y": 240,
-        "angle": 161,
-        "length": 76,
+        "x": 792,
+        "y": 305,
+        "angle": 70,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
+      {
+        "x": 594,
+        "y": 325,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 614,
+        "y": 173,
+        "angle": 84,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 297,
+        "y": 251,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 782,
+        "y": 463,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 459,
+        "y": 197,
+        "angle": 110,
+        "length": 110,
+        "kind": "convex",
+        "focal": 235,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Convex lenses"
+  },
+  {
+    "id": 80,
+    "title": "Meet the concave lens",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 559,
+      "y": 484,
+      "angle": 198,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 86.5,
+      "y": 484,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 652,
+        "y": 463,
+        "w": 101,
+        "h": 20
+      },
+      {
+        "x": 429,
+        "y": 253,
+        "w": 130,
+        "h": 20
+      },
+      {
+        "x": 317,
+        "y": 219,
+        "w": 111,
+        "h": 20
+      }
+    ],
+    "mirrors": [],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 411,
+        "y": 484,
+        "angle": 90,
+        "length": 100,
+        "kind": "concave",
+        "focal": 135,
+        "movable": false,
+        "rotatable": false
+      },
+      {
+        "x": 287,
+        "y": 484,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 113,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 81,
+    "title": "Spread and gather",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 220,
+      "y": 251,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 682.5,
+      "y": 381,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 301.5,
+        "y": 210.5,
+        "w": 22,
+        "h": 133
+      },
+      {
+        "x": 549.6,
+        "y": 456.5,
+        "w": 100.8,
+        "h": 20
+      },
+      {
+        "x": 814,
+        "y": 304,
+        "w": 20,
+        "h": 159
+      }
+    ],
+    "mirrors": [
       {
         "x": 220,
-        "y": 140,
-        "angle": 349,
-        "length": 76,
+        "y": 381,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 382,
+        "y": 381,
+        "angle": 90,
+        "length": 100,
+        "kind": "concave",
+        "focal": 145,
+        "movable": false,
+        "rotatable": false
+      },
+      {
+        "x": 517,
+        "y": 381,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 104,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 82,
+    "title": "Concave lens and a portal",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 93,
+      "y": 74,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 260.5,
+      "y": 303,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 139.5,
+        "y": 200.4,
+        "w": 108,
+        "h": 22
+      },
+      {
+        "x": 810,
+        "y": 179.8,
+        "w": 20,
+        "h": 101.5
+      },
+      {
+        "x": 592.5,
+        "y": 365,
+        "w": 119,
+        "h": 20
+      },
+      {
+        "x": 59,
+        "y": 506,
+        "w": 142,
+        "h": 20
+      },
+      {
+        "x": 557,
+        "y": 434,
+        "w": 145,
+        "h": 20
+      },
+      {
+        "x": 383,
+        "y": 77,
+        "w": 20,
+        "h": 121
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 752,
+        "y": 303,
+        "angle": 160,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 500,
-        "y": 240,
-        "r": 20,
+        "x": 93,
+        "y": 204,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 860,
-        "y": 140,
-        "r": 20,
+        "x": 752,
+        "y": 158,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 567,
+        "y": 303,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 163,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 445,
+        "y": 303,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 112,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
   },
   {
-    "id": 94,
-    "title": "Behind, then the corner",
-    "goal": "Aim behind the laser to the right. Two mirrors after the exit reach the lower target.",
-    "hint": "The exit beam still moves right.",
+    "id": 83,
+    "title": "Portal into the concave lens",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
     "laser": {
-      "x": 640,
-      "y": 180,
-      "angle": 16,
+      "x": 545,
+      "y": 94,
+      "angle": 162,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 800,
-      "y": 500,
-      "r": 15
+      "x": 70.5,
+      "y": 229,
+      "r": 24
     },
     "walls": [
       {
-        "x": 300,
-        "y": 80,
-        "w": 22,
-        "h": 80
+        "x": 426.8,
+        "y": 155,
+        "w": 97.3,
+        "h": 20
       },
       {
-        "x": 300,
-        "y": 280,
-        "w": 22,
-        "h": 200
+        "x": 426.8,
+        "y": 124,
+        "w": 97.3,
+        "h": 20
       },
       {
-        "x": 700,
-        "y": 300,
-        "w": 22,
-        "h": 80
+        "x": 610,
+        "y": 323,
+        "w": 142,
+        "h": 20
       },
       {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
+        "x": 43,
+        "y": 115,
+        "w": 156,
+        "h": 20
       },
       {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
+        "x": 496,
+        "y": 446,
+        "w": 20,
+        "h": 106
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 340,
-        "y": 300,
-        "w": 18,
-        "h": 64
+        "x": 858,
+        "y": 200,
+        "w": 20,
+        "h": 101
       }
     ],
     "mirrors": [
       {
-        "x": 400,
-        "y": 200,
-        "angle": 79,
-        "length": 76,
+        "x": 531,
+        "y": 403,
+        "angle": 250,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 400,
-        "y": 500,
-        "angle": 268,
-        "length": 76,
+        "x": 531,
+        "y": 229,
+        "angle": 77,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 860,
-        "y": 180,
-        "r": 20,
+        "x": 380,
+        "y": 94,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 80,
-        "y": 200,
-        "r": 20,
+        "x": 662,
+        "y": 403,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 390,
+        "y": 229,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 161,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 272,
+        "y": 229,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 117,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
   },
   {
-    "id": 95,
-    "title": "Narrow lane portal",
-    "goal": "Climb the lane, cross into the portal, and turn the exit beam back left.",
-    "hint": "Use the open space between the walls.",
+    "id": 84,
+    "title": "Behind the laser, spread out",
+    "goal": "Portal A is behind the laser. A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
     "laser": {
-      "x": 90,
-      "y": 360,
-      "angle": 16,
+      "x": 540,
+      "y": 319,
+      "angle": 270,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 760,
-      "y": 160,
-      "r": 15
+      "x": 836,
+      "y": 359.5,
+      "r": 24
     },
     "walls": [
       {
-        "x": 360,
-        "y": 180,
-        "w": 22,
-        "h": 200
+        "x": 478,
+        "y": 339.3,
+        "w": 20,
+        "h": 94.5
       },
       {
-        "x": 600,
-        "y": 80,
-        "w": 22,
-        "h": 100
+        "x": 591,
+        "y": 338.7,
+        "w": 20,
+        "h": 91.7
       },
       {
-        "x": 600,
-        "y": 340,
-        "w": 22,
+        "x": 621.8,
+        "y": 152.2,
+        "w": 81.7,
+        "h": 20
+      },
+      {
+        "x": 104,
+        "y": 271,
+        "w": 144,
+        "h": 20
+      },
+      {
+        "x": 697,
+        "y": 469,
+        "w": 20,
         "h": 80
       },
       {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
+        "x": 103,
+        "y": 130,
+        "w": 142,
+        "h": 20
       }
     ],
     "mirrors": [
       {
-        "x": 240,
-        "y": 360,
-        "angle": 161,
-        "length": 76,
+        "x": 393,
+        "y": 252,
+        "angle": 250,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 240,
-        "y": 100,
-        "angle": 350,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "angle": 169,
-        "length": 76,
+        "x": 836,
+        "y": 252,
+        "angle": 77,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 480,
-        "y": 100,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 180,
-        "y": 500,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 96,
-    "title": "Laser in the corner",
-    "goal": "Climb from the corner, enter the portal going up, then turn the exit beam right.",
-    "hint": "Portal B leaves the beam moving up.",
-    "laser": {
-      "x": 80,
-      "y": 520,
-      "angle": 286,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 860,
-      "y": 180,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 180,
-        "y": 200,
-        "w": 22,
-        "h": 80
-      },
-      {
-        "x": 440,
-        "y": 160,
-        "w": 22,
-        "h": 220
-      },
-      {
-        "x": 760,
-        "y": 280,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 80,
-        "y": 360,
-        "angle": 341,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 280,
-        "y": 360,
-        "angle": 170,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 640,
-        "y": 180,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 280,
-        "y": 100,
-        "r": 20,
-        "link": 1,
-        "pair": "A"
-      },
-      {
-        "x": 640,
+        "x": 540,
         "y": 480,
-        "r": 20,
-        "link": 0,
-        "pair": "B"
-      }
-    ],
-    "inventory": 0,
-    "band": "Expert"
-  },
-  {
-    "id": 97,
-    "title": "Middle gap, right portal",
-    "goal": "Turn the upward shot into the right portal. The exit beam still moves right.",
-    "hint": "A mirror on the left turns the exit beam.",
-    "laser": {
-      "x": 480,
-      "y": 520,
-      "angle": 286,
-      "movable": false,
-      "aimable": true
-    },
-    "target": {
-      "x": 200,
-      "y": 80,
-      "r": 15
-    },
-    "walls": [
-      {
-        "x": 280,
-        "y": 80,
-        "w": 22,
-        "h": 160
-      },
-      {
-        "x": 280,
-        "y": 360,
-        "w": 22,
-        "h": 140
-      },
-      {
-        "x": 600,
-        "y": 160,
-        "w": 22,
-        "h": 100
-      },
-      {
-        "x": 760,
-        "y": 500,
-        "w": 80,
-        "h": 18
-      },
-      {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      }
-    ],
-    "mirrors": [
-      {
-        "x": 480,
-        "y": 340,
-        "angle": 341,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 200,
-        "y": 400,
-        "angle": 169,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      }
-    ],
-    "portals": [
-      {
-        "x": 780,
-        "y": 340,
-        "r": 20,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 80,
-        "y": 400,
-        "r": 20,
+        "x": 393,
+        "y": 131,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 612,
+        "y": 252,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 140,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 728,
+        "y": 252,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 117,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
   },
   {
-    "id": 98,
-    "title": "Two mirrors behind the laser",
-    "goal": "Bounce down, then left into the portal. Two mirrors finish the route after the exit.",
-    "hint": "The entrance is on the left, after the first mirror.",
+    "id": 85,
+    "title": "Two lenses in a row",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
     "laser": {
-      "x": 340,
-      "y": 260,
-      "angle": 106,
+      "x": 378,
+      "y": 169,
+      "angle": 72,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 840,
-      "y": 420,
-      "r": 15
+      "x": 859.8,
+      "y": 345,
+      "r": 24
     },
     "walls": [
       {
-        "x": 220,
-        "y": 80,
+        "x": 463.4,
+        "y": 126.2,
         "w": 22,
-        "h": 120
+        "h": 156
       },
       {
-        "x": 700,
-        "y": 240,
-        "w": 22,
-        "h": 100
+        "x": 648,
+        "y": 138,
+        "w": 118,
+        "h": 20
       },
       {
-        "x": 440,
-        "y": 300,
-        "w": 80,
-        "h": 18
+        "x": 48,
+        "y": 265,
+        "w": 20,
+        "h": 131
       },
       {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
+        "x": 516,
+        "y": 95,
+        "w": 88,
+        "h": 20
       },
       {
-        "x": 640,
-        "y": 250,
-        "w": 18,
-        "h": 80
+        "x": 686,
+        "y": 179,
+        "w": 132,
+        "h": 20
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
+        "x": 242,
+        "y": 386,
+        "w": 20,
+        "h": 114
       }
     ],
     "mirrors": [
       {
-        "x": 340,
-        "y": 460,
-        "angle": 161,
-        "length": 76,
+        "x": 378,
+        "y": 345,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 558,
+        "y": 345,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 145,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 695,
+        "y": 345,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 104,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 86,
+    "title": "Gather the spread beams",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 318,
+      "y": 313,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 632,
+      "y": 389.2,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 369.8,
+        "y": 263.7,
+        "w": 22,
+        "h": 129
+      },
+      {
+        "x": 448.3,
+        "y": 293.3,
+        "w": 22,
+        "h": 108
+      },
+      {
+        "x": 230,
+        "y": 335.4,
+        "w": 20,
+        "h": 104.3
+      },
+      {
+        "x": 284,
+        "y": 45,
+        "w": 20,
+        "h": 161
+      },
+      {
+        "x": 808,
+        "y": 158,
+        "w": 20,
+        "h": 140
+      },
+      {
+        "x": 704,
+        "y": 292,
+        "w": 20,
+        "h": 94
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 318,
+        "y": 477,
+        "angle": 250,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 560,
-        "y": 140,
-        "angle": 349,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 560,
-        "y": 420,
-        "angle": 268,
-        "length": 76,
+        "x": 632,
+        "y": 115,
+        "angle": 77,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
+      {
+        "x": 524,
+        "y": 477,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 394,
+        "y": 115,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 510,
+        "y": 115,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 299,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 632,
+        "y": 235,
+        "angle": 30,
+        "length": 140,
+        "kind": "convex",
+        "focal": 120,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 87,
+    "title": "Lenses past the portal",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 590,
+      "y": 143,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 632.7,
+      "y": 436,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 560.2,
+        "y": 366.4,
+        "w": 128,
+        "h": 22
+      },
+      {
+        "x": 481,
+        "y": 171,
+        "w": 20,
+        "h": 168
+      },
+      {
+        "x": 408,
+        "y": 210,
+        "w": 20,
+        "h": 104
+      },
+      {
+        "x": 431,
+        "y": 65,
+        "w": 20,
+        "h": 106
+      },
+      {
+        "x": 137,
+        "y": 275,
+        "w": 140,
+        "h": 20
+      },
+      {
+        "x": 332,
+        "y": 250,
+        "w": 20,
+        "h": 122
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 590,
+        "y": 302,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 766,
+        "y": 302,
+        "angle": 77,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 90,
+        "y": 436,
+        "angle": 264,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 766,
+        "y": 452,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 90,
+        "y": 315,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 296,
+        "y": 436,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 133,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 412,
+        "y": 436,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 117,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 88,
+    "title": "Route into the concave lens",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 513,
+      "y": 315,
+      "angle": 162,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 690.1,
+      "y": 191,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 417.8,
+        "y": 377,
+        "w": 78.4,
+        "h": 20
+      },
+      {
+        "x": 216.8,
+        "y": 113,
+        "w": 143.5,
+        "h": 20
+      },
+      {
+        "x": 206,
+        "y": 244,
+        "w": 150,
+        "h": 20
+      },
+      {
+        "x": 358,
+        "y": 466,
+        "w": 107,
+        "h": 20
+      },
+      {
+        "x": 578,
+        "y": 291,
+        "w": 139,
+        "h": 20
+      },
+      {
+        "x": 465,
+        "y": 416,
+        "w": 121,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 181,
+        "y": 370,
+        "angle": 250,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 161,
+        "y": 201,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 375,
+        "y": 315,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 293,
+        "y": 380,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 391,
+        "y": 205,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 157,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 510,
+        "y": 191,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 109,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 89,
+    "title": "Place mirrors for two lenses",
+    "goal": "Portal A is behind the laser. A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
+    "laser": {
+      "x": 249,
+      "y": 334,
+      "angle": 270,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 233.1,
+      "y": 217,
+      "r": 24
+    },
+    "walls": [
+      {
+        "x": 185.3,
+        "y": 270.4,
+        "w": 113,
+        "h": 22
+      },
+      {
+        "x": 379.2,
+        "y": 550,
+        "w": 103.6,
+        "h": 20
+      },
+      {
+        "x": 511,
+        "y": 105,
+        "w": 120,
+        "h": 20
+      },
+      {
+        "x": 876,
+        "y": 305,
+        "w": 20,
+        "h": 111
+      },
       {
         "x": 100,
-        "y": 460,
-        "r": 20,
+        "y": 42,
+        "w": 20,
+        "h": 160
+      },
+      {
+        "x": 539,
+        "y": 162,
+        "w": 160,
+        "h": 20
+      }
+    ],
+    "mirrors": [],
+    "portals": [
+      {
+        "x": 249,
+        "y": 488,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 840,
-        "y": 140,
-        "r": 20,
+        "x": 357,
+        "y": 381,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
-    "inventory": 0,
-    "band": "Expert"
+    "inventory": 3,
+    "lenses": [
+      {
+        "x": 505,
+        "y": 327,
+        "angle": 20,
+        "length": 100,
+        "kind": "concave",
+        "focal": 243,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 391,
+        "y": 217,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 118,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "trayLength": 104,
+    "band": "Concave lenses"
   },
   {
-    "id": 99,
-    "title": "Final shelf route",
-    "goal": "Work down the right side, through the portal, and back across to the target.",
-    "hint": "The exit beam keeps moving left.",
+    "id": 90,
+    "title": "Portal behind, lenses ahead",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
     "laser": {
-      "x": 860,
-      "y": 160,
-      "angle": 196,
+      "x": 664,
+      "y": 285,
+      "angle": 162,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 220,
-      "y": 80,
-      "r": 15
+      "x": 566.4,
+      "y": 368,
+      "r": 28
     },
     "walls": [
       {
-        "x": 300,
-        "y": 180,
-        "w": 22,
-        "h": 140
+        "x": 142.8,
+        "y": 428,
+        "w": 120.4,
+        "h": 20
       },
       {
-        "x": 560,
-        "y": 80,
-        "w": 22,
-        "h": 160
+        "x": 795,
+        "y": 323,
+        "w": 20,
+        "h": 163
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
+        "x": 440,
+        "y": 486,
+        "w": 92,
+        "h": 20
       },
       {
-        "x": 500,
-        "y": 500,
-        "w": 70,
-        "h": 18
+        "x": 879,
+        "y": 388,
+        "w": 20,
+        "h": 137
       },
       {
-        "x": 779.4,
-        "y": 242.2,
-        "w": 44,
-        "h": 16
+        "x": 397,
+        "y": 47,
+        "w": 20,
+        "h": 116
+      },
+      {
+        "x": 242,
+        "y": 193,
+        "w": 20,
+        "h": 115
       }
     ],
     "mirrors": [
       {
-        "x": 680,
-        "y": 160,
-        "angle": 341,
-        "length": 76,
+        "x": 535,
+        "y": 275,
+        "angle": 250,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 680,
-        "y": 420,
-        "angle": 170,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 220,
-        "y": 340,
-        "angle": 259,
-        "length": 76,
+        "x": 107,
+        "y": 378,
+        "angle": 347,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 400,
-        "y": 420,
-        "r": 20,
+        "x": 525,
+        "y": 142,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 860,
-        "y": 340,
-        "r": 20,
+        "x": 117,
+        "y": 503,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 289,
+        "y": 382,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 146,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 400,
+        "y": 368,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 101,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
   },
   {
-    "id": 100,
-    "title": "Last portal behind",
-    "goal": "Portal A is behind the laser. After the exit, three turns bring the beam to the target.",
-    "hint": "Aim up into the portal. The exit beam is still moving up.",
+    "id": 91,
+    "title": "Through both lenses",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
     "laser": {
-      "x": 500,
-      "y": 300,
+      "x": 792,
+      "y": 488,
       "angle": 252,
       "movable": false,
       "aimable": true
     },
     "target": {
-      "x": 860,
-      "y": 500,
-      "r": 15
+      "x": 310,
+      "y": 62.8,
+      "r": 28
     },
     "walls": [
       {
-        "x": 280,
-        "y": 240,
+        "x": 564.1,
+        "y": 230.2,
         "w": 22,
-        "h": 160
+        "h": 133
       },
       {
-        "x": 640,
-        "y": 120,
+        "x": 443.6,
+        "y": 123.9,
         "w": 22,
-        "h": 200
+        "h": 133
       },
       {
-        "x": 640,
-        "y": 400,
-        "w": 22,
-        "h": 80
+        "x": 847,
+        "y": 335,
+        "w": 20,
+        "h": 126
       },
       {
-        "x": 120,
-        "y": 70,
-        "w": 70,
-        "h": 18
+        "x": 742,
+        "y": 347.8,
+        "w": 20,
+        "h": 115.5
       },
       {
-        "x": 430,
-        "y": 60,
-        "w": 18,
-        "h": 70
+        "x": 382,
+        "y": 422.1,
+        "w": 20,
+        "h": 93.8
       },
       {
-        "x": 180,
-        "y": 430,
-        "w": 90,
-        "h": 18
-      },
-      {
-        "x": 820,
-        "y": 160,
-        "w": 18,
-        "h": 70
-      },
-      {
-        "x": 561,
-        "y": 304,
-        "w": 22,
-        "h": 72
+        "x": 197,
+        "y": 271,
+        "w": 20,
+        "h": 123
       }
     ],
     "mirrors": [
       {
-        "x": 140,
-        "y": 160,
-        "angle": 349,
-        "length": 76,
+        "x": 802,
+        "y": 298,
+        "angle": 70,
+        "length": 104,
         "movable": true,
         "rotatable": true
       },
       {
-        "x": 420,
-        "y": 160,
-        "angle": 88,
-        "length": 76,
-        "movable": true,
-        "rotatable": true
-      },
-      {
-        "x": 420,
-        "y": 500,
-        "angle": 277,
-        "length": 76,
+        "x": 652,
+        "y": 318,
+        "angle": 257,
+        "length": 104,
         "movable": true,
         "rotatable": true
       }
     ],
     "portals": [
       {
-        "x": 500,
-        "y": 80,
-        "r": 20,
+        "x": 662,
+        "y": 162,
+        "r": 30,
         "link": 1,
         "pair": "A"
       },
       {
-        "x": 140,
-        "y": 420,
-        "r": 20,
+        "x": 310,
+        "y": 536,
+        "r": 30,
         "link": 0,
         "pair": "B"
       }
     ],
     "inventory": 0,
-    "band": "Expert"
+    "lenses": [
+      {
+        "x": 324,
+        "y": 402,
+        "angle": 20,
+        "length": 100,
+        "kind": "concave",
+        "focal": 140,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 310,
+        "y": 283,
+        "angle": 30,
+        "length": 140,
+        "kind": "convex",
+        "focal": 119,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 92,
+    "title": "Lenses on the far side",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 477,
+      "y": 409,
+      "angle": 162,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 868,
+      "y": 214.9,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 563.8,
+        "y": 303,
+        "w": 22,
+        "h": 115
+      },
+      {
+        "x": 700.6,
+        "y": 241,
+        "w": 22,
+        "h": 103
+      },
+      {
+        "x": 347.8,
+        "y": 344,
+        "w": 106.4,
+        "h": 20
+      },
+      {
+        "x": 594,
+        "y": 291.1,
+        "w": 20,
+        "h": 149.8
+      },
+      {
+        "x": 753,
+        "y": 270,
+        "w": 20,
+        "h": 131
+      },
+      {
+        "x": 189,
+        "y": 58,
+        "w": 20,
+        "h": 149
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 545,
+        "y": 249,
+        "angle": 340,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 525,
+        "y": 483,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 878,
+        "y": 463,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 299,
+        "y": 409,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 652,
+        "y": 259,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 751,
+        "y": 473,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 290,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 868,
+        "y": 361,
+        "angle": 30,
+        "length": 140,
+        "kind": "convex",
+        "focal": 114,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 93,
+    "title": "Past the walls and through",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 354,
+      "y": 124,
+      "angle": 198,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 689,
+      "y": 182.7,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 410,
+        "y": 65.2,
+        "w": 22,
+        "h": 141
+      },
+      {
+        "x": 493.8,
+        "y": 83.4,
+        "w": 22,
+        "h": 134
+      },
+      {
+        "x": 165,
+        "y": 388,
+        "w": 160,
+        "h": 20
+      },
+      {
+        "x": 829,
+        "y": 168,
+        "w": 20,
+        "h": 131
+      },
+      {
+        "x": 143,
+        "y": 243,
+        "w": 20,
+        "h": 134
+      },
+      {
+        "x": 434,
+        "y": 450,
+        "w": 154,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 241,
+        "y": 114,
+        "angle": 340,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 221,
+        "y": 305,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 699,
+        "y": 285,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 451,
+        "y": 295,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 123,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 577,
+        "y": 295,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 118,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 94,
+    "title": "Mirror maze to the lenses",
+    "goal": "Portal A is behind the laser. A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
+    "laser": {
+      "x": 694,
+      "y": 369,
+      "angle": 90,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 708,
+      "y": 167,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 229,
+        "y": 201.4,
+        "w": 20,
+        "h": 90.3
+      },
+      {
+        "x": 512,
+        "y": 358.7,
+        "w": 20,
+        "h": 82.6
+      },
+      {
+        "x": 338.8,
+        "y": 72,
+        "w": 83.3,
+        "h": 20
+      },
+      {
+        "x": 172,
+        "y": 69,
+        "w": 20,
+        "h": 150
+      },
+      {
+        "x": 84,
+        "y": 70,
+        "w": 20,
+        "h": 161
+      },
+      {
+        "x": 54,
+        "y": 181,
+        "w": 20,
+        "h": 139
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 461,
+        "y": 316,
+        "angle": 70,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 296,
+        "y": 336,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 316,
+        "y": 157,
+        "angle": 354,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 694,
+        "y": 249,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 451,
+        "y": 459,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 440,
+        "y": 167,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 164,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 567,
+        "y": 167,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 95,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 95,
+    "title": "Back through the portal",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 868,
+      "y": 145,
+      "angle": 108,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 739,
+      "y": 164.1,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 805.4,
+        "y": 104.1,
+        "w": 22,
+        "h": 97
+      },
+      {
+        "x": 467.6,
+        "y": 365,
+        "w": 123.9,
+        "h": 20
+      },
+      {
+        "x": 431,
+        "y": 83,
+        "w": 20,
+        "h": 81
+      },
+      {
+        "x": 182,
+        "y": 372,
+        "w": 152,
+        "h": 20
+      },
+      {
+        "x": 197,
+        "y": 438,
+        "w": 20,
+        "h": 86
+      },
+      {
+        "x": 205,
+        "y": 224,
+        "w": 90,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 607,
+        "y": 294,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 431,
+        "y": 314,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 451,
+        "y": 432,
+        "angle": 264,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 729,
+        "y": 452,
+        "angle": 181,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 868,
+        "y": 305,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 597,
+        "y": 174,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 618,
+        "y": 442,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 250,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 739,
+        "y": 323,
+        "angle": 30,
+        "length": 140,
+        "kind": "convex",
+        "focal": 120,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 96,
+    "title": "Lenses between the walls",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 321,
+      "y": 128,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 183.7,
+      "y": 438,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 167.9,
+        "y": 334,
+        "w": 114,
+        "h": 22
+      },
+      {
+        "x": 268,
+        "y": 150.5,
+        "w": 20,
+        "h": 105
+      },
+      {
+        "x": 518.9,
+        "y": 505,
+        "w": 102.2,
+        "h": 20
+      },
+      {
+        "x": 68,
+        "y": 206,
+        "w": 20,
+        "h": 157
+      },
+      {
+        "x": 122,
+        "y": 113,
+        "w": 20,
+        "h": 104
+      },
+      {
+        "x": 102,
+        "y": 403,
+        "w": 20,
+        "h": 82
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 809,
+        "y": 287,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 648,
+        "y": 307,
+        "angle": 347,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 668,
+        "y": 428,
+        "angle": 174,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 321,
+        "y": 304,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 799,
+        "y": 161,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 497,
+        "y": 452,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 144,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 363,
+        "y": 438,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 109,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 97,
+    "title": "Long way through both lenses",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 121,
+      "y": 400,
+      "angle": 288,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 777,
+      "y": 403,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 241.2,
+        "y": 323.1,
+        "w": 22,
+        "h": 155
+      },
+      {
+        "x": 159,
+        "y": 274.2,
+        "w": 20,
+        "h": 103.6
+      },
+      {
+        "x": 346.7,
+        "y": 459,
+        "w": 110.6,
+        "h": 20
+      },
+      {
+        "x": 663,
+        "y": 112,
+        "w": 124,
+        "h": 20
+      },
+      {
+        "x": 860,
+        "y": 362,
+        "w": 20,
+        "h": 161
+      },
+      {
+        "x": 615,
+        "y": 77,
+        "w": 87,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 131,
+        "y": 227,
+        "angle": 340,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 313,
+        "y": 247,
+        "angle": 77,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 333,
+        "y": 393,
+        "angle": 264,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 481,
+        "y": 403,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 161,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 602,
+        "y": 403,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 108,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 98,
+    "title": "Place the lens route",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 109,
+      "y": 322,
+      "angle": 252,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 360.3,
+      "y": 440,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 148.3,
+        "y": 282.6,
+        "w": 22,
+        "h": 126
+      },
+      {
+        "x": 211.1,
+        "y": 299.6,
+        "w": 22,
+        "h": 151
+      },
+      {
+        "x": 711,
+        "y": 203.5,
+        "w": 20,
+        "h": 91
+      },
+      {
+        "x": 540.8,
+        "y": 89,
+        "w": 92.4,
+        "h": 20
+      },
+      {
+        "x": 144,
+        "y": 91,
+        "w": 93.1,
+        "h": 20
+      },
+      {
+        "x": 744,
+        "y": 304,
+        "w": 126,
+        "h": 20
+      }
+    ],
+    "mirrors": [],
+    "portals": [
+      {
+        "x": 283,
+        "y": 170,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 521,
+        "y": 169,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 3,
+    "lenses": [
+      {
+        "x": 653,
+        "y": 314,
+        "angle": 20,
+        "length": 100,
+        "kind": "concave",
+        "focal": 272,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 532,
+        "y": 440,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 129,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "trayLength": 104,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 99,
+    "title": "Concave lens challenge",
+    "goal": "Portal A is behind the laser. A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Portal A is behind the laser. Turn around, then line up the lens so all three beams meet at the target.",
+    "laser": {
+      "x": 349,
+      "y": 334,
+      "angle": 270,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 127.3,
+      "y": 172,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 417,
+        "y": 352.6,
+        "w": 20,
+        "h": 86.8
+      },
+      {
+        "x": 165.2,
+        "y": 79,
+        "w": 104.4,
+        "h": 20
+      },
+      {
+        "x": 599.9,
+        "y": 408,
+        "w": 125.3,
+        "h": 20
+      },
+      {
+        "x": 502,
+        "y": 333,
+        "w": 20,
+        "h": 104
+      },
+      {
+        "x": 73,
+        "y": 461,
+        "w": 114,
+        "h": 20
+      },
+      {
+        "x": 535,
+        "y": 424,
+        "w": 20,
+        "h": 127
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 762,
+        "y": 342,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 563,
+        "y": 362,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 583,
+        "y": 162,
+        "angle": 84,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 349,
+        "y": 484,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 752,
+        "y": 202,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 427,
+        "y": 186,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 132,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 302,
+        "y": 172,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 104,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
+  },
+  {
+    "id": 100,
+    "title": "Final lens maze",
+    "goal": "A concave lens spreads the beams apart. Use the convex lens to gather them, and get every beam to the target.",
+    "hint": "Keep the lenses square to the beams. The concave lens spreads them, and the convex lens brings them back together.",
+    "laser": {
+      "x": 518,
+      "y": 81,
+      "angle": 72,
+      "movable": false,
+      "aimable": true
+    },
+    "target": {
+      "x": 94.5,
+      "y": 288,
+      "r": 28
+    },
+    "walls": [
+      {
+        "x": 422.3,
+        "y": 67.4,
+        "w": 22,
+        "h": 110
+      },
+      {
+        "x": 129,
+        "y": 427,
+        "w": 142,
+        "h": 20
+      },
+      {
+        "x": 129,
+        "y": 111,
+        "w": 146,
+        "h": 20
+      },
+      {
+        "x": 728,
+        "y": 112,
+        "w": 149,
+        "h": 20
+      },
+      {
+        "x": 124,
+        "y": 375,
+        "w": 81,
+        "h": 20
+      },
+      {
+        "x": 88,
+        "y": 521,
+        "w": 150,
+        "h": 20
+      }
+    ],
+    "mirrors": [
+      {
+        "x": 826,
+        "y": 466,
+        "angle": 160,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 611,
+        "y": 486,
+        "angle": 257,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      },
+      {
+        "x": 631,
+        "y": 278,
+        "angle": 84,
+        "length": 104,
+        "movable": true,
+        "rotatable": true
+      }
+    ],
+    "portals": [
+      {
+        "x": 518,
+        "y": 211,
+        "r": 30,
+        "link": 1,
+        "pair": "A"
+      },
+      {
+        "x": 816,
+        "y": 365,
+        "r": 30,
+        "link": 0,
+        "pair": "B"
+      }
+    ],
+    "inventory": 0,
+    "lenses": [
+      {
+        "x": 405,
+        "y": 288,
+        "angle": 110,
+        "length": 100,
+        "kind": "concave",
+        "focal": 127,
+        "movable": false,
+        "rotatable": true
+      },
+      {
+        "x": 281,
+        "y": 288,
+        "angle": 120,
+        "length": 140,
+        "kind": "convex",
+        "focal": 107,
+        "movable": false,
+        "rotatable": true
+      }
+    ],
+    "beams": 3,
+    "beamSpacing": 15,
+    "band": "Concave lenses"
   }
 ];

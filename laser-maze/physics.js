@@ -96,17 +96,47 @@
     return best;
   }
 
-  function traceBeam(level, state) {
+  function refract(dx, dy, lens, x, y) {
+    const line = directionFromAngle(lens.angle);
+    let ax = -line.y;
+    let ay = line.x;
+    if (dx * ax + dy * ay < 0) {
+      ax = -ax;
+      ay = -ay;
+    }
+    const along = dx * ax + dy * ay;
+    if (along < 0.15) return { x: dx, y: dy };
+    const across = dx * line.x + dy * line.y;
+    const offset = (x - lens.x) * line.x + (y - lens.y) * line.y;
+    const power = (lens.kind === "concave" ? -1 : 1) / lens.focal;
+    const slope = across / along - offset * power;
+    return normalize(ax + line.x * slope, ay + line.y * slope);
+  }
+
+  function beamOffsets(level) {
+    const count = level.beams || 1;
+    if (count <= 1) return [0];
+    const spacing = level.beamSpacing || 18;
+    const offsets = [];
+    for (let i = 0; i < count; i += 1) offsets.push((i - (count - 1) / 2) * spacing);
+    return offsets;
+  }
+
+  function traceRay(level, state, offset, used) {
     const laser = state.laser;
     const mirrors = state.mirrors || [];
+    const lenses = state.lenses || level.lenses || [];
     const start = directionFromAngle(laser.angle);
-    let ox = laser.x + start.x * 22;
-    let oy = laser.y + start.y * 22;
+    const sx = laser.x - start.y * offset;
+    const sy = laser.y + start.x * offset;
+    let ox = sx + start.x * 22;
+    let oy = sy + start.y * 22;
     let dx = start.x;
     let dy = start.y;
-    const points = [{ x: laser.x, y: laser.y }];
+    const points = [{ x: sx, y: sy }];
     let hitTarget = false;
     let ignorePortal = -1;
+    const keepOffset = (level.beams || 1) > 1;
 
     for (let step = 0; step < MAX_BOUNCES; step += 1) {
       let best = null;
@@ -123,6 +153,14 @@
         const segment = mirrorSegment(mirror);
         best = consider(best, raySegment(ox, oy, dx, dy, segment.x1, segment.y1, segment.x2, segment.y2), {
           type: "mirror",
+          index,
+        });
+      });
+
+      lenses.forEach((lens, index) => {
+        const segment = mirrorSegment(lens);
+        best = consider(best, raySegment(ox, oy, dx, dy, segment.x1, segment.y1, segment.x2, segment.y2), {
+          type: "lens",
           index,
         });
       });
@@ -145,6 +183,7 @@
       if (best.type === "wall" || best.type === "bounds") break;
 
       if (best.type === "mirror") {
+        used.mirrors.add(best.index);
         const bounced = reflect(dx, dy, mirrors[best.index].angle);
         dx = bounced.x;
         dy = bounced.y;
@@ -154,18 +193,74 @@
         continue;
       }
 
+      if (best.type === "lens") {
+        used.lenses.add(best.index);
+        const bent = refract(dx, dy, lenses[best.index], best.x, best.y);
+        dx = bent.x;
+        dy = bent.y;
+        ox = best.x + dx * EPS;
+        oy = best.y + dy * EPS;
+        ignorePortal = -1;
+        continue;
+      }
+
       if (best.type === "portal") {
         const portal = level.portals[best.index];
         const exit = level.portals[portal.link];
-        ox = exit.x + dx * (exit.r + 3);
-        oy = exit.y + dy * (exit.r + 3);
-        points.push({ x: exit.x, y: exit.y, portal: true });
+        used.portals.add(Math.min(best.index, portal.link));
+        let ex = exit.x;
+        let ey = exit.y;
+        if (keepOffset) {
+          const px = -dy;
+          const py = dx;
+          const lateral = (ox - portal.x) * px + (oy - portal.y) * py;
+          ex += px * lateral;
+          ey += py * lateral;
+        }
+        ox = ex + dx * (exit.r + 3);
+        oy = ey + dy * (exit.r + 3);
+        points.push({ x: ex, y: ey, portal: true });
         ignorePortal = portal.link;
         continue;
       }
     }
 
     return { points, hitTarget };
+  }
+
+  function traceBeam(level, state) {
+    const used = { mirrors: new Set(), portals: new Set(), lenses: new Set() };
+    const rays = beamOffsets(level).map((offset) => traceRay(level, state, offset, used));
+    const mirrors = state.mirrors || [];
+    const lenses = state.lenses || level.lenses || [];
+    const portals = level.portals || [];
+    const placedFromTray = mirrors.filter((mirror) => mirror.fromTray).length;
+    const trayLeft = Number.isFinite(state.inventoryLeft)
+      ? state.inventoryLeft
+      : Math.max(0, (level.inventory || 0) - placedFromTray);
+    const pieces = {
+      mirrors: { used: used.mirrors.size, total: mirrors.length + trayLeft },
+      portals: { used: used.portals.size, total: Math.floor(portals.length / 2) },
+      lenses: { used: used.lenses.size, total: lenses.length },
+    };
+    const beamsHit = rays.filter((ray) => ray.hitTarget).length;
+    const hitTarget = beamsHit === rays.length;
+    const allUsed = Object.keys(pieces).every((key) => pieces[key].used >= pieces[key].total);
+    const center = rays[Math.floor(rays.length / 2)];
+    return {
+      points: center.points,
+      beams: rays.map((ray) => ray.points),
+      beamsHit,
+      hitTarget,
+      pieces,
+      allUsed,
+      solved: hitTarget && allUsed,
+      used: {
+        mirrors: Array.from(used.mirrors),
+        portals: Array.from(used.portals),
+        lenses: Array.from(used.lenses),
+      },
+    };
   }
 
   function mirrorAngleFor(inX, inY, outX, outY) {
@@ -187,6 +282,7 @@
     traceBeam,
     mirrorAngleFor,
     reflect,
+    refract,
   };
 
   root.LaserPhysics = api;
