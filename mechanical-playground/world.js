@@ -4,6 +4,8 @@ const worldView = document.getElementById("worldView");
 const operateView = document.getElementById("operateView");
 const pulleyView = document.getElementById("pulleyView");
 const worldHint = document.getElementById("worldHint");
+const worldSelectName = document.getElementById("worldSelectName");
+const worldSelectHow = document.getElementById("worldSelectHow");
 const operateBtn = document.getElementById("operateBtn");
 const leaveBtn = document.getElementById("leaveBtn");
 const pulleyLeaveBtn = document.getElementById("pulleyLeaveBtn");
@@ -126,18 +128,32 @@ function updateWorld(dt) {
         : "Operate";
   if (station === "lever") {
     worldHint.textContent = "You are at the lever bench. Press Operate lever, or press E.";
+    worldSelectName.textContent = "Lever bench selected";
+    worldSelectHow.textContent = "Press E, tap Operate, or tap the bench";
   } else if (station === "pulley" && pulleyLocked) {
     worldHint.textContent = "The pulley frame opens after the lever jobs. Finish class 1, class 2, and class 3 first.";
+    worldSelectName.textContent = "Pulley frame locked";
+    worldSelectHow.textContent = "Finish the class 1, class 2, and class 3 lever jobs first";
   } else if (station === "pulley") {
     worldHint.textContent = "You are at the pulley frame. Press Operate pulleys, or press E.";
+    worldSelectName.textContent = "Pulley frame selected";
+    worldSelectHow.textContent = "Press E, tap Operate, or tap the frame";
   } else if (station === "door") {
     worldHint.textContent = "The door is open. Press Open the door, or press E.";
+    worldSelectName.textContent = "Door selected";
+    worldSelectHow.textContent = "Press E, tap Open the door, or tap the door";
   } else if (window.workshopGame && window.workshopGame.allDone()) {
     worldHint.textContent = "Every job is finished. Walk to the open door.";
+    worldSelectName.textContent = "Walking";
+    worldSelectHow.textContent = "Arrow keys, WASD, the walk pad, or tap the floor";
   } else if (window.workshopGame && window.workshopGame.leversDone()) {
     worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the pulley frame for the current job.";
+    worldSelectName.textContent = "Walking";
+    worldSelectHow.textContent = "Arrow keys, WASD, the walk pad, or tap the floor";
   } else {
     worldHint.textContent = "Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench for the current job.";
+    worldSelectName.textContent = "Walking";
+    worldSelectHow.textContent = "Arrow keys, WASD, the walk pad, or tap the floor";
   }
 }
 

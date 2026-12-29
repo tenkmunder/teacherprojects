@@ -45,6 +45,8 @@ const pulleyLoadHelp = document.getElementById("pulleyLoadHelp");
 const pulleyHint = document.getElementById("pulleyHint");
 const pullBtn = document.getElementById("pullBtn");
 const pulleyResetBtn = document.getElementById("pulleyResetBtn");
+const pulleySelectName = document.getElementById("pulleySelectName");
+const pulleySelectHow = document.getElementById("pulleySelectHow");
 
 const FREE_SETUP = {
   loadN: 50,
@@ -63,6 +65,7 @@ const pulleyState = {
   path: [],
   rope: 0,
   tool: "fixed",
+  focus: "fixed",
   message: "",
   lift: 0,
   anim: null,
@@ -389,6 +392,8 @@ function drawPulleyScene() {
     drawPulleyWheel(pulleyState.drag.x, pulleyState.drag.y, WHEEL, pulleyState.drag.kind);
   }
 
+  drawPulleySelection();
+
   const info = rig();
   label(
     info.valid
@@ -400,6 +405,70 @@ function drawPulleyScene() {
     16,
     "left"
   );
+}
+
+function drawPulleySelection() {
+  const focus = pulleyState.focus;
+  let point = null;
+  if (focus === "fixed" || focus === "movable" || focus === "rope") {
+    const tool = TOOLS.find((item) => item.id === focus);
+    if (tool) point = tool;
+  } else if (hookById(focus)) {
+    point = hookPoint(hookById(focus));
+  } else if (focus === "beam" || focus === "load" || focus === "hand") {
+    point = nodePoint(focus);
+  }
+  if (!point) return;
+  pulleyCtx.save();
+  pulleyCtx.strokeStyle = "#1f6feb";
+  pulleyCtx.lineWidth = 3;
+  pulleyCtx.lineCap = "round";
+  const size = 30;
+  const arm = 10;
+  const x = point.x;
+  const y = point.y;
+  pulleyCtx.beginPath();
+  pulleyCtx.moveTo(x - size, y - size + arm);
+  pulleyCtx.lineTo(x - size, y - size);
+  pulleyCtx.lineTo(x - size + arm, y - size);
+  pulleyCtx.moveTo(x + size - arm, y - size);
+  pulleyCtx.lineTo(x + size, y - size);
+  pulleyCtx.lineTo(x + size, y - size + arm);
+  pulleyCtx.moveTo(x + size, y + size - arm);
+  pulleyCtx.lineTo(x + size, y + size);
+  pulleyCtx.lineTo(x + size - arm, y + size);
+  pulleyCtx.moveTo(x - size + arm, y + size);
+  pulleyCtx.lineTo(x - size, y + size);
+  pulleyCtx.lineTo(x - size, y + size - arm);
+  pulleyCtx.stroke();
+  pulleyCtx.restore();
+}
+
+function pulleyOverlayCopy() {
+  const focus = pulleyState.focus;
+  if (focus === "fixed") return ["Fixed pulley selected", "Click or drag onto a top mount"];
+  if (focus === "movable") return ["Movable pulley selected", "Click or drag onto a bottom mount"];
+  if (focus === "rope") {
+    const info = rig();
+    if (info.valid) return ["Rope threaded", "Set the rope length, then pull"];
+    return ["Rope selected", "Click tie, pulleys, then your hand"];
+  }
+  if (hookById(focus)) {
+    const hook = hookById(focus);
+    if (pulleyState.tool === "rope") return [`${hook.name} selected`, "Click to run the rope over this pulley"];
+    if (pulleyState.mounted[focus]) return [`${hook.name} selected`, "Click the mounted pulley to take it off"];
+    return [`${hook.name} selected`, hook.kind === "fixed" ? "Click to mount a fixed pulley here" : "Click to mount a movable pulley here"];
+  }
+  if (focus === "beam") return ["Beam tie selected", "Click to start the rope here"];
+  if (focus === "load") return ["Load tie selected", "Click to start the rope here"];
+  if (focus === "hand") return ["Your hand selected", "Click to finish the rope here"];
+  return ["Pulley station", "Pick a part in the tray, or click a mount on the picture"];
+}
+
+function updatePulleyOverlay() {
+  const copy = pulleyOverlayCopy();
+  pulleySelectName.textContent = copy[0];
+  pulleySelectHow.textContent = copy[1];
 }
 
 function pulleyNoticeText(info) {
@@ -471,6 +540,7 @@ function updatePulleyPanel() {
       ? "Click a tie, then your pulleys in order, then your hand."
       : `Click a ${pulleyState.tool === "fixed" ? "top" : "bottom"} mount to place a ${pulleyState.tool} pulley.`
   );
+  updatePulleyOverlay();
 }
 
 function makeButton(text, onClick, active, disabled) {
@@ -567,10 +637,12 @@ function changed(message = "") {
 
 function chooseTool(id) {
   pulleyState.tool = id;
+  pulleyState.focus = id;
   changed();
 }
 
 function toggleMount(hook, kind) {
+  pulleyState.focus = hook.id;
   if (pulleyState.mounted[hook.id]) {
     delete pulleyState.mounted[hook.id];
     const at = pulleyState.path.indexOf(hook.id);
@@ -596,6 +668,7 @@ function toggleMount(hook, kind) {
 function addToPath(id) {
   const path = pulleyState.path;
   pulleyState.tool = "rope";
+  pulleyState.focus = id;
   if (id === "beam" || id === "load") {
     pulleyState.path = [id];
     changed();
@@ -666,6 +739,7 @@ pulleyCanvas.addEventListener("pointerdown", (event) => {
     addToPath(hit.id);
     return;
   }
+  pulleyState.focus = hit.id;
   if (pulleyState.tool === "rope") addToPath(hit.id);
   else toggleMount(hookById(hit.id), pulleyState.tool);
 });
@@ -701,7 +775,12 @@ pulleyCanvas.addEventListener("pointercancel", endPulleyDrag);
 ropeSlider.addEventListener("input", () => {
   clearPulleyResult();
   stopPulleyAnimation();
+  pulleyState.focus = "rope";
   pulleyState.rope = Number(ropeSlider.value) / 10;
+  renderPulley();
+});
+ropeSlider.addEventListener("focus", () => {
+  pulleyState.focus = "rope";
   renderPulley();
 });
 
@@ -741,6 +820,7 @@ function resetRig(setup) {
   pulleyState.path = [];
   pulleyState.rope = 0;
   pulleyState.tool = "fixed";
+  pulleyState.focus = "fixed";
   pulleyState.drag = null;
   changed();
 }

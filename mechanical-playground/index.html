@@ -19,7 +19,7 @@
       <p class="station-note" id="stationNote">Finish the lever jobs, then the pulley jobs. The door opens after every job works.</p>
     </header>
 
-    <section class="world-panel" id="worldView">
+    <section class="world-panel game-viewer" id="worldView">
       <div class="job-board" id="jobBoard">
         <div>
           <p class="eyebrow" id="jobPhase">Lever jobs</p>
@@ -34,142 +34,129 @@
         </div>
         <ol class="job-list" id="jobList"></ol>
       </div>
-      <div class="stage-toolbar">
-        <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.</p>
-        <button class="push-btn operate-btn" id="operateBtn" type="button" disabled>Operate</button>
-      </div>
-      <div class="canvas-wrap">
+      <div class="canvas-wrap world-stage" id="worldStage">
         <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Workshop. Walk the student to the lever bench, the pulley frame, or the door."></canvas>
-      </div>
-      <div class="walk-pad" aria-label="Walk controls">
-        <button type="button" data-dir="up" aria-label="Walk up">Up</button>
-        <button type="button" data-dir="left" aria-label="Walk left">Left</button>
-        <button type="button" data-dir="down" aria-label="Walk down">Down</button>
-        <button type="button" data-dir="right" aria-label="Walk right">Right</button>
+        <div class="hud hud-world-top">
+          <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.</p>
+          <div class="select-chip" id="worldSelectOverlay">
+            <strong id="worldSelectName">Walking</strong>
+            <span id="worldSelectHow">Arrow keys, WASD, the walk pad, or tap the floor</span>
+          </div>
+        </div>
+        <button class="push-btn operate-btn hud hud-operate" id="operateBtn" type="button" disabled>Operate</button>
+        <div class="walk-pad hud hud-walk" aria-label="Walk controls">
+          <button type="button" data-dir="up" aria-label="Walk up">Up</button>
+          <button type="button" data-dir="left" aria-label="Walk left">Left</button>
+          <button type="button" data-dir="down" aria-label="Walk down">Down</button>
+          <button type="button" data-dir="right" aria-label="Walk right">Right</button>
+        </div>
       </div>
     </section>
 
-    <main class="layout" id="operateView" hidden>
-      <section class="stage-panel">
-        <div class="stage-toolbar">
-          <p id="stageHint">Drag the plank to move the lever. Drag the fulcrum, load, or effort handle to change the setup.</p>
-          <div class="toolbar-actions">
-            <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
-            <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
-          </div>
+    <main class="game-viewer stage-panel" id="operateView" hidden>
+      <div class="stage-toolbar">
+        <p id="stageHint">Drag the plank to move the lever. Drag the fulcrum, load, or effort handle to change the setup.</p>
+        <div class="toolbar-actions">
+          <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
+          <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
         </div>
-        <p class="job-goal operate-goal" id="leverJobGoal"></p>
-        <div class="canvas-wrap">
-          <canvas id="leverCanvas" width="960" height="460" tabindex="0" aria-label="Lever bench. Drag the lever, fulcrum, load, or effort."></canvas>
+      </div>
+      <p class="job-goal operate-goal" id="leverJobGoal"></p>
+      <div class="canvas-wrap lever-stage" id="leverStage">
+        <canvas id="leverCanvas" width="960" height="520" tabindex="0" aria-label="Lever bench. Drag the lever, fulcrum, load, or effort."></canvas>
+        <div class="select-chip hud hud-lever-select" id="leverSelectOverlay">
+          <strong id="leverSelectName">Fulcrum selected</strong>
+          <span id="leverSelectHow">Drag along the plank, or use ← →</span>
         </div>
-        <p class="legend">
-          <span><i class="swatch load"></i> Load</span>
-          <span><i class="swatch fulcrum"></i> Fulcrum</span>
-          <span><i class="swatch effort"></i> Effort</span>
-          <span><i class="swatch arm"></i> Arms</span>
-        </p>
-        <dl class="stage-math" id="stageMath" aria-live="polite"></dl>
-        <p class="job-result" id="leverJobResult" role="status"></p>
-      </section>
-
-      <aside class="controls">
-        <section class="card">
+      </div>
+      <div class="viewer-dock" id="leverDock">
+        <section class="dock-group">
           <h2>Lever class</h2>
           <p class="help" id="classHelp">Class 1 has the fulcrum between the load and the effort. Class 2 has the load in the middle. Class 3 has the effort in the middle.</p>
           <div class="choice-grid class-grid" id="classChoices" role="group" aria-label="Lever class"></div>
         </section>
-
-        <section class="card">
+        <section class="dock-group">
           <h2>Load</h2>
           <p class="help" id="leverLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, or a longer effort arm.</p>
           <div class="choice-grid" id="loadChoices" role="group" aria-label="Load weight"></div>
         </section>
-
-        <section class="card">
+        <section class="dock-group dock-positions">
           <h2>Positions</h2>
           <p class="help">Distances are measured from the left end of the 2.00 m lever.</p>
-          <label class="field">
-            Fulcrum
-            <input type="range" id="fulcrumSlider" min="10" max="190" step="5" value="60" />
-            <span class="slider-value" id="fulcrumValue">0.60 m</span>
-          </label>
-          <label class="field">
-            Load position
-            <input type="range" id="loadSlider" min="10" max="190" step="5" value="20" />
-            <span class="slider-value" id="loadPosValue">0.20 m</span>
-          </label>
-          <label class="field">
-            Effort position
-            <input type="range" id="effortSlider" min="10" max="190" step="5" value="180" />
-            <span class="slider-value" id="effortPosValue">1.80 m</span>
-          </label>
+          <div class="slider-row">
+            <label class="field">
+              Fulcrum
+              <input type="range" id="fulcrumSlider" min="10" max="190" step="5" value="60" />
+              <span class="slider-value" id="fulcrumValue">0.60 m</span>
+            </label>
+            <label class="field">
+              Load position
+              <input type="range" id="loadSlider" min="10" max="190" step="5" value="20" />
+              <span class="slider-value" id="loadPosValue">0.20 m</span>
+            </label>
+            <label class="field">
+              Effort position
+              <input type="range" id="effortSlider" min="10" max="190" step="5" value="180" />
+              <span class="slider-value" id="effortPosValue">1.80 m</span>
+            </label>
+          </div>
           <button class="push-btn" id="pushBtn" type="button">Push to lift</button>
           <p class="help" id="pushHelp">The lift uses the effort force needed to balance this setup.</p>
         </section>
-
-        <section class="card measurements" aria-live="polite">
-          <h2>Why this setup works</h2>
-          <dl id="readout"></dl>
-          <p class="equation" id="equationText"></p>
-        </section>
-
-        <section class="card">
-          <h2>What to notice</h2>
-          <p id="noticeText"></p>
-        </section>
-      </aside>
+      </div>
+      <p class="legend">
+        <span><i class="swatch load"></i> Load</span>
+        <span><i class="swatch fulcrum"></i> Fulcrum</span>
+        <span><i class="swatch effort"></i> Effort</span>
+        <span><i class="swatch arm"></i> Arms</span>
+      </p>
+      <dl class="stage-math" id="stageMath" aria-live="polite"></dl>
+      <p class="job-result" id="leverJobResult" role="status"></p>
+      <section class="math-board" aria-live="polite">
+        <h2>Why this setup works</h2>
+        <dl id="readout" class="measurements"></dl>
+        <p class="equation" id="equationText"></p>
+        <h2>What to notice</h2>
+        <p id="noticeText"></p>
+      </section>
     </main>
 
-    <main class="layout" id="pulleyView" hidden>
-      <section class="stage-panel">
-        <div class="stage-toolbar">
-          <p id="pulleyHint">Mount fixed and movable pulleys, thread the rope, and choose how much rope to use.</p>
-          <div class="toolbar-actions">
-            <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
-            <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
-          </div>
+    <main class="game-viewer stage-panel" id="pulleyView" hidden>
+      <div class="stage-toolbar">
+        <p id="pulleyHint">Mount fixed and movable pulleys, thread the rope, and choose how much rope to use.</p>
+        <div class="toolbar-actions">
+          <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
+          <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
         </div>
-        <p class="job-goal operate-goal" id="pulleyJobGoal"></p>
-        <div class="canvas-wrap">
-          <canvas id="pulleyCanvas" width="960" height="520" tabindex="0" aria-label="Pulley station. Mount pulleys on the beam or the load, then thread the rope."></canvas>
+      </div>
+      <p class="job-goal operate-goal" id="pulleyJobGoal"></p>
+      <p class="help job-limits" id="pulleyLimitText">This job tells you the load, how far it must rise, and any pulley or rope limit.</p>
+      <div class="canvas-wrap pulley-stage" id="pulleyStage">
+        <canvas id="pulleyCanvas" width="960" height="520" tabindex="0" aria-label="Pulley station. Mount pulleys on the beam or the load, then thread the rope."></canvas>
+        <div class="select-chip hud hud-pulley-select" id="pulleySelectOverlay">
+          <strong id="pulleySelectName">Fixed pulley selected</strong>
+          <span id="pulleySelectHow">Click or drag onto a top mount</span>
         </div>
-        <p class="legend">
-          <span><i class="swatch load"></i> Load</span>
-          <span><i class="swatch pulley"></i> Pulley</span>
-          <span><i class="swatch effort"></i> Effort</span>
-          <span><i class="swatch arm"></i> Rope</span>
-        </p>
-        <dl class="stage-math" id="pulleyStageMath" aria-live="polite"></dl>
-        <p class="job-result" id="pulleyJobResult" role="status"></p>
-      </section>
-
-      <aside class="controls">
-        <section class="card">
-          <h2>Job limits</h2>
-          <p class="help" id="pulleyLimitText">This job tells you the load, how far it must rise, and any pulley or rope limit.</p>
-        </section>
-
-        <section class="card">
+      </div>
+      <div class="viewer-dock" id="pulleyDock">
+        <section class="dock-group">
           <h2>Load</h2>
           <p class="help" id="pulleyLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.</p>
           <div class="choice-grid" id="pulleyLoadChoices" role="group" aria-label="Pulley load weight"></div>
         </section>
-
-        <section class="card">
+        <section class="dock-group">
           <h2>1. Mount pulleys</h2>
           <p class="help" id="pulleyParts">Pick a fixed or movable pulley, then click a mount on the picture.</p>
           <div class="choice-grid" id="pulleyTools" role="group" aria-label="Pulley tools"></div>
           <div class="mount-grid" id="mountButtons" role="group" aria-label="Pulley mounts"></div>
         </section>
-
-        <section class="card">
+        <section class="dock-group">
           <h2>2. Thread the rope</h2>
           <p class="help">Tie the rope to the beam or the load. Run it over your pulleys, alternating top and bottom, then finish at your hand.</p>
           <div class="mount-grid" id="ropeButtons" role="group" aria-label="Rope path"></div>
           <p class="rope-path" id="ropePath"></p>
         </section>
-
-        <section class="card">
+        <section class="dock-group">
           <h2>3. Choose your rope</h2>
           <p class="help">Each section of rope uses 0.50 m. Add the rope you will pull while the load rises.</p>
           <label class="field">
@@ -179,18 +166,22 @@
           </label>
           <button class="push-btn" id="pullBtn" type="button">Pull the rope</button>
         </section>
-
-        <section class="card measurements" aria-live="polite">
-          <h2>Why this setup works</h2>
-          <dl id="pulleyReadout"></dl>
-          <p class="equation" id="pulleyEquation"></p>
-        </section>
-
-        <section class="card">
-          <h2>What to notice</h2>
-          <p id="pulleyNotice"></p>
-        </section>
-      </aside>
+      </div>
+      <p class="legend">
+        <span><i class="swatch load"></i> Load</span>
+        <span><i class="swatch pulley"></i> Pulley</span>
+        <span><i class="swatch effort"></i> Effort</span>
+        <span><i class="swatch arm"></i> Rope</span>
+      </p>
+      <dl class="stage-math" id="pulleyStageMath" aria-live="polite"></dl>
+      <p class="job-result" id="pulleyJobResult" role="status"></p>
+      <section class="math-board" aria-live="polite">
+        <h2>Why this setup works</h2>
+        <dl id="pulleyReadout" class="measurements"></dl>
+        <p class="equation" id="pulleyEquation"></p>
+        <h2>What to notice</h2>
+        <p id="pulleyNotice"></p>
+      </section>
     </main>
   </div>
   <script src="app.js"></script>

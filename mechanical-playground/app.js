@@ -51,6 +51,15 @@ const loadPosValue = document.getElementById("loadPosValue");
 const effortPosValue = document.getElementById("effortPosValue");
 const pushBtn = document.getElementById("pushBtn");
 const resetBtn = document.getElementById("resetBtn");
+const leverSelectName = document.getElementById("leverSelectName");
+const leverSelectHow = document.getElementById("leverSelectHow");
+
+const LEVER_SELECT = {
+  lever: ["Lever plank selected", "Drag to slide it, or press Left / Right"],
+  fulcrum: ["Fulcrum selected", "Drag along the plank, or press Left / Right"],
+  load: ["Load selected", "Drag along the plank, or press Left / Right"],
+  effort: ["Effort handle selected", "Drag along the plank, or press Left / Right"],
+};
 
 const state = {
   ...DEFAULTS,
@@ -508,10 +517,55 @@ function drawLabels() {
   ctx.font = "700 16px Segoe UI, sans-serif";
   ctx.textAlign = "center";
   const fulc = state.handles.fulcrum;
-  if (fulc) ctx.fillText("Fulcrum", fulc.x, fulc.y + 28);
+  if (fulc) ctx.fillText("Fulcrum", fulc.x, fulc.y + 48);
   const klass = leverClass();
   if (klass) ctx.fillText(`Class ${klass} lever`, canvas.width / 2, 58);
   ctx.textAlign = "left";
+}
+
+function drawCornerMarks(x, y, size) {
+  const arm = 10;
+  ctx.beginPath();
+  ctx.moveTo(x - size, y - size + arm);
+  ctx.lineTo(x - size, y - size);
+  ctx.lineTo(x - size + arm, y - size);
+  ctx.moveTo(x + size - arm, y - size);
+  ctx.lineTo(x + size, y - size);
+  ctx.lineTo(x + size, y - size + arm);
+  ctx.moveTo(x + size, y + size - arm);
+  ctx.lineTo(x + size, y + size);
+  ctx.lineTo(x + size - arm, y + size);
+  ctx.moveTo(x - size + arm, y + size);
+  ctx.lineTo(x - size, y + size);
+  ctx.lineTo(x - size, y + size - arm);
+  ctx.stroke();
+}
+
+function drawSelection() {
+  ctx.save();
+  ctx.strokeStyle = "#1f6feb";
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  if (state.selected === "lever") {
+    const left = project(leverPoint(0, 0.1));
+    const right = project(leverPoint(LEVER_LENGTH, 0.1));
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(left.x, left.y - 22);
+    ctx.lineTo(right.x, right.y - 22);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else if (state.handles[state.selected]) {
+    const handle = state.handles[state.selected];
+    drawCornerMarks(handle.x, handle.y, 28);
+  }
+  ctx.restore();
+}
+
+function updateLeverOverlay() {
+  const copy = LEVER_SELECT[state.selected] || LEVER_SELECT.fulcrum;
+  leverSelectName.textContent = copy[0];
+  leverSelectHow.textContent = copy[1];
 }
 
 function draw() {
@@ -530,6 +584,7 @@ function draw() {
   drawEffort();
   drawTravel();
   drawLabels();
+  drawSelection();
 
   ctx.fillStyle = "#5b6b7c";
   ctx.font = "600 14px Segoe UI, sans-serif";
@@ -609,6 +664,7 @@ function updatePanel() {
     state.selected === "lever"
       ? "Drag the plank to place the lever on the bench. The arms stay the same."
       : "Drag the plank to move the lever. Drag the fulcrum, load, or effort handle to change the setup.";
+  updateLeverOverlay();
 }
 
 function render() {
@@ -735,6 +791,18 @@ function onPointerUp(event) {
   render();
   buildClassChoices();
 }
+
+function selectFromSlider(name) {
+  state.selected = name;
+  render();
+}
+
+fulcrumSlider.addEventListener("pointerdown", () => selectFromSlider("fulcrum"));
+loadSlider.addEventListener("pointerdown", () => selectFromSlider("load"));
+effortSlider.addEventListener("pointerdown", () => selectFromSlider("effort"));
+fulcrumSlider.addEventListener("focus", () => selectFromSlider("fulcrum"));
+loadSlider.addEventListener("focus", () => selectFromSlider("load"));
+effortSlider.addEventListener("focus", () => selectFromSlider("effort"));
 
 fulcrumSlider.addEventListener("input", () => {
   stopAnimation();
