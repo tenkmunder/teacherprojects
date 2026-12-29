@@ -23,7 +23,7 @@
     </header>
 
     <main class="layout">
-      <section class="stage-panel">
+      <section class="stage-panel game-viewer">
         <div class="stage-toolbar">
           <div>
             <p class="level-kicker" id="levelBand">Aim</p>
@@ -32,9 +32,56 @@
           </div>
           <button class="ghost-btn" id="resetBtn" type="button">Reset level</button>
         </div>
-        <div class="canvas-wrap">
+
+        <div class="canvas-wrap" id="canvasWrap">
           <canvas id="mazeCanvas" width="960" height="600" tabindex="0" aria-label="Laser maze board. Aim the laser and move mirrors so the beam hits the target."></canvas>
+          <div class="board-overlays" id="boardOverlays">
+            <div class="select-halo" id="selectHalo" hidden></div>
+            <div class="select-chip" id="selectChip" hidden>
+              <strong id="selectChipTitle">Laser</strong>
+              <span id="selectChipText">Drag the gold handle to aim.</span>
+            </div>
+            <div class="place-chip" id="placeChip" hidden>Tap an empty spot to place the mirror.</div>
+          </div>
         </div>
+        <p class="overlay-dock" id="overlayDock" hidden></p>
+
+        <div class="viewer-controls" id="viewerControls">
+          <section class="control-block" id="laserControls">
+            <div class="control-head">
+              <h2>Laser</h2>
+              <p class="help" id="laserHelp">Drag the gold handle to aim.</p>
+            </div>
+            <label class="field field-inline" id="aimField">
+              Aim
+              <input type="range" id="aimSlider" min="0" max="359" step="1" value="0" />
+              <span class="slider-value" id="aimValue">0°</span>
+            </label>
+            <div class="nudge-row">
+              <button class="ghost-btn" id="aimLeftBtn" type="button">Aim left</button>
+              <button class="ghost-btn" id="aimRightBtn" type="button">Aim right</button>
+            </div>
+          </section>
+
+          <section class="control-block" id="pieceControls">
+            <div class="control-head">
+              <h2 id="pieceHeading">Mirrors</h2>
+              <p class="help" id="mirrorHelp">Select a mirror to rotate it.</p>
+            </div>
+            <label class="field field-inline">
+              <span id="rotateLabel">Rotate selected mirror</span>
+              <input type="range" id="rotateSlider" min="0" max="179" step="1" value="0" />
+              <span class="slider-value" id="rotateValue">0°</span>
+            </label>
+            <div class="nudge-row">
+              <button class="ghost-btn" id="rotateLeftBtn" type="button">Turn left</button>
+              <button class="ghost-btn" id="rotateRightBtn" type="button">Turn right</button>
+            </div>
+            <div class="tray" id="mirrorTray" hidden></div>
+            <button class="ghost-btn" id="returnMirrorBtn" type="button" hidden>Return mirror to tray</button>
+          </section>
+        </div>
+
         <div class="win-banner hidden" id="winBanner" hidden>
           <p id="winText">Target hit.</p>
           <button class="primary-btn" id="nextBtn" type="button">Next level</button>
@@ -48,37 +95,7 @@
         </p>
       </section>
 
-      <aside class="controls">
-        <section class="card">
-          <h2>Laser</h2>
-          <label class="field" id="aimField">
-            Aim
-            <input type="range" id="aimSlider" min="0" max="359" step="1" value="0" />
-            <span class="slider-value" id="aimValue">0°</span>
-          </label>
-          <div class="nudge-row">
-            <button class="ghost-btn" id="aimLeftBtn" type="button">Aim left</button>
-            <button class="ghost-btn" id="aimRightBtn" type="button">Aim right</button>
-          </div>
-          <p class="help" id="laserHelp">Drag the gold handle to aim.</p>
-        </section>
-
-        <section class="card">
-          <h2 id="pieceHeading">Mirrors</h2>
-          <p class="help" id="mirrorHelp">Select a mirror to rotate it.</p>
-          <label class="field">
-            <span id="rotateLabel">Rotate selected mirror</span>
-            <input type="range" id="rotateSlider" min="0" max="179" step="1" value="0" />
-            <span class="slider-value" id="rotateValue">0°</span>
-          </label>
-          <div class="nudge-row">
-            <button class="ghost-btn" id="rotateLeftBtn" type="button">Turn left</button>
-            <button class="ghost-btn" id="rotateRightBtn" type="button">Turn right</button>
-          </div>
-          <div class="tray" id="mirrorTray" hidden></div>
-          <button class="ghost-btn" id="returnMirrorBtn" type="button" hidden>Return mirror to tray</button>
-        </section>
-
+      <aside class="meta-stack">
         <section class="card" aria-live="polite">
           <h2>Status</h2>
           <p id="statusText">The beam has not reached the target yet.</p>
