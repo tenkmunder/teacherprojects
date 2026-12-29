@@ -228,9 +228,11 @@ function leverPoint(along, height) {
   };
 }
 
+const LEVER_PLAY_HEIGHT = 520;
+
 function project(point) {
   const originX = canvas.width * 0.5;
-  const originY = canvas.height * 0.78;
+  const originY = LEVER_PLAY_HEIGHT * 0.78;
   return {
     x: originX + (point.x - BENCH_LENGTH / 2) * SCALE + point.z * 58,
     y: originY - point.y * SCALE - point.z * 38,
@@ -575,6 +577,8 @@ function draw() {
   sky.addColorStop(1, "#d5e3ee");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#e7eef3";
+  ctx.fillRect(0, LEVER_PLAY_HEIGHT, canvas.width, canvas.height - LEVER_PLAY_HEIGHT);
 
   drawBench();
   drawArms();

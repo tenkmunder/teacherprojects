@@ -56,33 +56,33 @@
     <main class="game-viewer stage-panel" id="operateView" hidden>
       <div class="stage-toolbar">
         <p id="stageHint">Drag the plank to move the lever. Drag the fulcrum, load, or effort handle to change the setup.</p>
-        <div class="toolbar-actions">
-          <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
-          <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
-        </div>
       </div>
       <p class="job-goal operate-goal" id="leverJobGoal"></p>
       <div class="canvas-wrap lever-stage" id="leverStage">
-        <canvas id="leverCanvas" width="960" height="520" tabindex="0" aria-label="Lever bench. Drag the lever, fulcrum, load, or effort."></canvas>
+        <canvas id="leverCanvas" width="960" height="1040" tabindex="0" aria-label="Lever bench. Drag the lever, fulcrum, load, or effort."></canvas>
         <div class="select-chip hud hud-lever-select" id="leverSelectOverlay">
           <strong id="leverSelectName">Fulcrum selected</strong>
           <span id="leverSelectHow">Drag along the plank, or use ← →</span>
         </div>
-      </div>
-      <div class="viewer-dock" id="leverDock">
-        <section class="dock-group">
-          <h2>Lever class</h2>
-          <p class="help" id="classHelp">Class 1 has the fulcrum between the load and the effort. Class 2 has the load in the middle. Class 3 has the effort in the middle.</p>
-          <div class="choice-grid class-grid" id="classChoices" role="group" aria-label="Lever class"></div>
-        </section>
-        <section class="dock-group">
-          <h2>Load</h2>
-          <p class="help" id="leverLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, or a longer effort arm.</p>
-          <div class="choice-grid" id="loadChoices" role="group" aria-label="Load weight"></div>
-        </section>
-        <section class="dock-group dock-positions">
-          <h2>Positions</h2>
-          <p class="help">Distances are measured from the left end of the 2.00 m lever.</p>
+        <div class="hud hud-controls" id="leverDock">
+          <div class="hud-row">
+            <div class="toolbar-actions">
+              <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
+              <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
+            </div>
+            <p class="help" id="classHelp">Class 1 has the fulcrum between the load and the effort. Class 2 has the load in the middle. Class 3 has the effort in the middle.</p>
+          </div>
+          <div class="hud-split">
+            <div>
+              <p class="hud-label">Lever class</p>
+              <div class="choice-grid class-grid" id="classChoices" role="group" aria-label="Lever class"></div>
+            </div>
+            <div>
+              <p class="hud-label">Load</p>
+              <p class="help" id="leverLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, or a longer effort arm.</p>
+              <div class="choice-grid" id="loadChoices" role="group" aria-label="Load weight"></div>
+            </div>
+          </div>
           <div class="slider-row">
             <label class="field">
               Fulcrum
@@ -102,7 +102,7 @@
           </div>
           <button class="push-btn" id="pushBtn" type="button">Push to lift</button>
           <p class="help" id="pushHelp">The lift uses the effort force needed to balance this setup.</p>
-        </section>
+        </div>
       </div>
       <p class="legend">
         <span><i class="swatch load"></i> Load</span>
@@ -124,48 +124,49 @@
     <main class="game-viewer stage-panel" id="pulleyView" hidden>
       <div class="stage-toolbar">
         <p id="pulleyHint">Mount fixed and movable pulleys, thread the rope, and choose how much rope to use.</p>
-        <div class="toolbar-actions">
-          <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
-          <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
-        </div>
       </div>
       <p class="job-goal operate-goal" id="pulleyJobGoal"></p>
       <p class="help job-limits" id="pulleyLimitText">This job tells you the load, how far it must rise, and any pulley or rope limit.</p>
       <div class="canvas-wrap pulley-stage" id="pulleyStage">
-        <canvas id="pulleyCanvas" width="960" height="520" tabindex="0" aria-label="Pulley station. Mount pulleys on the beam or the load, then thread the rope."></canvas>
-        <div class="select-chip hud hud-pulley-select" id="pulleySelectOverlay">
-          <strong id="pulleySelectName">Fixed pulley selected</strong>
-          <span id="pulleySelectHow">Click or drag onto a top mount</span>
-        </div>
-      </div>
-      <div class="viewer-dock" id="pulleyDock">
-        <section class="dock-group">
-          <h2>Load</h2>
-          <p class="help" id="pulleyLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.</p>
-          <div class="choice-grid" id="pulleyLoadChoices" role="group" aria-label="Pulley load weight"></div>
-        </section>
-        <section class="dock-group">
-          <h2>1. Mount pulleys</h2>
-          <p class="help" id="pulleyParts">Pick a fixed or movable pulley, then click a mount on the picture.</p>
-          <div class="choice-grid" id="pulleyTools" role="group" aria-label="Pulley tools"></div>
+        <canvas id="pulleyCanvas" width="960" height="1420" tabindex="0" aria-label="Pulley station. Mount pulleys on the beam or the load, then thread the rope."></canvas>
+        <div class="hud hud-controls hud-pulley-controls" id="pulleyDock">
+          <div class="select-chip hud-pulley-select" id="pulleySelectOverlay">
+            <strong id="pulleySelectName">Fixed pulley selected</strong>
+            <span id="pulleySelectHow">Click or drag onto a top mount</span>
+          </div>
+          <div class="hud-row">
+            <div class="toolbar-actions">
+              <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
+              <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
+            </div>
+            <p class="help" id="pulleyLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.</p>
+          </div>
+          <div class="hud-split">
+            <div>
+              <p class="hud-label">Load</p>
+              <div class="choice-grid" id="pulleyLoadChoices" role="group" aria-label="Pulley load weight"></div>
+            </div>
+            <div>
+              <p class="hud-label">1. Mount pulleys</p>
+              <p class="help" id="pulleyParts">Pick a fixed or movable pulley, then click a mount on the picture.</p>
+              <div class="choice-grid" id="pulleyTools" role="group" aria-label="Pulley tools"></div>
+            </div>
+          </div>
           <div class="mount-grid" id="mountButtons" role="group" aria-label="Pulley mounts"></div>
-        </section>
-        <section class="dock-group">
-          <h2>2. Thread the rope</h2>
-          <p class="help">Tie the rope to the beam or the load. Run it over your pulleys, alternating top and bottom, then finish at your hand.</p>
-          <div class="mount-grid" id="ropeButtons" role="group" aria-label="Rope path"></div>
-          <p class="rope-path" id="ropePath"></p>
-        </section>
-        <section class="dock-group">
-          <h2>3. Choose your rope</h2>
-          <p class="help">Each section of rope uses 0.50 m. Add the rope you will pull while the load rises.</p>
-          <label class="field">
-            Rope length
-            <input type="range" id="ropeSlider" min="0" max="60" step="1" value="0" />
-            <span class="slider-value" id="ropeValue">0.00 m</span>
-          </label>
-          <button class="push-btn" id="pullBtn" type="button">Pull the rope</button>
-        </section>
+          <div>
+            <p class="hud-label">2. Thread the rope</p>
+            <div class="mount-grid" id="ropeButtons" role="group" aria-label="Rope path"></div>
+            <p class="rope-path" id="ropePath"></p>
+          </div>
+          <div class="hud-pull">
+            <label class="field">
+              Rope length
+              <input type="range" id="ropeSlider" min="0" max="60" step="1" value="0" />
+              <span class="slider-value" id="ropeValue">0.00 m</span>
+            </label>
+            <button class="push-btn" id="pullBtn" type="button">Pull the rope</button>
+          </div>
+        </div>
       </div>
       <p class="legend">
         <span><i class="swatch load"></i> Load</span>

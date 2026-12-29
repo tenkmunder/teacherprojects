@@ -7,7 +7,7 @@ A browser workshop game for a Grade 8 mechanical-systems unit. Students walk a s
 1. Open `index.html` in Chrome, or serve this folder and visit the page.
 2. Walk with the arrow keys, WASD, the walk pad on the workshop picture, or by tapping the floor.
 3. Read the current job, then go to the lever bench or, after the lever jobs, the pulley frame. The overlay on the picture shows what is selected and how to use it.
-4. On a station, the controls sit with the machine picture. Change the setup, try the lift or the pull, and read why the job passed or what still needs to change.
+4. On a station, the controls sit on the machine picture. Change the setup, try the lift or the pull, and read why the job passed or what still needs to change.
 5. After every job works, walk to the door.
 
 No install is required. Progress stays in the browser on that Chromebook. Use **Restart game** on the workshop screen to begin again from the first job.

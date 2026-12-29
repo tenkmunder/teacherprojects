@@ -413,23 +413,93 @@ canvas.is-dragging {
 }
 
 .hud-pulley-select {
-  right: 12px;
-  bottom: 12px;
-  max-width: 250px;
+  position: static;
+  max-width: none;
   pointer-events: none;
+  box-shadow: none;
 }
 
-.viewer-dock {
+.hud-controls {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
   display: grid;
-  gap: 12px;
-  padding: 12px;
-  background: #f4f8fb;
+  gap: 6px;
+  max-height: calc(100% * 504 / 1040);
+  overflow: auto;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
-.dock-group h2 {
-  margin-bottom: 6px;
+.hud-pulley-controls {
+  max-height: calc(100% * 884 / 1420);
+}
+
+.hud-row,
+.hud-split,
+.hud-pull {
+  display: grid;
+  gap: 8px;
+}
+
+.hud-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.hud-split {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.hud-pull {
+  grid-template-columns: minmax(0, 1.4fr) minmax(140px, 0.7fr);
+  align-items: end;
+}
+
+.hud-label {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hud-controls .help,
+.hud-controls .rope-path {
+  font-size: 0.78rem;
+}
+
+.hud-controls .choice {
+  min-height: 40px;
+  padding: 6px 8px;
+}
+
+.hud-controls .choice span {
+  font-size: 0.75rem;
+}
+
+.hud-controls .mount-grid {
+  margin-top: 0;
+}
+
+.hud-controls .mount-grid button {
+  min-height: 36px;
+}
+
+.hud-controls .field {
+  margin-bottom: 0;
+}
+
+.hud-controls input[type="range"] {
+  min-height: 32px;
+}
+
+.hud-controls .push-btn {
+  margin: 0;
+}
+
+.hud-controls .ghost-btn {
+  min-height: 40px;
 }
 
 .slider-row {
@@ -670,9 +740,12 @@ input[type="range"] {
     justify-self: start;
   }
 
-  .hud-lever-select,
-  .hud-pulley-select {
+  .hud-lever-select {
     max-width: 210px;
+  }
+
+  .hud-controls .slider-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

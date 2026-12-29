@@ -379,6 +379,8 @@ function drawPulleyScene() {
   sky.addColorStop(1, "#d5e3ee");
   pulleyCtx.fillStyle = sky;
   pulleyCtx.fillRect(0, 0, pulleyCanvas.width, pulleyCanvas.height);
+  pulleyCtx.fillStyle = "#e7eef3";
+  pulleyCtx.fillRect(0, 520, pulleyCanvas.width, Math.max(0, pulleyCanvas.height - 520));
 
   drawTray();
   drawFrame();
