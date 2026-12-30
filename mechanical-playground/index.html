@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mechanical Playground · Workshop</title>
+  <title>Machine Workshop · Station</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,14 +12,66 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
-          <p class="eyebrow">Mechanical systems · Workshop</p>
+          <p class="eyebrow">Mechanical systems · Station</p>
           <h1>Machine workshop</h1>
         </div>
       </div>
-      <p class="station-note" id="stationNote">Finish the lever jobs, then the pulley jobs. The door opens after every job works.</p>
+      <p class="station-note" id="stationNote">Finish the job in each bay. The next door opens when that machine works.</p>
     </header>
 
-    <section class="world-panel game-viewer" id="worldView">
+    <section class="create-panel" id="createView">
+      <div class="create-copy">
+        <p class="eyebrow" id="createEyebrow">Crew sign-in</p>
+        <h2 id="createTitle">Make your station crew member</h2>
+        <p id="createHelp">Choose a look and a name. The name plate follows you through the station.</p>
+      </div>
+      <div class="create-layout">
+        <div class="create-preview-wrap">
+          <canvas id="createPreview" width="280" height="340" aria-label="Character preview"></canvas>
+          <p class="create-preview-name" id="createPreviewName">Crew</p>
+        </div>
+        <form class="create-form" id="createForm">
+          <label class="field">
+            Name
+            <input type="text" id="crewName" maxlength="16" autocomplete="nickname" placeholder="Type a name" />
+          </label>
+          <fieldset>
+            <legend>Look</legend>
+            <div class="choice-grid" id="genderChoices" role="group" aria-label="Male or female"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Hair colour</legend>
+            <div class="swatch-row" id="hairChoices" role="group" aria-label="Hair colour"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Shirt colour</legend>
+            <div class="swatch-row" id="shirtChoices" role="group" aria-label="Shirt colour"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Pant colour</legend>
+            <div class="swatch-row" id="pantChoices" role="group" aria-label="Pant colour"></div>
+          </fieldset>
+          <div class="toolbar-actions">
+            <button class="push-btn create-start" id="createStartBtn" type="submit">Start</button>
+            <button class="ghost-btn" id="keepCrewBtn" type="button" hidden>Keep this character</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="intro-panel" id="introView" hidden>
+      <div class="canvas-wrap intro-stage">
+        <canvas id="introCanvas" width="960" height="540" tabindex="0" aria-label="Station intro"></canvas>
+        <div class="intro-copy">
+          <p class="eyebrow" id="introEyebrow">Arrival</p>
+          <h2 id="introTitle">Orbital Machine Station</h2>
+          <p id="introText">A shuttle is bringing a new crew member aboard.</p>
+        </div>
+        <button class="ghost-btn intro-skip" id="introSkipBtn" type="button">Skip intro</button>
+      </div>
+    </section>
+
+    <section class="world-panel game-viewer" id="worldView" hidden>
       <div class="job-board" id="jobBoard">
         <div>
           <p class="eyebrow" id="jobPhase">Lever jobs</p>
@@ -30,14 +82,22 @@
           <div class="toolbar-actions">
             <button class="ghost-btn" id="restartBtn" type="button">Restart game</button>
             <button class="ghost-btn" id="restartCancelBtn" type="button" hidden>Keep playing</button>
+            <button class="ghost-btn" id="keepAfterRestartBtn" type="button" hidden>Keep character</button>
+            <button class="ghost-btn" id="remakeAfterRestartBtn" type="button" hidden>Remake character</button>
           </div>
         </div>
-        <ol class="job-list" id="jobList"></ol>
+        <div class="job-side">
+          <ol class="job-list" id="jobList"></ol>
+          <div class="station-map-wrap">
+            <p class="hud-label">Station map</p>
+            <canvas id="stationMap" width="280" height="168" aria-label="Station map. Open bays are bright. Locked doors stay shut."></canvas>
+          </div>
+        </div>
       </div>
       <div class="canvas-wrap world-stage" id="worldStage">
-        <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Workshop. Walk the student to the lever bench, the pulley frame, or the door."></canvas>
+        <canvas id="worldCanvas" width="960" height="560" tabindex="0" aria-label="Space station. Walk the crew member through the bays."></canvas>
         <div class="hud hud-world-top">
-          <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the lever bench.</p>
+          <p id="worldHint">Use the arrow keys, WASD, or tap the floor to walk. Go to the first lever bay.</p>
           <div class="select-chip" id="worldSelectOverlay">
             <strong id="worldSelectName">Walking</strong>
             <span id="worldSelectHow">Arrow keys, WASD, the walk pad, or tap the floor</span>
@@ -67,7 +127,7 @@
         <div class="hud hud-controls" id="leverDock">
           <div class="hud-row">
             <div class="toolbar-actions">
-              <button class="ghost-btn" id="leaveBtn" type="button">Back to workshop</button>
+              <button class="ghost-btn" id="leaveBtn" type="button">Back to station</button>
               <button class="ghost-btn" id="resetBtn" type="button">Reset</button>
             </div>
             <p class="help" id="classHelp">Class 1 has the fulcrum between the load and the effort. Class 2 has the load in the middle. Class 3 has the effort in the middle.</p>
@@ -136,7 +196,7 @@
           </div>
           <div class="hud-row">
             <div class="toolbar-actions">
-              <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to workshop</button>
+              <button class="ghost-btn" id="pulleyLeaveBtn" type="button">Back to station</button>
               <button class="ghost-btn" id="pulleyResetBtn" type="button">Reset</button>
             </div>
             <p class="help" id="pulleyLoadHelp">Choose how heavy the crate is. A heavier load needs more effort, unless more rope strands share the load.</p>
@@ -188,6 +248,8 @@
   <script src="app.js"></script>
   <script src="pulley.js"></script>
   <script src="game.js"></script>
+  <script src="character.js"></script>
+  <script src="intro.js"></script>
   <script src="world.js"></script>
 </body>
 </html>

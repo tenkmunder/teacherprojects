@@ -27,8 +27,8 @@ body {
   margin: 0;
   min-height: 100%;
   background:
-    radial-gradient(circle at top left, #e7f3ea 0, transparent 28%),
-    linear-gradient(180deg, #f7fbff 0%, var(--bg) 100%);
+    radial-gradient(circle at top left, #1c3358 0, transparent 32%),
+    linear-gradient(180deg, #0d1730 0%, #16243f 100%);
   color: var(--ink);
   font-family: "Segoe UI", "Noto Sans", Roboto, sans-serif;
 }
@@ -61,21 +61,34 @@ input {
 .brand-mark {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: 50%;
   background:
-    linear-gradient(180deg, #f3d7a1 0 42%, #c4a574 42% 58%, #8d7350 58% 100%);
-  box-shadow: 0 0 0 8px rgba(196, 165, 116, 0.2);
+    radial-gradient(circle at 35% 32%, #d7ecff 0 18%, #6ea0d6 19% 58%, #2b4d78 59% 100%);
+  box-shadow: 0 0 0 8px rgba(110, 160, 214, 0.22);
   position: relative;
 }
 
 .brand-mark::after {
   content: "";
   position: absolute;
-  left: 18px;
-  bottom: 8px;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 12px solid #5d6d7e;
+  left: 8px;
+  top: 20px;
+  width: 30px;
+  height: 8px;
+  border-radius: 99px;
+  background: #c9d7e6;
+  transform: rotate(-18deg);
+}
+
+.topbar h1,
+.topbar .eyebrow,
+.topbar .station-note {
+  color: #e8eef6;
+}
+
+.topbar .eyebrow,
+.topbar .station-note {
+  color: #b7c6d8;
 }
 
 .eyebrow {
@@ -109,12 +122,140 @@ h2 {
 }
 
 .world-panel,
-.stage-panel {
+.stage-panel,
+.create-panel,
+.intro-panel {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 14px;
+}
+
+.create-copy h2,
+.intro-copy h2 {
+  margin: 4px 0 8px;
+}
+
+.create-copy p,
+.create-help {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.create-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.create-preview-wrap {
+  padding: 12px;
+  background: #10203a;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.create-preview-wrap canvas {
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+.create-preview-name {
+  margin: 8px 0 0;
+  color: #f4f7fb;
+  font-weight: 700;
+}
+
+.create-form fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.create-form legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.create-form input[type="text"] {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch-btn {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #d5dee7;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.swatch-btn.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.create-start {
+  width: auto;
+  min-width: 160px;
+}
+
+.intro-stage {
+  background: #07111f;
+}
+
+.intro-copy {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 560px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(8, 16, 32, 0.82);
+  color: #f4f7fb;
+}
+
+.intro-copy .eyebrow,
+.intro-copy p {
+  color: #c5d4e6;
+}
+
+.intro-copy h2,
+.intro-copy p {
+  margin: 0 0 6px;
+}
+
+.intro-skip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.job-side {
+  display: grid;
+  gap: 10px;
+}
+
+.station-map-wrap canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #10203a;
+  cursor: default;
 }
 
 .game-viewer {
@@ -394,8 +535,8 @@ canvas.is-dragging {
 }
 
 .hud-operate {
-  top: 86px;
-  right: 12px;
+  left: 12px;
+  bottom: 12px;
   width: auto;
   min-width: 148px;
 }
@@ -658,6 +799,27 @@ input[type="range"] {
 }
 
 @media (max-width: 900px) {
+  .create-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .create-preview-wrap {
+    max-width: 280px;
+  }
+
+  .intro-copy,
+  .intro-skip {
+    position: static;
+    max-width: none;
+  }
+
+  .intro-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
   .topbar {
     display: flex;
     flex-direction: column;

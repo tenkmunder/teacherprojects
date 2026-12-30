@@ -5,7 +5,8 @@ const JOBS = [
     station: "lever",
     leverClass: 1,
     title: "Class 1 · Supply crate",
-    story: "A 50 N crate sits on a class 1 lever. The fulcrum is between the load and the effort. The starting setup needs too much force.",
+    bay: "Cargo Bay 1",
+    story: "A 50 N supply crate sits on a class 1 lever in the first cargo bay. The fulcrum is between the load and the effort. The starting setup needs too much force.",
     goal: "Lift the crate with an effort force of 25.00 N or less.",
     loadN: 50,
     start: { fulcrum: 1.0, loadPos: 0.2, effortPos: 1.4 },
@@ -17,7 +18,8 @@ const JOBS = [
     station: "lever",
     leverClass: 1,
     title: "Class 1 · Raise it higher",
-    story: "The crate has to clear a low shelf. A class 1 lever can trade force for distance.",
+    bay: "Cargo Bay 2",
+    story: "The crate has to clear a low shelf in the next bay. A class 1 lever can trade force for distance.",
     goal: "Make the load travel at least 0.08 m, and keep the effort force at 40.00 N or less.",
     loadN: 50,
     start: { fulcrum: 0.55, loadPos: 0.3, effortPos: 1.7 },
@@ -30,6 +32,7 @@ const JOBS = [
     station: "lever",
     leverClass: 1,
     title: "Class 1 · Heavy crate",
+    bay: "Cargo Bay 3",
     story: "This crate is 100 N. A longer effort arm lets a smaller push balance the load.",
     goal: "Lift the 100 N crate with an effort force of 40.00 N or less.",
     loadN: 100,
@@ -42,6 +45,7 @@ const JOBS = [
     station: "lever",
     leverClass: 2,
     title: "Class 2 · Wheelbarrow",
+    bay: "Hangar 1",
     story: "A class 2 lever keeps the load between the fulcrum and your hands, like a wheelbarrow.",
     goal: "Lift the 50 N load with an effort force of 25.00 N or less.",
     loadN: 50,
@@ -54,6 +58,7 @@ const JOBS = [
     station: "lever",
     leverClass: 2,
     title: "Class 2 · Closer to the wheel",
+    bay: "Hangar 2",
     story: "The load is heavy. Moving it closer to the fulcrum shortens the load arm.",
     goal: "Lift the 100 N load with an effort force of 40.00 N or less.",
     loadN: 100,
@@ -66,6 +71,7 @@ const JOBS = [
     station: "lever",
     leverClass: 2,
     title: "Class 2 · Hands travel farther",
+    bay: "Hangar 3",
     story: "On a class 2 lever, the hands move farther than the load. Use that tradeoff and still keep the force down.",
     goal: "Keep the effort force at 30.00 N or less, and make the effort travel at least 0.20 m.",
     loadN: 50,
@@ -79,6 +85,7 @@ const JOBS = [
     station: "lever",
     leverClass: 3,
     title: "Class 3 · Fishing rod",
+    bay: "Lab 1",
     story: "A class 3 lever puts the effort between the fulcrum and the load. The load can rise farther than your hands.",
     goal: "Make the load travel at least 0.12 m.",
     loadN: 25,
@@ -91,6 +98,7 @@ const JOBS = [
     station: "lever",
     leverClass: 3,
     title: "Class 3 · Load moves farther",
+    bay: "Lab 2",
     story: "Class 3 levers multiply distance. The load should move at least twice as far as your hands.",
     goal: "Make the load travel at least 0.10 m, and at least twice as far as the effort travels.",
     loadN: 25,
@@ -104,6 +112,7 @@ const JOBS = [
     station: "lever",
     leverClass: 3,
     title: "Class 3 · Quick lift",
+    bay: "Lab 3",
     story: "The far end has to rise quickly, but your hands can move only a short distance.",
     goal: "Make the load travel at least 0.18 m, and keep the effort travel at 0.10 m or less.",
     loadN: 25,
@@ -116,6 +125,7 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Share the load",
+    bay: "Rig Bay 1",
     story: "The lever jobs are done. Build a pulley system where more than one rope strand holds up the crate.",
     goal: "Raise the 50 N crate with at least 2 supporting strands. You have 2 pulleys and up to 2.50 m of rope.",
     loadN: 50,
@@ -129,6 +139,7 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Heavy crate",
+    bay: "Rig Bay 2",
     story: "This crate is 100 N. You can pull with only 30 N, and you have to pull down on the rope.",
     goal: "Raise the 100 N crate with 30.00 N or less, pulling down. You have 4 pulleys and up to 4.00 m of rope.",
     loadN: 100,
@@ -143,6 +154,7 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Short rope",
+    bay: "Rig Bay 3",
     story: "The crate must rise 0.40 m, and rope is scarce. Find the setup that uses the least rope.",
     goal: "Raise the 40 N crate 0.40 m with 25.00 N or less. You have 2 pulleys and only 2.00 m of rope.",
     loadN: 40,
@@ -156,7 +168,8 @@ const JOBS = [
     phase: "pulley",
     station: "pulley",
     title: "Pulleys · Pull the door up",
-    story: "The workshop door weighs 80 N and must rise 0.40 m. You stand on the floor, so you have to pull down.",
+    bay: "Dock Gate",
+    story: "The station hatch weighs 80 N and must rise 0.40 m. You stand on the floor, so you have to pull down.",
     goal: "Raise the door 0.40 m with 40.00 N or less, pulling down. You have 3 pulleys and up to 3.40 m of rope.",
     loadN: 80,
     rise: 0.4,
@@ -205,6 +218,19 @@ function saveProgress() {
 
 function currentJob() {
   return JOBS.find((job) => !progress.done.includes(job.id)) || null;
+}
+
+function jobIndex(job) {
+  return JOBS.findIndex((item) => item.id === job.id);
+}
+
+function bayOpen(index) {
+  if (index <= 0) return true;
+  return progress.done.includes(JOBS[index - 1].id);
+}
+
+function doorOpenAfter(index) {
+  return progress.done.includes(JOBS[index].id);
 }
 
 function leversDone() {
@@ -280,33 +306,31 @@ function renderBoard() {
     const done = progress.done.includes(item.id);
     const current = job && job.id === item.id;
     const klass = done ? "is-done" : current ? "is-current" : "";
-    return `<li class="${klass}">${item.title}${done ? " · done" : ""}</li>`;
+    return `<li class="${klass}">${item.bay}: ${item.title}${done ? " · done" : ""}</li>`;
   }).join("");
 
   if (!job) {
-    jobPhase.textContent = "Workshop open";
+    jobPhase.textContent = "Station open";
     jobTitle.textContent = "Every job is finished";
-    jobStory.textContent = "The door is open. Walk to the door, or go back to either station and try another setup.";
-    jobGoal.textContent = "Walk to the open door.";
-    jobStatus.textContent = progress.finished ? "You opened the workshop door." : "";
-    stationNote.textContent = "The lever and pulley stations stay open. The door is open too.";
+    jobStory.textContent = "The last hatch is open. Walk to the observation deck, or go back to any bay and try another setup.";
+    jobGoal.textContent = "Walk through the open hatch to the observation deck.";
+    jobStatus.textContent = progress.finished ? "You reached the observation deck." : "";
+    stationNote.textContent = "Every bay stays open. The last hatch is open too.";
     leverJobGoal.textContent = "The jobs are finished. You can still change the lever and check the math.";
     pulleyJobGoal.textContent = "The jobs are finished. You can still change the pulleys and check the math.";
     return;
   }
 
   jobPhase.textContent = job.phase === "lever" ? "Lever jobs" : "Pulley jobs";
-  jobTitle.textContent = job.title;
+  jobTitle.textContent = `${job.bay} · ${job.title}`;
   jobStory.textContent = job.story;
   jobGoal.textContent = job.goal;
   jobStatus.textContent = job.station === "lever"
-    ? "Walk to the lever bench and operate the lever."
-    : "Walk to the pulley frame and operate the pulleys.";
-  stationNote.textContent = leversDone()
-    ? "The pulley frame is open. Finish the pulley jobs to open the door."
-    : "Finish the three jobs for each lever class. The pulley frame opens after that.";
-  leverJobGoal.textContent = job.station === "lever" ? job.goal : "This station is for the lever jobs. The current job is at the pulley frame.";
-  pulleyJobGoal.textContent = job.station === "pulley" ? job.goal : "Finish the lever jobs before this pulley job.";
+    ? `Walk to the lever bench in ${job.bay} and operate the lever. The next door opens when this job works.`
+    : `Walk to the pulley frame in ${job.bay} and operate the pulleys. The next door opens when this job works.`;
+  stationNote.textContent = "Finish the job in the open bay. That opens the next door farther into the station.";
+  leverJobGoal.textContent = job.station === "lever" ? job.goal : "This bench is for a lever job. The current job is at a pulley frame.";
+  pulleyJobGoal.textContent = job.station === "pulley" ? job.goal : "This frame is for a pulley job. Finish the open lever job first.";
 }
 
 function applyCurrentJob() {
@@ -348,8 +372,8 @@ function completeJob(job) {
   saveProgress();
   const next = currentJob();
   const message = next
-    ? `Job finished. Next: ${next.title}.`
-    : "Job finished. Every job is done. Go back and walk to the door.";
+    ? `Job finished. The next door is open. Next: ${next.bay} · ${next.title}.`
+    : "Job finished. Every job is done. Go back and walk through the last hatch.";
   applyCurrentJob();
   if (job.station === "lever") setResult(leverJobResult, message, true);
   else setResult(pulleyJobResult, message, true);
@@ -390,8 +414,10 @@ function onPulleyAttempt() {
 }
 
 function stationOpen(station) {
+  const job = currentJob();
+  if (!job) return station === "lever" || station === "pulley";
   if (station === "lever") return true;
-  if (station === "pulley") return leversDone();
+  if (station === "pulley") return leversDone() || job.station === "pulley";
   return false;
 }
 
@@ -407,7 +433,11 @@ loadProgress();
 applyCurrentJob();
 
 window.workshopGame = {
+  jobs: JOBS,
   currentJob,
+  jobIndex,
+  bayOpen,
+  doorOpenAfter,
   stationOpen,
   leversDone,
   allDone,
