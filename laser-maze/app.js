@@ -8,6 +8,15 @@ const ui = {
   levelBand: document.getElementById("levelBand"),
   levelTitle: document.getElementById("levelTitle"),
   stageHint: document.getElementById("stageHint"),
+  canvasWrap: document.getElementById("canvasWrap"),
+  selectHalo: document.getElementById("selectHalo"),
+  selectChip: document.getElementById("selectChip"),
+  selectChipTitle: document.getElementById("selectChipTitle"),
+  selectChipText: document.getElementById("selectChipText"),
+  placeChip: document.getElementById("placeChip"),
+  overlayDock: document.getElementById("overlayDock"),
+  laserControls: document.getElementById("laserControls"),
+  pieceControls: document.getElementById("pieceControls"),
   aimSlider: document.getElementById("aimSlider"),
   aimValue: document.getElementById("aimValue"),
   aimField: document.getElementById("aimField"),
@@ -46,6 +55,7 @@ const state = {
   inventoryLeft: 0,
   selected: -1,
   selectedLens: -1,
+  selectedLaser: false,
   placing: false,
   completed: [],
   setups: {},
@@ -106,10 +116,17 @@ function isComplete(id) {
 }
 
 function selectFirst() {
+  state.selectedLaser = false;
   state.selected = state.mirrors.length ? 0 : -1;
   state.selectedLens = -1;
   if (state.selected < 0) {
     state.selectedLens = state.lenses.findIndex((lens) => lens.rotatable);
+  }
+  if (state.selected < 0 && state.selectedLens < 0 && state.lenses.length) {
+    state.selectedLens = 0;
+  }
+  if (state.selected < 0 && state.selectedLens < 0) {
+    state.selectedLaser = true;
   }
 }
 
@@ -212,6 +229,24 @@ function clampToBoard(x, y) {
 function selectedMirror() {
   if (state.selectedLens >= 0) return state.lenses[state.selectedLens] || null;
   return state.selected >= 0 ? state.mirrors[state.selected] : null;
+}
+
+function selectLaser() {
+  state.selectedLaser = true;
+  state.selected = -1;
+  state.selectedLens = -1;
+}
+
+function selectMirror(index) {
+  state.selectedLaser = false;
+  state.selected = index;
+  state.selectedLens = -1;
+}
+
+function selectLens(index) {
+  state.selectedLaser = false;
+  state.selected = -1;
+  state.selectedLens = index;
 }
 
 function pieceNames(pieces) {
@@ -322,6 +357,9 @@ function syncControls() {
       ? "Drag the laser to move it, and drag the gold handle to aim."
       : "Drag the gold handle to aim."
     : "This level locks the laser aim. Use the mirrors.";
+  ui.laserControls.classList.toggle("is-active", state.selectedLaser && !state.placing);
+  ui.pieceControls.hidden = !(state.mirrors.length || state.lenses.length || level.inventory);
+  ui.pieceControls.classList.toggle("is-active", !state.selectedLaser && !state.placing && Boolean(selectedMirror()));
 
   const mirror = selectedMirror();
   const canRotate = Boolean(mirror && mirror.rotatable);
@@ -356,6 +394,9 @@ function syncControls() {
     button.textContent = "Mirror";
     button.addEventListener("click", () => {
       state.placing = !state.placing;
+      if (state.placing) {
+        state.selectedLaser = false;
+      }
       syncControls();
       draw();
     });
@@ -553,11 +594,322 @@ function draw() {
     ctx.fill();
   }
 
+  layoutOverlays();
+}
+
+function wrapMetrics() {
+  const canvasRect = canvas.getBoundingClientRect();
+  const wrapRect = ui.canvasWrap.getBoundingClientRect();
+  return {
+    left: canvasRect.left - wrapRect.left,
+    top: canvasRect.top - wrapRect.top,
+    width: wrapRect.width,
+    height: wrapRect.height,
+    scaleX: canvasRect.width / canvas.width,
+    scaleY: canvasRect.height / canvas.height,
+  };
+}
+
+function toWrapPoint(x, y, metrics) {
+  return {
+    x: metrics.left + x * metrics.scaleX,
+    y: metrics.top + y * metrics.scaleY,
+  };
+}
+
+function rectsOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function overlapArea(a, b) {
+  const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+  const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+
+function pointInExpandedRect(x, y, rect, pad) {
+  return x >= rect.x - pad && x <= rect.x + rect.w + pad && y >= rect.y - pad && y <= rect.y + rect.h + pad;
+}
+
+function segmentHitsRect(x1, y1, x2, y2, rect, pad) {
+  const expanded = { x: rect.x - pad, y: rect.y - pad, w: rect.w + pad * 2, h: rect.h + pad * 2 };
+  if (pointInExpandedRect(x1, y1, expanded, 0) || pointInExpandedRect(x2, y2, expanded, 0)) return true;
+  const edges = [
+    [expanded.x, expanded.y, expanded.x + expanded.w, expanded.y],
+    [expanded.x + expanded.w, expanded.y, expanded.x + expanded.w, expanded.y + expanded.h],
+    [expanded.x + expanded.w, expanded.y + expanded.h, expanded.x, expanded.y + expanded.h],
+    [expanded.x, expanded.y + expanded.h, expanded.x, expanded.y],
+  ];
+  return edges.some(([ax, ay, bx, by]) => {
+    const denom = (x1 - x2) * (ay - by) - (y1 - y2) * (ax - bx);
+    if (Math.abs(denom) < 1e-8) return false;
+    const t = ((x1 - ax) * (ay - by) - (y1 - ay) * (ax - bx)) / denom;
+    const u = ((x1 - ax) * (y1 - y2) - (y1 - ay) * (x1 - x2)) / denom;
+    return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+  });
+}
+
+function occupiedShapes(level) {
+  const circles = [];
+  const segments = [];
+  const boxes = [];
+  const addCircle = (x, y, r) => circles.push({ x, y, r });
+  const addSeg = (x1, y1, x2, y2, thickness) => segments.push({ x1, y1, x2, y2, thickness });
+  const addBox = (x, y, w, h) => boxes.push({ x, y, w, h });
+
+  addCircle(level.target.x, level.target.y, level.target.r + 8);
+  (level.portals || []).forEach((portal) => addCircle(portal.x, portal.y, portal.r + 8));
+  (level.walls || []).forEach((wall) => addBox(wall.x, wall.y, wall.w, wall.h));
+
+  addCircle(state.laser.x, state.laser.y, 28);
+  if (state.laser.aimable) {
+    const handle = aimHandle();
+    addCircle(handle.x, handle.y, 14);
+    addSeg(state.laser.x, state.laser.y, handle.x, handle.y, 8);
+  }
+
+  state.mirrors.forEach((mirror, index) => {
+    const segment = LaserPhysics.mirrorSegment(mirror);
+    addSeg(segment.x1, segment.y1, segment.x2, segment.y2, 12);
+    if (index === state.selected && mirror.rotatable) {
+      const handle = rotateHandle(mirror);
+      addCircle(handle.x, handle.y, 14);
+    }
+  });
+
+  state.lenses.forEach((lens, index) => {
+    addCircle(lens.x, lens.y, Math.max(28, lens.length / 2 + 8));
+    if (index === state.selectedLens && lens.rotatable) {
+      const handle = rotateHandle(lens);
+      addCircle(handle.x, handle.y, 14);
+    }
+  });
+
+  const beams = (state.trace && state.trace.beams) || [];
+  beams.forEach((points) => {
+    for (let i = 1; i < points.length; i += 1) {
+      if (points[i].portal) continue;
+      addSeg(points[i - 1].x, points[i - 1].y, points[i].x, points[i].y, 16);
+    }
+  });
+
+  return { circles, segments, boxes };
+}
+
+function wrapRectHitsShapes(wrapRect, shapes, metrics, pad) {
+  const canvasRect = {
+    x: (wrapRect.x - metrics.left) / metrics.scaleX,
+    y: (wrapRect.y - metrics.top) / metrics.scaleY,
+    w: wrapRect.w / metrics.scaleX,
+    h: wrapRect.h / metrics.scaleY,
+  };
+  const canvasPad = pad / Math.max(metrics.scaleX, 0.001);
+
+  if (shapes.boxes.some((box) => rectsOverlap(canvasRect, { x: box.x - canvasPad, y: box.y - canvasPad, w: box.w + canvasPad * 2, h: box.h + canvasPad * 2 }))) {
+    return true;
+  }
+  if (
+    shapes.circles.some((circle) => {
+      const nearestX = Math.max(canvasRect.x, Math.min(circle.x, canvasRect.x + canvasRect.w));
+      const nearestY = Math.max(canvasRect.y, Math.min(circle.y, canvasRect.y + canvasRect.h));
+      return Math.hypot(circle.x - nearestX, circle.y - nearestY) <= circle.r + canvasPad;
+    })
+  ) {
+    return true;
+  }
+  return shapes.segments.some((segment) =>
+    segmentHitsRect(segment.x1, segment.y1, segment.x2, segment.y2, canvasRect, canvasPad + segment.thickness)
+  );
+}
+
+function overlapScore(wrapRect, shapes, metrics) {
+  let score = 0;
+  const canvasRect = {
+    x: (wrapRect.x - metrics.left) / metrics.scaleX,
+    y: (wrapRect.y - metrics.top) / metrics.scaleY,
+    w: wrapRect.w / metrics.scaleX,
+    h: wrapRect.h / metrics.scaleY,
+  };
+  shapes.boxes.forEach((box) => {
+    score += overlapArea(canvasRect, box) * 4;
+  });
+  shapes.circles.forEach((circle) => {
+    const nearestX = Math.max(canvasRect.x, Math.min(circle.x, canvasRect.x + canvasRect.w));
+    const nearestY = Math.max(canvasRect.y, Math.min(circle.y, canvasRect.y + canvasRect.h));
+    if (Math.hypot(circle.x - nearestX, circle.y - nearestY) <= circle.r) score += circle.r * circle.r;
+  });
+  shapes.segments.forEach((segment) => {
+    if (segmentHitsRect(segment.x1, segment.y1, segment.x2, segment.y2, canvasRect, segment.thickness)) {
+      score += 80;
+    }
+  });
+  return score;
+}
+
+function placeOverlayChip(chip, shapes, metrics, avoidPoint) {
+  const margin = 8;
+  chip.hidden = false;
+  chip.style.left = "0px";
+  chip.style.top = "0px";
+  const chipW = Math.min(chip.offsetWidth || 220, metrics.width - margin * 2);
+  const chipH = chip.offsetHeight || 52;
+  const candidates = [];
+  const stepX = Math.max(10, Math.round(chipW / 5));
+  const stepY = Math.max(8, Math.round(chipH / 3));
+  for (let y = margin; y <= metrics.height - chipH - margin; y += stepY) {
+    for (let x = margin; x <= metrics.width - chipW - margin; x += stepX) {
+      candidates.push({ x, y });
+    }
+  }
+  candidates.push(
+    { x: margin, y: margin },
+    { x: metrics.width - chipW - margin, y: margin },
+    { x: margin, y: metrics.height - chipH - margin },
+    { x: metrics.width - chipW - margin, y: metrics.height - chipH - margin }
+  );
+
+  let best = candidates[0];
+  let bestScore = Infinity;
+  candidates.forEach((spot) => {
+    const rect = { x: spot.x, y: spot.y, w: chipW, h: chipH };
+    let score = overlapScore(rect, shapes, metrics) * 12;
+    const hitsPieces = wrapRectHitsShapes(rect, shapes, metrics, 10);
+    if (hitsPieces) score += 5000;
+    if (avoidPoint) {
+      const cx = spot.x + chipW / 2;
+      const cy = spot.y + chipH / 2;
+      const distToPiece = Math.hypot(cx - avoidPoint.x, cy - avoidPoint.y);
+      const haloPad = Math.max(56, Math.min(chipW, chipH) + 18);
+      if (distToPiece < haloPad) score += 4000;
+      if (!hitsPieces) score -= Math.min(distToPiece, 220) * 0.2;
+    }
+    const edgeBonus = Math.min(spot.x, spot.y, metrics.width - spot.x - chipW, metrics.height - spot.y - chipH);
+    score += edgeBonus * 0.4;
+    if (score < bestScore) {
+      bestScore = score;
+      best = spot;
+    }
+  });
+
+  chip.style.left = `${Math.round(best.x)}px`;
+  chip.style.top = `${Math.round(best.y)}px`;
+}
+
+function selectedFocus() {
+  if (state.placing) return { kind: "place" };
+  if (state.selectedLaser) return { kind: "laser", x: state.laser.x, y: state.laser.y, radius: 36 };
+  if (state.selectedLens >= 0 && state.lenses[state.selectedLens]) {
+    const lens = state.lenses[state.selectedLens];
+    return { kind: "lens", piece: lens, x: lens.x, y: lens.y, radius: Math.max(34, lens.length / 2 + 10) };
+  }
+  if (state.selected >= 0 && state.mirrors[state.selected]) {
+    const mirror = state.mirrors[state.selected];
+    return { kind: "mirror", piece: mirror, x: mirror.x, y: mirror.y, radius: Math.max(32, mirror.length / 2 + 8) };
+  }
+  return null;
+}
+
+function overlayCopy(focus) {
+  if (!focus || focus.kind === "place") return null;
+  if (focus.kind === "laser") {
+    const how = state.laser.aimable
+      ? state.laser.movable
+        ? "Drag to move. Use the gold handle or Aim to turn."
+        : "Drag the gold handle, or use Aim."
+      : "Aim is locked. Select a mirror or lens.";
+    return { title: "Laser selected", text: how, piece: false };
+  }
+  if (focus.kind === "lens") {
+    const lens = focus.piece;
+    const name = lens.kind === "concave" ? "Concave lens" : "Convex lens";
+    let how = "Stays in place. Aim the beam through it.";
+    if (lens.rotatable && lens.movable) how = "Drag to move. Use the blue handle or Turn.";
+    else if (lens.rotatable) how = "Drag the blue handle, or use Turn.";
+    else if (lens.movable) how = "Drag the lens to move it.";
+    return { title: `${name} selected`, text: how, piece: true };
+  }
+  const mirror = focus.piece;
+  let how = "This mirror stays in place.";
+  if (mirror.rotatable && mirror.movable) how = "Drag to move. Use the blue handle or Turn.";
+  else if (mirror.rotatable) how = "Drag the blue handle, or use Turn.";
+  else if (mirror.movable) how = "Drag the mirror to a new spot.";
+  return { title: "Mirror selected", text: how, piece: true };
+}
+
+function chipPlacementClear(chip, shapes, metrics, avoidPoint) {
+  const rect = {
+    x: parseFloat(chip.style.left) || 0,
+    y: parseFloat(chip.style.top) || 0,
+    w: chip.offsetWidth,
+    h: chip.offsetHeight,
+  };
+  if (wrapRectHitsShapes(rect, shapes, metrics, 10)) return false;
+  if (!avoidPoint) return true;
+  const cx = rect.x + rect.w / 2;
+  const cy = rect.y + rect.h / 2;
+  return Math.hypot(cx - avoidPoint.x, cy - avoidPoint.y) >= Math.max(56, Math.min(rect.w, rect.h) + 18);
+}
+
+function dockOverlay(text) {
+  ui.selectChip.hidden = true;
+  ui.placeChip.hidden = true;
+  ui.overlayDock.hidden = false;
+  ui.overlayDock.textContent = text;
+}
+
+function clearDock() {
+  ui.overlayDock.hidden = true;
+  ui.overlayDock.textContent = "";
+}
+
+function layoutOverlays() {
+  if (!ui.selectChip || !ui.canvasWrap) return;
+  const metrics = wrapMetrics();
+  if (!metrics.width || !metrics.height) return;
+  const level = currentLevel();
+  const shapes = occupiedShapes(level);
+  const focus = selectedFocus();
+  const copy = overlayCopy(focus);
+
   if (state.placing) {
-    ctx.fillStyle = "rgba(255,255,255,0.86)";
-    ctx.font = "600 16px Segoe UI, sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText("Click the board to place the mirror.", 28, 36);
+    ui.selectHalo.hidden = true;
+    ui.selectChip.hidden = true;
+    ui.placeChip.hidden = false;
+    placeOverlayChip(ui.placeChip, shapes, metrics, null);
+    if (!chipPlacementClear(ui.placeChip, shapes, metrics, null)) {
+      dockOverlay("Tap an empty spot to place the mirror.");
+    } else {
+      clearDock();
+    }
+    return;
+  }
+
+  ui.placeChip.hidden = true;
+
+  if (!focus || !copy) {
+    ui.selectHalo.hidden = true;
+    ui.selectChip.hidden = true;
+    clearDock();
+    return;
+  }
+
+  const center = toWrapPoint(focus.x, focus.y, metrics);
+  const haloSize = Math.max(36, focus.radius * 2 * metrics.scaleX);
+  ui.selectHalo.hidden = false;
+  ui.selectHalo.classList.toggle("is-piece", copy.piece);
+  ui.selectHalo.style.width = `${haloSize}px`;
+  ui.selectHalo.style.height = `${haloSize}px`;
+  ui.selectHalo.style.left = `${center.x}px`;
+  ui.selectHalo.style.top = `${center.y}px`;
+
+  ui.selectChipTitle.textContent = copy.title;
+  ui.selectChipText.textContent = copy.text;
+  ui.selectChip.hidden = false;
+  placeOverlayChip(ui.selectChip, shapes, metrics, center);
+  if (!chipPlacementClear(ui.selectChip, shapes, metrics, center)) {
+    dockOverlay(`${copy.title}. ${copy.text}`);
+  } else {
+    clearDock();
   }
 }
 
@@ -578,8 +930,7 @@ canvas.addEventListener("pointerdown", (event) => {
       fromTray: true,
     });
     state.inventoryLeft -= 1;
-    state.selected = state.mirrors.length - 1;
-    state.selectedLens = -1;
+    selectMirror(state.mirrors.length - 1);
     state.placing = state.inventoryLeft > 0;
     canvas.classList.add("is-dragging");
     afterChange();
@@ -588,24 +939,25 @@ canvas.addEventListener("pointerdown", (event) => {
 
   const activeLens = state.selectedLens >= 0 ? state.lenses[state.selectedLens] : null;
   if (state.laser.aimable && dist(point, aimHandle()) <= 18) {
+    selectLaser();
     state.drag = { type: "aim" };
   } else if (activeLens && activeLens.rotatable && dist(point, rotateHandle(activeLens)) <= 16) {
+    selectLens(state.selectedLens);
     state.drag = { type: "rotate-lens", index: state.selectedLens };
   } else {
     const mirrorIndex = hitMirror(point);
     const lensIndex = mirrorIndex >= 0 ? -1 : hitPiece(point, state.lenses, 18);
     if (lensIndex >= 0) {
-      state.selected = -1;
-      state.selectedLens = lensIndex;
+      selectLens(lensIndex);
       state.drag = state.lenses[lensIndex].movable ? { type: "move-lens", index: lensIndex } : { type: "select", index: lensIndex };
     } else if (mirrorIndex >= 0) {
-      state.selected = mirrorIndex;
-      state.selectedLens = -1;
+      selectMirror(mirrorIndex);
       const mirror = state.mirrors[mirrorIndex];
       if (mirror.rotatable && dist(point, rotateHandle(mirror)) <= 16) state.drag = { type: "rotate", index: mirrorIndex };
       else if (mirror.movable) state.drag = { type: "move-mirror", index: mirrorIndex };
       else state.drag = { type: "select", index: mirrorIndex };
     } else if (dist(point, state.laser) <= 22 && (state.laser.movable || state.laser.aimable)) {
+      selectLaser();
       state.drag = { type: state.laser.movable ? "move-laser" : "aim" };
     }
   }
@@ -657,11 +1009,11 @@ canvas.addEventListener("pointercancel", endDrag);
 canvas.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") {
     event.preventDefault();
-    if (selectedMirror()) setMirrorAngle((selectedMirror().angle || 0) - 3);
+    if (!state.selectedLaser && selectedMirror()) setMirrorAngle((selectedMirror().angle || 0) - 3);
     else setAim(state.laser.angle - 3);
   } else if (event.key === "ArrowRight") {
     event.preventDefault();
-    if (selectedMirror()) setMirrorAngle((selectedMirror().angle || 0) + 3);
+    if (!state.selectedLaser && selectedMirror()) setMirrorAngle((selectedMirror().angle || 0) + 3);
     else setAim(state.laser.angle + 3);
   }
 });
@@ -701,6 +1053,11 @@ ui.levelsBtn.addEventListener("click", () => {
   renderLevelGrid();
   ui.levelDialog.showModal();
 });
+
+window.addEventListener("resize", () => layoutOverlays());
+if (window.ResizeObserver) {
+  new ResizeObserver(() => layoutOverlays()).observe(ui.canvasWrap);
+}
 
 loadProgress();
 loadLevel(state.levelIndex, true);

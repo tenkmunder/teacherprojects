@@ -13,8 +13,10 @@ No install is required.
 
 ## What students do
 
+- Use the controls under the board to aim the laser, rotate a selected piece, or place a tray mirror
+- Click the laser or a piece to select it. An overlay names what you are controlling and how to move it, and the label sits in empty space so the beam, target, and pieces stay visible
 - Aim the laser with the gold handle or the aim slider
-- Rotate a mirror with the blue handle or the rotate slider
+- Rotate a mirror or lens with the blue handle or the rotate slider
 - Place mirrors from the tray when a level gives them
 - Use portals on later levels: the beam enters one ring and leaves the other
 - Use convex lenses from level 60 and concave lenses from level 80, where all three beams must reach the target
